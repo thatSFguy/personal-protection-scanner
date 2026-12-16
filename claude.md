@@ -1,88 +1,64 @@
 # Personal Protection Scanner
 
-A security device built on the ESP32 Cheap Yellow Display (CYD) that continuously scans for WiFi and Bluetooth devices, logs their locations via GPS, and detects potential following threats.
+A counter-surveillance device on the ESP32 Cheap Yellow Display (CYD, ESP32-2432S028R). It passively scans WiFi and BLE, tags each sighting with a GPS location cell, and alerts when a device keeps showing up in different places as you move (possible following), or when a device matches a flagged MAC or name prefix.
 
-## Features
+A revamp is in progress; see "Revamp plan" below.
 
-### Core Functionality
-- **Continuous Scanning**: Monitors WiFi access points and Bluetooth Low Energy (BLE) devices
-- **GPS Integration**: Records device locations when GPS signal is available
-- **SD Card Logging**: Saves all detected devices with timestamps, signal strength, and coordinates to CSV format
-- **Following Detection**: Alerts when a device appears to be tracking the user (based on movement patterns)
+## Hardware
 
-### Security Features
-- **Device Whitelist**: Mark personal devices to exclude from monitoring
-- **Flagged Alerts**: Immediate alerts for devices matching specific MAC addresses or name prefixes
-- **Real-time Alerts**: Visual alerts on screen for flagged devices or following detection
+- **Board**: ESP32-2432S028R (2.8" ILI9341, 240x320, resistive XPT2046 touch), the single-USB micro-B variant
+- **GPS**: UART2 at 9600 baud, ESP32 RX = GPIO22, ESP32 TX = GPIO27
+- **SD card**: onboard slot, VSPI, CS = GPIO5
 
-### User Interface
-- **Touchscreen Controls**: Navigate between scan, whitelist, and flag management screens
-- **Live Display**: Shows current GPS status, device count, and scan results
-- **Configuration**: Touch to add/remove devices from whitelist or toggle flagged prefixes
+### Pin map (as used by the code)
+- TFT (HSPI): MOSI 13, MISO 12, SCLK 14, CS 15, DC 2, RST -1, backlight 21
+- Touch (software SPI): CS 33, MOSI 32, MISO 39, CLK 25
+- GPS: RX 22, TX 27
+- SD: CS 5
 
-## Hardware Requirements
+## Build
 
-- **ESP32 Cheap Yellow Display (2.8" ILI9341)**: Main board with touchscreen
-- **GPS Module**: Connected to UART2 (pins 16/17) for location data
-- **SD Card**: For data logging (CS pin 13)
-- **Power Supply**: USB or battery compatible with ESP32
+- PlatformIO env `esp32-2432s028r` (board `esp32dev`, Arduino framework)
+- Libraries: NimBLE-Arduino, TinyGPSPlus, SD, GARSplus (being replaced by SixCell), and TFT_eSPI vendored in `lib/TFT_eSPI`
+- **The active display config is `lib/TFT_eSPI/User_Setup.h`** (the Marauder CYD setup with SOFTSPI touch and the HSPI port).
+- Touch calibration is hard-coded in `src/main.cpp` (`touchCalData`, portrait rotation 0)
 
-## Software Setup
+## SD card files
 
-### PlatformIO Configuration
-- Board: `esp32doit-devkit-v1`
-- Framework: Arduino
-- Libraries:
-  - TFT_eSPI (display and touch)
-  - TinyGPS++ (GPS parsing)
-  - SD (file logging)
-  - NimBLE-Arduino (BLE scanning)
+- `/devices.jsonl`: one JSON object per line, written when a device enters a new grid cell:
+  `{"mac":"AA:BB:CC:DD:EE:FF","name":"MyPhone","rssi":-45,"type":"ble","channel":0,"lat":37.774900,"lon":-122.419400,"grid":"...","ts":1234}`
+  `ts` is seconds since boot, not wall-clock time.
+- `/config.txt`: grid size (m), following threshold (grids), max devices, channel hop ms, BLE scan interval s
+- `/whitelist.txt`: MACs ignored by alerts
+- `/flagged.txt`: MACs and name prefixes that alert at once (a default list is created on first boot)
 
-### Pin Configuration
-- TFT: CS=15, DC=2, RST=4, BL=15, MOSI=23, MISO=19, SCLK=18
-- Touch: CS=5
-- GPS: RX=16, TX=17
-- SD: CS=13
+## How it works today (v0.5)
 
-## Usage
+- WiFi: promiscuous mode, management frames only, hopping channels 1-13
+- BLE: NimBLE active scan every few seconds
+- Each device keeps the set of grid cells it was seen in; when that count reaches `followGrids`, a following alert fires
+- Screens: Scan, Whitelist, Flag, Config, plus a full-screen alert with Monitor and Dismiss buttons
+- All code is in one file, `src/main.cpp`
 
-1. **Power On**: Device initializes and loads saved whitelist/flagged lists
-2. **Scan Mode**: Continuously scans and displays results
-3. **Configure**: Use touchscreen to manage whitelist and flagged devices
-4. **Alerts**: Screen flashes for immediate threats
-5. **Logging**: All data saved to `/devices.log` on SD card
+## Revamp plan
 
-## Data Format
+0. Git baseline (done), docs cleanup, split `main.cpp` into modules
+1. Workflow: use cases, alert life cycle, screen list and flow
+2. Replace GARSplus with SixCell (S2 cells, `~/projects/SixCell`); use neighbor lookup so edge jitter doesn't count as a new place
+   - Add signature alerts (known surveillance OUIs and names, as in SquachWatch-CYD, SignalSweep and flock-you) and a dwell-time score (as in Pigtail)
+3. New UI: review the SquachWatch-CYD and SignalSweep UIs, then decide between LVGL and TFT_eSPI sprites; tab bar, large touch targets, a single color language
+4. Hardening: fixed-size device table, SD log rotation and batched writes, battery reading, optional buzzer
 
-Log file format: `MAC,Name,RSSI,Latitude,Longitude,Timestamp`
+## References
 
-Example:
-```
-AA:BB:CC:DD:EE:FF,MyPhone,-45,37.7749,-122.4194,1640995200
-```
-
-## Development Notes
-
-- GPS coordinates default to 0.0 when no signal available
-- Touch coordinates may need calibration for accurate button detection
-- BLE scanning uses active mode for better detection
-- Memory usage optimized by limiting device history to 10 entries per device
-
-## Future Enhancements
-
-- Battery monitoring
-- External antenna support
-- Advanced following algorithms
-- Cloud sync capabilities
-- Encrypted logging
+- ESP32 Marauder CYD port (working CYD + GPS reference): https://github.com/Fr4nkFletcher/ESP32-Marauder-Cheap-Yellow-Display
+- Chasing Your Tail NG: https://github.com/ArgeliusLabs/Chasing-Your-Tail-NG
+- Pigtail (CYT on ESP32): https://github.com/benbaker76/Pigtail
+- SquachWatch-CYD: https://github.com/skizzophrenic/SquachWatch-CYD
+- SignalSweep-Standalone: https://github.com/pbarsamian/SignalSweep-Standalone
+- flock-you (also in the project root as a zip)
+- SixCell: https://github.com/thatSFguy/SixCell
 
 ## License
 
-This project is for educational and personal security purposes. Ensure compliance with local laws regarding device monitoring.
-
-## SAMPLE 
-
-- This is working code on the 2.8" CYD:  https://github.com/Fr4nkFletcher/ESP32-Marauder-Cheap-Yellow-Display
-- Geo Grid Methods:  
-- Chasing Your Tail: https://github.com/ArgeliusLabs/Chasing-Your-Tail-NG
-- 
+For educational and personal security use. Follow local laws on radio monitoring.
