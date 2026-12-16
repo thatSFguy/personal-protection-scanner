@@ -50,7 +50,7 @@ void drawButton(TFT_eSPI& g, const Rect& r, const char* label, uint16_t bg, uint
     g.fillRoundRect(r.x + 2, r.y + 2, r.w - 4, r.h - 4, 5, bg);
     g.setTextDatum(MC_DATUM);
     g.setTextColor(fg, bg);
-    g.drawString(label, r.x + r.w / 2, r.y + r.h / 2, font);
+    g.drawString(fitText(g, label, r.w - 10, font), r.x + r.w / 2, r.y + r.h / 2, font);
     g.setTextDatum(TL_DATUM);
 }
 

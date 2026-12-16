@@ -47,12 +47,12 @@ struct AlertScreen : Screen {
         if (y + 4 + helpLines * 12 <= SCREEN_H - 58) {
             tft.setTextColor(Col::MUTED, Col::BG);
             y = drawWrapped(tft, "Dismiss: alert again after more places.", 10, y + 4, textW, 1, 12, helpLines / 2);
-            drawWrapped(tft, "Watch: keep it highlighted. Whitelist: never alert.", 10, y, textW, 1, 12, helpLines / 2);
+            drawWrapped(tft, "Watch: keep it highlighted. Ignore: never alert.", 10, y, textW, 1, 12, helpLines / 2);
         }
 
         drawButton(tft, button(0), "Dismiss", Col::PANEL2, Col::TEXT, 4);
         drawButton(tft, button(1), "Watch", Col::WARN, TFT_BLACK, 4);
-        drawButton(tft, button(2), "Whitelist", Col::OK, TFT_BLACK, 4);
+        drawButton(tft, button(2), "Ignore", Col::OK, TFT_BLACK, 4);
     }
 
     void touch(int x, int y) override {

@@ -38,7 +38,7 @@ struct ListsScreen : Screen {
             if (undoItem.length() && !undoShowing()) { undoItem = ""; uiInvalidate(); }
             return;
         }
-        const char* names[3] = {"Whitelist ", "Flags ", "Places "};
+        const char* names[3] = {"Ignored ", "Flags ", "Places "};
         size_t counts[3] = {ownDevices.size(), flaggedPrefixes.size(), zones.size()};
         for (int c = 0; c < 3; c++) {
             bool on = c == tabIdx;
@@ -87,7 +87,7 @@ struct ListsScreen : Screen {
             } else if (r == extra && n == 0) {
                 tft.setTextColor(Col::MUTED, Col::BG);
                 tft.drawString(tabIdx == FLAGS ? "Flag list is empty"
-                             : tabIdx == PLACES ? "No safe places yet" : "Nothing whitelisted yet", 8, y + 5, 2);
+                             : tabIdx == PLACES ? "No safe places yet" : "Nothing ignored yet", 8, y + 5, 2);
             }
         }
         if (tabIdx == PLACES && n > 0 && page == 0 && rows > n + 1) {

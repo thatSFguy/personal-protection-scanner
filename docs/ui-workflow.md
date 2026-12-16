@@ -31,9 +31,9 @@ You carry the device walking or in a car, glance at it now and then, and it gets
 
 1. **Home**: a big status tile on the left (ALL CLEAR / WATCHING / ALERT, in its color), with WiFi and BLE counts and a scan activity indicator. On the right, the top 3 devices by threat score, each a tappable row.
 2. **Devices**: a list sorted by score, with filter chips (All / WiFi / BLE / Watch). Each row shows type, name or MAC, vendor, RSSI, places seen and time nearby. Tap a row for its detail. Page with up/down buttons (no swipes on resistive touch).
-3. **Device detail** (opens on top of the tab bar): MAC, vendor, name, RSSI, cells seen, first and last seen, and the reasons behind the score. Actions: Whitelist / Watch / Flag / Back. Later: Hunt mode (warmer/colder).
-4. **Alert** (full screen, opens over anything): a header in the alert color, a summary of the device and the reason, and a "+N MORE" chip if more alerts are queued. Actions: Dismiss / Watch / Whitelist. After an action it returns to the previous screen.
-5. **Lists**: Whitelist, Flags and Places tabs. Removing an item shows a 6-second UNDO strip. Places: "+ Save this location" stores GPS and a WiFi fingerprint; tap a name to cycle preset names (Home, Work, School, Family, Friend, Gym, Other), tap the size to cycle the radius.
+3. **Device detail** (opens on top of the tab bar): MAC, vendor, name, RSSI, cells seen, first and last seen, and the reasons behind the score. Actions: Ignore / Watch / Flag / Back. Later: Hunt mode (warmer/colder).
+4. **Alert** (full screen, opens over anything): a header in the alert color, a summary of the device and the reason, and a "+N MORE" chip if more alerts are queued. Actions: Dismiss / Watch / Ignore. After an action it returns to the previous screen.
+5. **Lists**: Ignored (whitelist), Flags and Places tabs. Removing an item shows a 6-second UNDO strip. Places: "+ Save this location" stores GPS and a WiFi fingerprint; tap a name to cycle preset names (Home, Work, School, Family, Friend, Gym, Other), tap the size to cycle the radius.
 6. **Settings**: cell level (shown as a size in meters), following threshold, dwell threshold, scan timing, brightness, touch calibration, clear log, and buzzer/LED alerts (off by default, added later).
 
 ## Alert life cycle
@@ -41,7 +41,7 @@ You carry the device walking or in a car, glance at it now and then, and it gets
 A device is seen and its score rises; when the score passes the threshold, an **alert** fires and you choose:
 - **Dismiss**: it can alert again after N more places
 - **Watch**: it stays amber, with no full-screen alert unless it escalates
-- **Whitelist**: silenced permanently
+- **Ignore** (whitelist): silenced permanently
 - **Flag**: alerts immediately, anywhere, every time
 
 ## Threat score (inputs)

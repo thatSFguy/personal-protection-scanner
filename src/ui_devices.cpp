@@ -187,7 +187,7 @@ struct DetailScreen : Screen {
 
         if (full) {
             bool watched = isWatched(d->mac);
-            drawButton(tft, actionButton(0), "Whitelist", Col::OK, TFT_BLACK, 2);
+            drawButton(tft, actionButton(0), "Ignore", Col::OK, TFT_BLACK, 2);
             drawButton(tft, actionButton(1), watched ? "Unwatch" : "Watch", Col::WARN, TFT_BLACK, 2);
             drawButton(tft, actionButton(2), "Flag", Col::ALERT, TFT_BLACK, 2);
             drawButton(tft, actionButton(3), "Back", Col::PANEL2, Col::TEXT, 2);
