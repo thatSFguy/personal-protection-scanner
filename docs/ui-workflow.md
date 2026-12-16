@@ -54,3 +54,4 @@ A device is seen and its score rises; when the score passes the threshold, an **
 
 - RGB LED flashes in the alert color; buzzer on alert. Both off by default in Settings.
 - BOOT button: short press toggles the screen off (scanning continues).
+- Screen timeout: Settings > Sleep after (default 1 min, or Never) turns the backlight off with no touch; a tap, BOOT or a new alert wakes it, and the waking tap is not passed to the screen.

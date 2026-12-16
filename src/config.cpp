@@ -4,7 +4,7 @@
 #include <SixCell.h>
 #include <cmath>
 
-Config cfg = { 18, 3, 150, 500, 5, 10, 100, 200, 0 };  // portrait: GPS antenna up
+Config cfg = { 18, 3, 150, 500, 5, 10, 100, 200, 0, 60 };  // portrait: GPS antenna up
 
 int levelForMeters(int meters) {
     int best = CELL_LEVEL_MIN;
@@ -35,6 +35,7 @@ void loadConfig() {
         else if (key == "brightness") cfg.brightness = constrain(val, 10, 100);
         else if (key == "placeSpacingM") cfg.placeSpacingM = constrain(val, 100, 1000);
         else if (key == "orientation") cfg.orientation = constrain(val, 0, 3);
+        else if (key == "screenTimeoutS") cfg.screenTimeoutS = constrain(val, 0, 3600);
         else if (key == "flipScreen") cfg.orientation = val ? 3 : 1;  // early v0.6-dev config
     }
     f.close();
@@ -55,5 +56,6 @@ void saveConfig() {
     f.printf("brightness=%d\n", cfg.brightness);
     f.printf("placeSpacingM=%d\n", cfg.placeSpacingM);
     f.printf("orientation=%d\n", cfg.orientation);
+    f.printf("screenTimeoutS=%d\n", cfg.screenTimeoutS);
     f.close();
 }

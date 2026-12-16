@@ -7,18 +7,21 @@
 
 namespace {
 
-enum class Item { PlaceSpacing, FollowPlaces, DwellMin, Brightness, BleInterval, ChannelHop, Touch, Orientation, ClearLog };
-const Item ITEMS[9] = {Item::PlaceSpacing, Item::FollowPlaces, Item::DwellMin,
-                       Item::Brightness, Item::BleInterval, Item::ChannelHop,
-                       Item::Touch, Item::Orientation, Item::ClearLog};
+enum class Item { PlaceSpacing, FollowPlaces, DwellMin, Brightness, ScreenTimeout, BleInterval, ChannelHop, Touch, Orientation, ClearLog };
+const int ITEM_COUNT = 10;
+const Item ITEMS[ITEM_COUNT] = {Item::PlaceSpacing, Item::FollowPlaces, Item::DwellMin,
+                                Item::Brightness, Item::ScreenTimeout, Item::BleInterval,
+                                Item::ChannelHop, Item::Touch, Item::Orientation, Item::ClearLog};
 const char* ORIENTATIONS[4] = {"Portrait", "Landscape", "Portrait 180", "Landsc. 180"};
 
 // Items drawn as one button that acts on a tap instead of -/+
-bool singleButton(Item it) { return it == Item::ClearLog || it == Item::Orientation || it == Item::Touch; }
+bool singleButton(Item it) {
+    return it == Item::ClearLog || it == Item::Orientation || it == Item::Touch || it == Item::ScreenTimeout;
+}
 
 int cols() { return portrait() ? 2 : 3; }
 Rect cellRect(int i) {
-    int c = cols(), rows = (9 + c - 1) / c;
+    int c = cols(), rows = (ITEM_COUNT + c - 1) / c;
     int w = SCREEN_W / c, h = CONTENT_H / rows;
     return {(int16_t)((i % c) * w), (int16_t)(CONTENT_Y + (i / c) * h), (int16_t)w, (int16_t)h};
 }
@@ -34,6 +37,7 @@ Spec spec(Item it) {
         case Item::FollowPlaces: return {"Alert places",   &cfg.followGrids, 2, 20, 1};
         case Item::DwellMin:     return {"Tracker min",    &cfg.dwellAlertMin, 2, 60, 1};
         case Item::Brightness:   return {"Brightness %",   &cfg.brightness, 10, 100, 10};
+        case Item::ScreenTimeout: return {"Sleep after",   &cfg.screenTimeoutS, 0, 0, 0};
         case Item::BleInterval:  return {"BLE every s",    &cfg.bleScanInterval, 2, 30, 1};
         case Item::ChannelHop:   return {"WiFi hop ms",    &cfg.channelHopMs, 100, 5000, 100};
         case Item::Touch:        return {"Touch",          nullptr, 0, 0, 0};
@@ -51,6 +55,11 @@ struct SettingsScreen : Screen {
         Spec s = spec(it);
         switch (it) {
             case Item::Orientation: return ORIENTATIONS[constrain(cfg.orientation, 0, 3)];
+            case Item::ScreenTimeout: {
+                int t = cfg.screenTimeoutS;
+                if (t == 0) return "Never";
+                return t < 60 ? String(t) + " s" : String(t / 60) + " min";
+            }
             default: return String(*s.value);
         }
     }
@@ -69,7 +78,7 @@ struct SettingsScreen : Screen {
                        armed ? Col::ALERT : Col::PANEL2, armed ? TFT_BLACK : Col::TEXT, 2);
         } else if (it == Item::Touch) {
             drawButton(tft, controlRect(c), "Calibrate", Col::PANEL2, Col::TEXT, 2);
-        } else if (it == Item::Orientation) {
+        } else if (it == Item::Orientation || it == Item::ScreenTimeout) {
             drawButton(tft, controlRect(c), valueText(it).c_str(), Col::PANEL2, Col::TEXT, 2);
         } else {
             drawButton(tft, minusRect(c), "-", Col::PANEL2, Col::TEXT, 4);
@@ -87,10 +96,10 @@ struct SettingsScreen : Screen {
 
     void draw(bool full) override {
         if (full) {
-            for (int i = 0; i < 9; i++) drawCell(i);
+            for (int i = 0; i < ITEM_COUNT; i++) drawCell(i);
         } else if (clearArmedUntil && millis() >= clearArmedUntil) {
             clearArmedUntil = 0;
-            drawCell(8);
+            drawCell(ITEM_COUNT - 1);
         }
     }
 
@@ -98,6 +107,11 @@ struct SettingsScreen : Screen {
         Spec s = spec(it);
         int v = *s.value;
         if (it == Item::Orientation) v = (v + dir + 4) % 4;
+        else if (it == Item::ScreenTimeout) {
+            int idx = 0;  // next choice after the current value (a hand-edited value snaps to the list)
+            while (idx < SCREEN_TIMEOUT_COUNT && SCREEN_TIMEOUTS[idx] <= v) idx++;
+            v = SCREEN_TIMEOUTS[idx % SCREEN_TIMEOUT_COUNT];
+        }
         else v = constrain(v + dir * s.step, s.min, s.max);
         if (v == *s.value) return;
         *s.value = v;
@@ -107,7 +121,7 @@ struct SettingsScreen : Screen {
     }
 
     void touch(int x, int y) override {
-        for (int i = 0; i < 9; i++) {
+        for (int i = 0; i < ITEM_COUNT; i++) {
             Rect c = cellRect(i);
             if (!c.hit(x, y)) continue;
             Item it = ITEMS[i];
@@ -120,6 +134,9 @@ struct SettingsScreen : Screen {
             } else if (it == Item::Touch) {
                 if (controlRect(c).hit(x, y)) uiCalibrateTouch();
                 return;
+            } else if (it == Item::ScreenTimeout) {
+                if (!controlRect(c).hit(x, y)) return;
+                change(it, +1);
             } else if (it == Item::ClearLog) {
                 if (millis() < clearArmedUntil) {
                     clearLog();

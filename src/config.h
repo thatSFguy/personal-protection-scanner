@@ -14,7 +14,12 @@ struct Config {
     int brightness;      // Backlight, percent (10-100)
     int placeSpacingM;   // Meters you must move from the last place before a new place counts
     int orientation;     // TFT rotation: 0 portrait, 1 landscape, 2 portrait 180, 3 landscape 180
+    int screenTimeoutS;  // Backlight off after this many seconds without a touch (0 = never)
 };
+
+// Choices for the screen timeout, in seconds (0 = never)
+const int SCREEN_TIMEOUTS[] = {0, 15, 30, 60, 120, 300, 600};
+const int SCREEN_TIMEOUT_COUNT = sizeof(SCREEN_TIMEOUTS) / sizeof(SCREEN_TIMEOUTS[0]);
 extern Config cfg;
 
 const int CELL_LEVEL_MIN = 10;

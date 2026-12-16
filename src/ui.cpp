@@ -34,6 +34,7 @@ static bool fullPending = true;
 static bool dataDirty = true;
 static bool showingAlert = false;
 static bool screenOn = true;
+static unsigned long lastActivity = 0;  // last touch, button press or alert, for the screen timeout
 static unsigned long lastLive = 0;
 static unsigned long lastStatus = 0;
 static int splashY = 0;
@@ -141,9 +142,12 @@ void uiApplyRotation() {
 }
 
 static void setScreenOn(bool on) {
+    if (on) lastActivity = millis();
+    if (on == screenOn) return;
     screenOn = on;
     uiApplyBrightness();
     if (on) fullPending = true;
+    Serial.printf("Screen %s\n", on ? "on" : "off");
 }
 
 void uiBegin() {
@@ -261,6 +265,7 @@ static void handleTouch(int x, int y) {
     uint16_t rx = 0, ry = 0;
     tft.getTouchRaw(&rx, &ry);
     Serial.printf("Touch %d,%d raw %u,%u rot %d\n", x, y, rx, ry, cfg.orientation);
+    lastActivity = millis();
     if (!screenOn) {
         setScreenOn(true);
         return;
@@ -320,6 +325,13 @@ void uiUpdate() {
 
     if (!screenOn) return;
     unsigned long now = millis();
+
+    // Screen timeout: the backlight is most of the board's power draw. Scanning and alerts
+    // keep running; a tap, the BOOT button or a new alert turns the screen back on.
+    if (cfg.screenTimeoutS > 0 && now - lastActivity > (unsigned long)cfg.screenTimeoutS * 1000UL) {
+        setScreenOn(false);
+        return;
+    }
 
     if (showingAlert) {
         if (fullPending) {

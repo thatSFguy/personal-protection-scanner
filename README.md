@@ -138,7 +138,7 @@ g++ -std=c++17 -I src test/host/test_signatures.cpp src/signatures.cpp -o /tmp/t
 2. **Save your safe places.** At home: Lists > Places > *+ Save this location*. Tap the name to cycle Home / Work / School / Family / Friend / Gym / Other, and tap the size to set the radius.
 3. **Ignore your own devices.** Open one from Devices and tap *Ignore*, or tap *Ignore* when it alerts.
 
-The **BOOT** button turns the screen off and on; scanning continues, and an alert wakes the screen.
+The screen turns off after a minute without a touch (**Sleep after** in Settings) to save battery; the backlight is most of the board's power draw. Scanning continues while it is off. A tap, the **BOOT** button or a new alert turns it back on (the waking tap does nothing else), and BOOT also turns it off right away.
 
 ## Settings
 
@@ -148,6 +148,7 @@ The **BOOT** button turns the screen off and on; scanning continues, and an aler
 | Alert places | 3 | 2-20 |
 | Tracker min | 10 | 2-60 |
 | Brightness % | 100 | 10-100 |
+| Sleep after | 1 min | Never, 15 s, 30 s, 1 min, 2 min, 5 min, 10 min |
 | BLE every s | 5 | 2-30 |
 | WiFi hop ms | 500 | 100-5000 |
 | Screen | Portrait | Portrait, Landscape, Portrait 180, Landscape 180 |
