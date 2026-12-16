@@ -1,6 +1,6 @@
 // Personal Protection Scanner v0.3
-// Scans WiFi (promiscuous mode) and BLE devices, logs JSON with GPS/grid location,
-// detects following via grid-based tracking, alerts for flagged devices.
+// Scans WiFi (promiscuous mode) and BLE devices, logs JSON with GPS/S2 cell location,
+// detects following via SixCell place tracking, alerts for flagged devices.
 #include <WiFi.h>
 #include "esp_wifi.h"
 #include "esp_wifi_types.h"
@@ -10,7 +10,7 @@
 #include <SPI.h>
 #include <FS.h>
 #include <SD.h>
-#include <GARSplus.h>
+#include <SixCell.h>
 #include <vector>
 #include <set>
 #include <map>
@@ -40,13 +40,16 @@ uint16_t touchX, touchY;
 
 // --- Configuration (saved to /config.txt on SD) ---
 struct Config {
-    int gridSize;        // GARSplus resolution in meters (2-1000)
-    int followGrids;     // Number of distinct grids to trigger following alert
+    int cellLevel;       // SixCell (S2) level for places, 10-24 (18 is about 35 m)
+    int followGrids;     // Number of distinct places to trigger following alert
     int maxDevices;      // Max tracked devices in memory
     int channelHopMs;    // Channel hop interval in ms
     int bleScanInterval; // Seconds between BLE scans
 };
-Config cfg = { 50, 3, 150, 500, 5 };
+Config cfg = { 18, 3, 150, 500, 5 };
+
+const int CELL_LEVEL_MIN = 10;
+const int CELL_LEVEL_MAX = 24;
 
 // UI States
 enum State { SCAN, WHITELIST, FLAG, CONFIG };
@@ -76,21 +79,25 @@ struct DeviceInfo {
     unsigned long lastSeen;
 };
 
-// Grid-based tracking: MAC -> { gridID: bestRSSI }
-struct GridTrack {
-    std::map<String, int> grids;  // gridID -> best RSSI
+// Place tracking: a new place counts only when a device is seen in a cell that is
+// not the same as, or next to, any place already counted for it, so position
+// jitter across a cell edge doesn't count as movement.
+struct PlaceTrack {
+    std::vector<sixcell_id_t> anchors;  // counted places, oldest first (capped)
+    int places = 0;                     // total places counted (not capped)
 };
 
 std::map<String, DeviceInfo> latestDevices;
-std::map<String, GridTrack> gridTracking;
+std::map<String, PlaceTrack> placeTracking;
 std::set<String> ownDevices;
 std::set<String> flaggedPrefixes;
 
-// Current grid ID for our position
-char currentGrid[GARSPLUS_ID_SIZE] = "";
+// Current cell for our position (0 = no GPS fix; 0 is never a valid cell ID)
+sixcell_id_t currentCell = 0;
+char currentCellText[SIXCELL_TEXT_SIZE] = "";
 
-// Track what's been logged to avoid duplicates: MAC -> last logged grid (or "!" for no-GPS first-seen)
-std::map<String, String> loggedGrids;
+// Track what's been logged to avoid duplicates: MAC -> last logged cell (0 = first seen without GPS)
+std::map<String, sixcell_id_t> loggedCells;
 
 // Alert state
 bool alertFlagged = false;
@@ -102,7 +109,7 @@ int alertSpots = 0;
 bool alertIsBLE = false;
 bool alertActive = false;  // persistent alert screen showing
 
-// Monitored devices: MAC -> grid count when user hit "Monitor" (re-alert after 5 more grids)
+// Monitored devices: MAC -> place count when user hit "Monitor" (re-alert after 5 more places)
 std::map<String, int> monitoredDevices;
 bool alertScreenDrawn = false;  // avoid redrawing every loop
 
@@ -140,7 +147,8 @@ volatile int sniffWriteIdx = 0;
 volatile int sniffReadIdx = 0;
 
 // Forward declarations
-void logDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel, double lat, double lon, const char* grid);
+void logDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel, double lat, double lon, sixcell_id_t cell);
+int placeCount(const String& mac);
 void handleTouch(uint16_t x, uint16_t y);
 void drawScan();
 void doWhitelist();
@@ -286,6 +294,15 @@ void createDefaultFlagged() {
 }
 
 // --- Config persistence ---
+// Level whose average cell edge is closest to `meters` (for v0.5 gridSize configs)
+int levelForMeters(int meters) {
+    int best = CELL_LEVEL_MIN;
+    for (int l = CELL_LEVEL_MIN; l <= CELL_LEVEL_MAX; l++) {
+        if (fabs(sixcell_cell_size_m(l) - meters) < fabs(sixcell_cell_size_m(best) - meters)) best = l;
+    }
+    return best;
+}
+
 void loadConfig() {
     if (!SD.exists("/config.txt")) return;
     File f = SD.open("/config.txt", FILE_READ);
@@ -297,22 +314,23 @@ void loadConfig() {
         if (eq < 0) continue;
         String key = line.substring(0, eq);
         int val = line.substring(eq + 1).toInt();
-        if (key == "gridSize") cfg.gridSize = constrain(val, 2, 1000);
+        if (key == "cellLevel") cfg.cellLevel = constrain(val, CELL_LEVEL_MIN, CELL_LEVEL_MAX);
+        else if (key == "gridSize") cfg.cellLevel = levelForMeters(val);  // v0.5 config
         else if (key == "followGrids") cfg.followGrids = constrain(val, 2, 20);
         else if (key == "maxDevices") cfg.maxDevices = constrain(val, 50, 500);
         else if (key == "channelHopMs") cfg.channelHopMs = constrain(val, 100, 5000);
         else if (key == "bleScanInterval") cfg.bleScanInterval = constrain(val, 2, 30);
     }
     f.close();
-    Serial.printf("Config loaded: grid=%dm follow=%d maxDev=%d chHop=%dms ble=%ds\n",
-                  cfg.gridSize, cfg.followGrids, cfg.maxDevices, cfg.channelHopMs, cfg.bleScanInterval);
+    Serial.printf("Config loaded: cell=L%d (~%.0fm) follow=%d maxDev=%d chHop=%dms ble=%ds\n",
+                  cfg.cellLevel, sixcell_cell_size_m(cfg.cellLevel), cfg.followGrids, cfg.maxDevices, cfg.channelHopMs, cfg.bleScanInterval);
 }
 
 void saveConfig() {
     if (!sdReady) return;
     File f = SD.open("/config.txt", FILE_WRITE);
     if (!f) return;
-    f.printf("gridSize=%d\n", cfg.gridSize);
+    f.printf("cellLevel=%d\n", cfg.cellLevel);
     f.printf("followGrids=%d\n", cfg.followGrids);
     f.printf("maxDevices=%d\n", cfg.maxDevices);
     f.printf("channelHopMs=%d\n", cfg.channelHopMs);
@@ -420,12 +438,15 @@ void loop() {
     double lat = gps.location.isValid() ? gps.location.lat() : 0.0;
     double lon = gps.location.isValid() ? gps.location.lng() : 0.0;
 
-    // Update our grid position
-    if (gps.location.isValid()) {
-        garsplus_encode(lat, lon, cfg.gridSize, currentGrid, sizeof(currentGrid));
+    // Update our cell
+    sixcell_id_t cell = 0;
+    if (gps.location.isValid() && sixcell_encode(lat, lon, cfg.cellLevel, &cell) == SIXCELL_OK) {
+        if (cell != currentCell) sixcell_to_text(cell, currentCellText, sizeof(currentCellText));
     } else {
-        currentGrid[0] = '\0';
+        cell = 0;
+        currentCellText[0] = '\0';
     }
+    currentCell = cell;
 
     // Handle touch
     if (tft.getTouch(&touchX, &touchY)) {
@@ -512,7 +533,7 @@ void loop() {
             if (isFlagged) {
                 tft.printf("Match: %s\n", alertReason.c_str());
             } else {
-                tft.printf("Seen in %d grids\n", alertSpots);
+                tft.printf("Seen in %d places\n", alertSpots);
             }
 
             // Draw Monitor button (left half)
@@ -558,8 +579,8 @@ void evictOldest() {
     }
     if (oldestMac.length() > 0) {
         latestDevices.erase(oldestMac);
-        gridTracking.erase(oldestMac);
-        loggedGrids.erase(oldestMac);
+        placeTracking.erase(oldestMac);
+        loggedCells.erase(oldestMac);
     }
 }
 
@@ -573,37 +594,37 @@ void processDevice(const String& mac, const String& name, int rssi, bool isBLE, 
     // Update latest info
     latestDevices[mac] = {mac, name.length() > 0 ? name : mac, rssi, channel, isBLE, millis()};
 
-    // Grid-based tracking
-    char grid[GARSPLUS_ID_SIZE] = "";
-    if (gps.location.isValid()) {
-        garsplus_encode(lat, lon, cfg.gridSize, grid, sizeof(grid));
+    // Place tracking
+    sixcell_id_t cell = currentCell;
+    if (cell != 0) {
+        auto& track = placeTracking[mac];
+        sixcell_id_t near[9];
+        int nearCount = 0;
+        sixcell_neighbors(cell, 1, near, 9, &nearCount);
+        bool known = false;
+        for (sixcell_id_t a : track.anchors) {
+            for (int i = 0; i < nearCount && !known; i++) known = (near[i] == a);
+            if (known) break;
+        }
+        if (!known) {
+            track.anchors.push_back(cell);
+            track.places++;
+            // Cap stored anchors per device; the place count keeps growing
+            if ((int)track.anchors.size() > cfg.followGrids * 3) {
+                track.anchors.erase(track.anchors.begin());
+            }
+        }
     }
 
-    if (grid[0] != '\0') {
-        String gridStr(grid);
-        auto& track = gridTracking[mac];
-        auto it = track.grids.find(gridStr);
-        if (it == track.grids.end()) {
-            track.grids[gridStr] = rssi;
-        } else if (rssi > it->second) {
-            it->second = rssi; // keep strongest
-        }
-        // Cap grid entries per device to prevent unbounded growth
-        if ((int)track.grids.size() > cfg.followGrids * 3) {
-            track.grids.erase(track.grids.begin());
-        }
-    }
-
-    // Only log when device enters a new grid cell (or first seen with no GPS)
-    String gridKey = (grid[0] != '\0') ? String(grid) : String("!");
-    auto logIt = loggedGrids.find(mac);
-    if (logIt == loggedGrids.end() || logIt->second != gridKey) {
-        loggedGrids[mac] = gridKey;
-        logDevice(mac, name, rssi, isBLE, channel, lat, lon, grid);
+    // Only log when device enters a new cell (or first seen with no GPS)
+    auto logIt = loggedCells.find(mac);
+    if (logIt == loggedCells.end() || logIt->second != cell) {
+        loggedCells[mac] = cell;
+        logDevice(mac, name, rssi, isBLE, channel, lat, lon, cell);
     }
 
     checkAlert(mac, name, isBLE);
-    if (grid[0] != '\0') {
+    if (cell != 0) {
         checkFollowing(mac, name, isBLE);
     }
 
@@ -623,30 +644,35 @@ void processBleResults(double lat, double lon) {
     }
 }
 
-void logDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel, double lat, double lon, const char* grid) {
+int placeCount(const String& mac) {
+    auto it = placeTracking.find(mac);
+    return it != placeTracking.end() ? it->second.places : 0;
+}
+
+void logDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel, double lat, double lon, sixcell_id_t cell) {
     if (!sdReady || !logFile) return;
+    char cellText[SIXCELL_TEXT_SIZE] = "";
+    if (cell != 0) sixcell_to_text(cell, cellText, sizeof(cellText));
     String safeName = name;
     safeName.replace("\\", "\\\\");
     safeName.replace("\"", "\\\"");
 
     char buf[300];
     snprintf(buf, sizeof(buf),
-        "{\"mac\":\"%s\",\"name\":\"%s\",\"rssi\":%d,\"type\":\"%s\",\"channel\":%d,\"lat\":%.6f,\"lon\":%.6f,\"grid\":\"%s\",\"ts\":%lu}",
+        "{\"mac\":\"%s\",\"name\":\"%s\",\"rssi\":%d,\"type\":\"%s\",\"channel\":%d,\"lat\":%.6f,\"lon\":%.6f,\"cell\":\"%s\",\"ts\":%lu}",
         mac.c_str(), safeName.c_str(), rssi,
         isBLE ? "ble" : "wifi", channel,
-        lat, lon, grid, millis() / 1000);
+        lat, lon, cellText, millis() / 1000);
     logFile.println(buf);
     logFile.flush();
 }
 
 void checkAlert(const String& mac, const String& name, bool isBLE) {
     if (alertActive) return;  // don't queue new alerts while one is showing
-    // If monitored, only re-alert for flagged if seen in 5+ more grids
+    // If monitored, only re-alert for flagged if seen in 5+ more places
     auto monIt = monitoredDevices.find(mac);
     if (monIt != monitoredDevices.end()) {
-        auto gridIt = gridTracking.find(mac);
-        int currentGrids = (gridIt != gridTracking.end()) ? (int)gridIt->second.grids.size() : 0;
-        if (currentGrids < monIt->second + 5) return;  // not enough new grids yet
+        if (placeCount(mac) < monIt->second + 5) return;  // not enough new places yet
     }
     String lowMac = toLowerStr(mac);
     String lowName = toLowerStr(name);
@@ -665,20 +691,18 @@ void checkAlert(const String& mac, const String& name, bool isBLE) {
 
 void checkFollowing(const String& mac, const String& name, bool isBLE) {
     if (alertActive) return;
-    // If monitored, only re-alert if seen in 5+ more grids since monitoring
+    // If monitored, only re-alert if seen in 5+ more places since monitoring
     auto monIt = monitoredDevices.find(mac);
     int threshold = cfg.followGrids;
     if (monIt != monitoredDevices.end()) {
         threshold = monIt->second + 5;
     }
-    auto it = gridTracking.find(mac);
-    if (it == gridTracking.end()) return;
-    int numGrids = (int)it->second.grids.size();
-    if (numGrids >= threshold) {
+    int numPlaces = placeCount(mac);
+    if (numPlaces >= threshold) {
         alertFollowing = true;
         alertMac = mac;
         alertName = name;
-        alertSpots = numGrids;
+        alertSpots = numPlaces;
         alertIsBLE = isBLE;
     }
 }
@@ -689,23 +713,22 @@ void handleTouch(uint16_t x, uint16_t y) {
     if (alertActive) {
         // Monitor button: 10,200 100x50
         if (x >= 10 && x <= 110 && y >= 200 && y <= 250) {
-            // Record current grid count — will re-alert after 5 more grids
-            auto gridIt = gridTracking.find(alertMac);
-            int currentGrids = (gridIt != gridTracking.end()) ? (int)gridIt->second.grids.size() : 0;
-            monitoredDevices[alertMac] = currentGrids;
+            // Record current place count — will re-alert after 5 more places
+            int currentPlaces = placeCount(alertMac);
+            monitoredDevices[alertMac] = currentPlaces;
             alertActive = false;
             alertScreenDrawn = false;
             needsFullClear = true;
             needsRedraw = true;
-            Serial.printf("Monitoring %s (grids=%d, re-alert at %d)\n", alertMac.c_str(), currentGrids, currentGrids + 5);
+            Serial.printf("Monitoring %s (places=%d, re-alert at %d)\n", alertMac.c_str(), currentPlaces, currentPlaces + 5);
             return;
         }
         // Whitelist/Ignore button: 130,200 100x50
         if (x >= 130 && x <= 230 && y >= 200 && y <= 250) {
             ownDevices.insert(alertMac);
             latestDevices.erase(alertMac);
-            gridTracking.erase(alertMac);
-            loggedGrids.erase(alertMac);
+            placeTracking.erase(alertMac);
+            loggedCells.erase(alertMac);
             monitoredDevices.erase(alertMac);
             saveWhitelist();
             alertActive = false;
@@ -831,14 +854,11 @@ void drawScan() {
     if (px < 196) tft.fillRect(px, cy, 196 - px, 8, TFT_BLACK);
     cy += 10;
 
-    // Grid + coords line
+    // Cell + coords line
     tft.setTextColor(TFT_DARKGREY, TFT_BLACK);
     tft.setCursor(0, cy);
-    if (currentGrid[0]) {
-        // Show abbreviated grid (last 8 chars are most distinctive)
-        int glen = strlen(currentGrid);
-        const char* gshow = glen > 12 ? currentGrid + glen - 12 : currentGrid;
-        tft.printf("G:%s        ", gshow);
+    if (currentCellText[0]) {
+        tft.printf("C:%s        ", currentCellText);
     } else {
         double lat = gps.location.isValid() ? gps.location.lat() : 0.0;
         double lon = gps.location.isValid() ? gps.location.lng() : 0.0;
@@ -1006,8 +1026,8 @@ void doConfig() {
     }
 
     ConfigItem items[] = {
-        {"Grid Size",     &cfg.gridSize,        2, 1000, 10, "m"},
-        {"Follow Grids",  &cfg.followGrids,      2,   20,  1, ""},
+        {"Cell Level",    &cfg.cellLevel,       CELL_LEVEL_MIN, CELL_LEVEL_MAX, 1, ""},
+        {"Follow Places", &cfg.followGrids,      2,   20,  1, ""},
         {"Max Devices",   &cfg.maxDevices,       50,  500, 50, ""},
         {"Ch Hop",        &cfg.channelHopMs,    100, 5000, 100, "ms"},
         {"BLE Interval",  &cfg.bleScanInterval,   2,   30,  1, "s"},
@@ -1028,7 +1048,13 @@ void doConfig() {
         tft.setTextColor(TFT_WHITE, TFT_BLACK);
         tft.setTextSize(1);
         tft.setCursor(0, cy + 4);
-        tft.printf("%-14s", items[i].label);
+        if (items[i].value == &cfg.cellLevel) {
+            char cellLabel[16];
+            snprintf(cellLabel, sizeof(cellLabel), "Cell ~%.0fm", sixcell_cell_size_m(cfg.cellLevel));
+            tft.printf("%-14s", cellLabel);
+        } else {
+            tft.printf("%-14s", items[i].label);
+        }
 
         // [-] button at x=90
         tft.fillRect(90, cy, 30, 24, TFT_DARKGREY);
@@ -1083,8 +1109,8 @@ void doConfig() {
 
 void handleConfigTouch(uint16_t x, uint16_t y) {
     ConfigItem items[] = {
-        {"Grid Size",     &cfg.gridSize,        2, 1000, 10, "m"},
-        {"Follow Grids",  &cfg.followGrids,      2,   20,  1, ""},
+        {"Cell Level",    &cfg.cellLevel,       CELL_LEVEL_MIN, CELL_LEVEL_MAX, 1, ""},
+        {"Follow Places", &cfg.followGrids,      2,   20,  1, ""},
         {"Max Devices",   &cfg.maxDevices,       50,  500, 50, ""},
         {"Ch Hop",        &cfg.channelHopMs,    100, 5000, 100, "ms"},
         {"BLE Interval",  &cfg.bleScanInterval,   2,   30,  1, "s"},
@@ -1119,7 +1145,7 @@ void handleConfigTouch(uint16_t x, uint16_t y) {
         if (logFile) logFile.close();
         SD.remove("/devices.jsonl");
         logFile = SD.open("/devices.jsonl", FILE_APPEND);
-        loggedGrids.clear();
+        loggedCells.clear();
         Serial.println("Deleted devices.jsonl");
         // Flash confirmation
         tft.fillRect(0, delBtnY, 200, 22, TFT_GREEN);

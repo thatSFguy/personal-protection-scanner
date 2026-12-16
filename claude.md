@@ -19,24 +19,24 @@ A revamp is in progress; see "Revamp plan" below.
 ## Build
 
 - PlatformIO env `esp32-2432s028r` (board `esp32dev`, Arduino framework)
-- Libraries: NimBLE-Arduino, TinyGPSPlus, SD, GARSplus (being replaced by SixCell), and TFT_eSPI vendored in `lib/TFT_eSPI`
+- Libraries: NimBLE-Arduino, TinyGPSPlus, SD, SixCell v1.0.0 (S2 cell IDs), and TFT_eSPI vendored in `lib/TFT_eSPI`
 - **The active display config is `lib/TFT_eSPI/User_Setup.h`** (the Marauder CYD setup with SOFTSPI touch and the HSPI port).
 - Touch calibration is hard-coded in `src/main.cpp` (`touchCalData`, portrait rotation 0)
 
 ## SD card files
 
-- `/devices.jsonl`: one JSON object per line, written when a device enters a new grid cell:
-  `{"mac":"AA:BB:CC:DD:EE:FF","name":"MyPhone","rssi":-45,"type":"ble","channel":0,"lat":37.774900,"lon":-122.419400,"grid":"...","ts":1234}`
-  `ts` is seconds since boot, not wall-clock time.
-- `/config.txt`: grid size (m), following threshold (grids), max devices, channel hop ms, BLE scan interval s
+- `/devices.jsonl`: one JSON object per line, written when a device enters a new cell:
+  `{"mac":"AA:BB:CC:DD:EE:FF","name":"MyPhone","rssi":-45,"type":"ble","channel":0,"lat":37.774900,"lon":-122.419400,"cell":"G18...","ts":1234}`
+  `ts` is seconds since boot, not wall-clock time. `cell` is SixCell text (Crockford base32), empty without a GPS fix. Logs written by v0.5 have `grid` (GARSplus) instead.
+- `/config.txt`: `cellLevel` (S2 level 10-24, default 18 = about 35 m; a v0.5 `gridSize` in meters is converted), following threshold (places), max devices, channel hop ms, BLE scan interval s
 - `/whitelist.txt`: MACs ignored by alerts
 - `/flagged.txt`: MACs and name prefixes that alert at once (a default list is created on first boot)
 
-## How it works today (v0.5)
+## How it works today
 
 - WiFi: promiscuous mode, management frames only, hopping channels 1-13
 - BLE: NimBLE active scan every few seconds
-- Each device keeps the set of grid cells it was seen in; when that count reaches `followGrids`, a following alert fires
+- Each device counts the places it was seen in: a cell counts as a new place only if it is not the same as, or next to, a place already counted (SixCell 3x3 neighbors), so jitter across a cell edge never counts. When the count reaches `followGrids`, a following alert fires. Places end up at least 2 cells apart (about 60 m at level 18).
 - Screens: Scan, Whitelist, Flag, Config, plus a full-screen alert with Monitor and Dismiss buttons
 - All code is in one file, `src/main.cpp`
 
@@ -44,7 +44,7 @@ A revamp is in progress; see "Revamp plan" below.
 
 0. Git baseline (done), docs cleanup, split `main.cpp` into modules
 1. Workflow (done): see `docs/ui-workflow.md`
-2. Replace GARSplus with SixCell (S2 cells, `~/projects/SixCell`); use neighbor lookup so edge jitter doesn't count as a new place
+2. Replace GARSplus with SixCell (done)
    - Add signature alerts (known surveillance OUIs and names, as in SquachWatch-CYD, SignalSweep and flock-you) and a dwell-time score (as in Pigtail)
 3. New UI: landscape 320x240, TFT_eSPI with sprites (no LVGL; flash is tight). Design in `docs/ui-workflow.md`. Buzzer/LED alerts are an optional setting, off by default, added later
 4. Hardening: fixed-size device table, SD log rotation and batched writes, battery reading, optional buzzer
