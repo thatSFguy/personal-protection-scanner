@@ -68,16 +68,32 @@ Only flag-list matches alert inside a safe place. One alert shows at a time; oth
 
 ## Hardware
 
-- **ESP32-2432S028R** "Cheap Yellow Display": ESP32, 2.8" ILI9341 240×320 screen, resistive touch, microSD slot (the single-USB micro-B version)
-- **GPS module** with a UART at 9600 baud (any NEO-6M/M8N-style module): GPS TX → **IO22**, GPS RX → **IO27**, plus 3.3 V and GND
+- **2.8" ESP32-32E "Cheap Yellow Display"** with USB-C: ESP32, ILI9341 240×320 screen, resistive touch, microSD slot, RGB LED, speaker amplifier, BAT connector. The classic micro-USB ESP32-2432S028R uses the same display, touch and SD pins.
+- **GPS module** with a UART at 9600 baud and an external patch antenna: GPS TX → **IO22**, GPS RX → **IO27** (optional; the firmware never sends to the GPS), plus power and GND
+- **LiPo battery** on the BAT connector, with an inline power switch
 - **microSD card** (FAT32) for settings, lists and the log
-- A battery or USB power bank
+
+![The stock board with its connectors called out: SPEAKER, SPI header with IO27, the IO35 header, RGB LED, UART, BAT, BOOT and the SD slot](docs/images/hardware/board-original.jpg)
+
+### Wiring the GPS
+
+![The modded board: GPS module, GPS TX to IO22 at the RGB LED pad, GPS RX to IO27 on the SPI header, power switch, battery, and the attachment points for a buzzer and a vibration motor](docs/images/hardware/board-modded.jpg)
+
+This board has no free header with IO22, so the GPS TX wire is soldered to the **RGB LED pad that carries IO22**. That LED channel flickers while GPS data arrives, so it isn't available for alert colors. The GPS RX wire goes to **IO27**, the CS pin of the SPI header.
+
+![In the case: the LiPo battery over the back of the board and the GPS patch antenna in the lid](docs/images/hardware/in-case.jpg)
+
+### Adding a buzzer or vibration motor (planned)
+
+- **Buzzer:** plug a small speaker or passive buzzer into the **SPEAKER** connector. It is driven by the onboard amplifier, so no soldering is needed.
+- **Vibration motor:** use **IO27**. Remove the GPS RX wire (the firmware never transmits to the GPS), then drive a coin motor through a small transistor or MOSFET module, because a GPIO can't supply the ~80 mA a motor draws. Power the module from the 3.3V and GND pins on the IO35 header.
+- Avoid **IO35** for outputs (it is input-only) and **IO23, IO19, IO18** on the SPI header (shared with the SD card).
 
 | Function | Pins |
 |---|---|
 | Display (HSPI) | MOSI 13, MISO 12, SCLK 14, CS 15, DC 2, backlight 21 |
 | Touch (software SPI) | CS 33, MOSI 32, MISO 39, CLK 25 |
-| GPS (UART2) | RX 22, TX 27 |
+| GPS (UART2) | RX 22 (at the RGB LED pad), TX 27 (SPI header CS) |
 | SD card (VSPI) | CS 5 |
 
 Hold it in **portrait** with the GPS antenna at the top; landscape and both upside-down orientations are available in Settings.

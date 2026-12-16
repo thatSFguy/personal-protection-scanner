@@ -9,3 +9,6 @@
 
 # Local Claude Code settings
 .claude/settings.local.json
+
+# Original board photos (annotated copies are in docs/images/hardware)
+IMG_*.jpg
