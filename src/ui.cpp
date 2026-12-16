@@ -151,11 +151,13 @@ static void setScreenOn(bool on) {
 }
 
 void uiBegin() {
-    ledcSetup(BL_CHANNEL, 5000, 8);
-    ledcAttachPin(TFT_BACKLIGHT, BL_CHANNEL);
     pinMode(BOOT_BUTTON, INPUT_PULLUP);
 
     tft.init();
+    // Attach the backlight PWM after tft.init(): with TFT_BL set, init() calls pinMode on the
+    // backlight pin, which detaches any PWM already on it (brightness and screen off then do nothing).
+    ledcSetup(BL_CHANNEL, 5000, 8);
+    ledcAttachPin(TFT_BACKLIGHT, BL_CHANNEL);
     uiApplyRotation();  // default orientation until the config is loaded
     ledcWrite(BL_CHANNEL, 255);
 
