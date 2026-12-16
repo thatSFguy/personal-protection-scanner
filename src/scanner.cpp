@@ -1,6 +1,7 @@
 #include "scanner.h"
 #include "config.h"
 #include "lists.h"
+#include "signatures.h"
 #include "tracker.h"
 #include "ui.h"
 #include <WiFi.h>
@@ -118,10 +119,25 @@ static void processBleResults() {
     for (int i = 0; i < count; ++i) {
         NimBLEAdvertisedDevice dev = results.getDevice(i);
         String mac = String(dev.getAddress().toString().c_str());
+        if (isWhitelisted(mac)) continue;
         String name = String(dev.getName().c_str());
         int rssi = dev.getRSSI();
-        if (isWhitelisted(mac)) continue;
-        processDevice(mac, name, rssi, true, 0);
+
+        // 16-bit service UUIDs and service data UUIDs, for signature matching
+        uint16_t uuids[8];
+        int nUuids = 0;
+        for (int u = 0; u < dev.getServiceUUIDCount() && nUuids < 8; u++) {
+            NimBLEUUID id = dev.getServiceUUID(u);
+            if (id.bitSize() == 16) uuids[nUuids++] = id.getNative()->u16.value;
+        }
+        for (int u = 0; u < dev.getServiceDataCount() && nUuids < 8; u++) {
+            NimBLEUUID id = dev.getServiceDataUUID(u);
+            if (id.bitSize() == 16) uuids[nUuids++] = id.getNative()->u16.value;
+        }
+        std::string mfr = dev.haveManufacturerData() ? dev.getManufacturerData() : std::string();
+        int sig = matchBleSignature(mfr, uuids, nUuids);
+
+        processDevice(mac, name, rssi, true, 0, sig);
     }
 }
 
@@ -146,7 +162,7 @@ void scannerUpdate() {
         processed++;
 
         if (isWhitelisted(mac)) continue;
-        processDevice(mac, name, rssi, false, channel);
+        processDevice(mac, name, rssi, false, channel, SIG_NONE);
     }
 
     // BLE scan state machine

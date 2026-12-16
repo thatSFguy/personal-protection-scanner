@@ -10,6 +10,7 @@ struct Config {
     int maxDevices;      // Max tracked devices in memory
     int channelHopMs;    // Channel hop interval in ms
     int bleScanInterval; // Seconds between BLE scans
+    int dwellAlertMin;   // Minutes a tracker must stay near you before it alerts
 };
 extern Config cfg;
 

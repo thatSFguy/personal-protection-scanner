@@ -4,7 +4,7 @@
 #include <SixCell.h>
 #include <cmath>
 
-Config cfg = { 18, 3, 150, 500, 5 };
+Config cfg = { 18, 3, 150, 500, 5, 10 };
 
 int levelForMeters(int meters) {
     int best = CELL_LEVEL_MIN;
@@ -31,10 +31,11 @@ void loadConfig() {
         else if (key == "maxDevices") cfg.maxDevices = constrain(val, 50, 500);
         else if (key == "channelHopMs") cfg.channelHopMs = constrain(val, 100, 5000);
         else if (key == "bleScanInterval") cfg.bleScanInterval = constrain(val, 2, 30);
+        else if (key == "dwellAlertMin") cfg.dwellAlertMin = constrain(val, 2, 60);
     }
     f.close();
-    Serial.printf("Config loaded: cell=L%d (~%.0fm) follow=%d maxDev=%d chHop=%dms ble=%ds\n",
-                  cfg.cellLevel, sixcell_cell_size_m(cfg.cellLevel), cfg.followGrids, cfg.maxDevices, cfg.channelHopMs, cfg.bleScanInterval);
+    Serial.printf("Config loaded: cell=L%d (~%.0fm) follow=%d maxDev=%d chHop=%dms ble=%ds dwell=%dmin\n",
+                  cfg.cellLevel, sixcell_cell_size_m(cfg.cellLevel), cfg.followGrids, cfg.maxDevices, cfg.channelHopMs, cfg.bleScanInterval, cfg.dwellAlertMin);
 }
 
 void saveConfig() {
@@ -46,5 +47,6 @@ void saveConfig() {
     f.printf("maxDevices=%d\n", cfg.maxDevices);
     f.printf("channelHopMs=%d\n", cfg.channelHopMs);
     f.printf("bleScanInterval=%d\n", cfg.bleScanInterval);
+    f.printf("dwellAlertMin=%d\n", cfg.dwellAlertMin);
     f.close();
 }

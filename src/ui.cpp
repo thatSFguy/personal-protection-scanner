@@ -147,9 +147,9 @@ static void handleTouch(uint16_t x, uint16_t y) {
 }
 
 static void drawAlertScreen() {
-    bool isFlagged = alertFlagged;
-    alertFlagged = false;
-    alertFollowing = false;
+    AlertKind kind = pendingAlert;
+    pendingAlert = AlertKind::None;
+    bool isFlagged = kind == AlertKind::Flagged;
 
     uint16_t bgColor = isFlagged ? TFT_RED : TFT_ORANGE;
     uint16_t textColor = isFlagged ? TFT_WHITE : TFT_BLACK;
@@ -158,7 +158,7 @@ static void drawAlertScreen() {
     tft.setCursor(10, 20);
     tft.setTextSize(3);
     tft.setTextColor(textColor);
-    tft.println(isFlagged ? "FLAGGED!" : "FOLLOWING?");
+    tft.println(isFlagged ? "FLAGGED!" : kind == AlertKind::Tracker ? "TRACKER?" : "FOLLOWING?");
 
     tft.setTextSize(2);
     tft.setCursor(10, 60);
@@ -171,7 +171,7 @@ static void drawAlertScreen() {
     if (isFlagged) {
         tft.printf("Match: %s\n", alertReason.c_str());
     } else {
-        tft.printf("Seen in %d places\n", alertSpots);
+        tft.printf("%s\n", alertReason.c_str());
     }
 
     // Draw Monitor button (left half)
@@ -199,7 +199,7 @@ void uiUpdate() {
     }
 
     // Enter the persistent alert screen when a check raised an alert
-    if ((alertFlagged || alertFollowing) && !alertActive) {
+    if (pendingAlert != AlertKind::None && !alertActive) {
         alertActive = true;
         alertScreenDrawn = false;
     }

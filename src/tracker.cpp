@@ -2,12 +2,12 @@
 #include "alerts.h"
 #include "config.h"
 #include "position.h"
+#include "signatures.h"
 #include "storage.h"
 #include "ui.h"
 #include <climits>
 
 std::map<String, DeviceInfo> latestDevices;
-static std::map<String, PlaceTrack> placeTracking;
 
 // Track what's been logged to avoid duplicates: MAC -> last logged cell (0 = first seen without GPS)
 static std::map<String, sixcell_id_t> loggedCells;
@@ -23,19 +23,17 @@ static void evictOldest() {
     }
     if (oldestMac.length() > 0) {
         latestDevices.erase(oldestMac);
-        placeTracking.erase(oldestMac);
         loggedCells.erase(oldestMac);
     }
 }
 
 int placeCount(const String& mac) {
-    auto it = placeTracking.find(mac);
-    return it != placeTracking.end() ? it->second.places : 0;
+    auto it = latestDevices.find(mac);
+    return it != latestDevices.end() ? it->second.places : 0;
 }
 
 void forgetDevice(const String& mac) {
     latestDevices.erase(mac);
-    placeTracking.erase(mac);
     loggedCells.erase(mac);
 }
 
@@ -43,49 +41,78 @@ void clearLoggedCells() {
     loggedCells.clear();
 }
 
-void processDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel) {
-    // Evict if at capacity and this is a new MAC
-    if (latestDevices.find(mac) == latestDevices.end() &&
-        (int)latestDevices.size() >= cfg.maxDevices) {
-        evictOldest();
+// Threat score 0-100: places seen (up to 50), time nearby (up to 25), signature (up to 25)
+static uint8_t computeScore(const DeviceInfo& d) {
+    float places = min(d.places, cfg.followGrids) / (float)cfg.followGrids;
+    float dwellMin = d.dwellSec() / 60.0f;
+    float dwell = min(dwellMin, (float)cfg.dwellAlertMin) / cfg.dwellAlertMin;
+    int sigPts = 0;
+    if (const Signature* s = signatureById(d.sig)) {
+        sigPts = s->conf == Confidence::High ? 25 : s->conf == Confidence::Medium ? 15 : 5;
+    }
+    int score = (int)(places * 50 + dwell * 25 + 0.5f) + sigPts;
+    return (uint8_t)min(score, 100);
+}
+
+static void countPlace(DeviceInfo& d, sixcell_id_t cell) {
+    sixcell_id_t near[9];
+    int nearCount = 0;
+    sixcell_neighbors(cell, 1, near, 9, &nearCount);
+    for (sixcell_id_t a : d.anchors) {
+        for (int i = 0; i < nearCount; i++) {
+            if (near[i] == a) return;  // same place
+        }
+    }
+    d.anchors.push_back(cell);
+    d.places++;
+    // Cap stored anchors per device; the place count keeps growing
+    if ((int)d.anchors.size() > cfg.followGrids * 3) {
+        d.anchors.erase(d.anchors.begin());
+    }
+}
+
+void processDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel, int sig) {
+    unsigned long now = millis();
+    auto it = latestDevices.find(mac);
+    if (it == latestDevices.end()) {
+        if ((int)latestDevices.size() >= cfg.maxDevices) evictOldest();
+        DeviceInfo fresh;
+        fresh.mac = mac;
+        fresh.name = mac;
+        fresh.rssi = rssi;
+        fresh.channel = channel;
+        fresh.isBLE = isBLE;
+        fresh.sig = SIG_NONE;
+        fresh.runStart = now;
+        fresh.lastSeen = now;
+        fresh.places = 0;
+        fresh.score = 0;
+        it = latestDevices.emplace(mac, fresh).first;
+    }
+    DeviceInfo& d = it->second;
+
+    if (now - d.lastSeen > DWELL_GAP_MS) d.runStart = now;  // was gone: start a new stretch
+    d.lastSeen = now;
+    if (name.length() > 0) d.name = name;
+    d.rssi = rssi;
+    d.channel = channel;
+    if (sig != SIG_NONE && d.sig != sig) {
+        d.sig = sig;
+        Serial.printf("Signature %s: %s rssi=%d\n", signatureById(sig)->key, mac.c_str(), rssi);
     }
 
-    // Update latest info
-    latestDevices[mac] = {mac, name.length() > 0 ? name : mac, rssi, channel, isBLE, millis()};
-
-    // Place tracking
     sixcell_id_t cell = currentCell;
-    if (cell != 0) {
-        auto& track = placeTracking[mac];
-        sixcell_id_t near[9];
-        int nearCount = 0;
-        sixcell_neighbors(cell, 1, near, 9, &nearCount);
-        bool known = false;
-        for (sixcell_id_t a : track.anchors) {
-            for (int i = 0; i < nearCount && !known; i++) known = (near[i] == a);
-            if (known) break;
-        }
-        if (!known) {
-            track.anchors.push_back(cell);
-            track.places++;
-            // Cap stored anchors per device; the place count keeps growing
-            if ((int)track.anchors.size() > cfg.followGrids * 3) {
-                track.anchors.erase(track.anchors.begin());
-            }
-        }
-    }
+    if (cell != 0) countPlace(d, cell);
+    d.score = computeScore(d);
 
     // Only log when device enters a new cell (or first seen with no GPS)
     auto logIt = loggedCells.find(mac);
     if (logIt == loggedCells.end() || logIt->second != cell) {
         loggedCells[mac] = cell;
-        logDevice(mac, name, rssi, isBLE, channel, curLat(), curLon(), cell);
+        const Signature* s = signatureById(d.sig);
+        logDevice(mac, name, rssi, isBLE, channel, curLat(), curLon(), cell, s ? s->key : "");
     }
 
-    checkAlert(mac, name, isBLE);
-    if (cell != 0) {
-        checkFollowing(mac, name, isBLE);
-    }
-
+    checkAlerts(d);
     uiRequestRedraw();
 }
