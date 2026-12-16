@@ -7,14 +7,14 @@
 
 namespace {
 
-enum class Item { PlaceSpacing, FollowPlaces, DwellMin, Brightness, BleInterval, ChannelHop, MaxDevices, Orientation, ClearLog };
+enum class Item { PlaceSpacing, FollowPlaces, DwellMin, Brightness, BleInterval, ChannelHop, Touch, Orientation, ClearLog };
 const Item ITEMS[9] = {Item::PlaceSpacing, Item::FollowPlaces, Item::DwellMin,
                        Item::Brightness, Item::BleInterval, Item::ChannelHop,
-                       Item::MaxDevices, Item::Orientation, Item::ClearLog};
+                       Item::Touch, Item::Orientation, Item::ClearLog};
 const char* ORIENTATIONS[4] = {"Portrait", "Landscape", "Portrait 180", "Landsc. 180"};
 
 // Items drawn as one button that acts on a tap instead of -/+
-bool singleButton(Item it) { return it == Item::ClearLog || it == Item::Orientation; }
+bool singleButton(Item it) { return it == Item::ClearLog || it == Item::Orientation || it == Item::Touch; }
 
 int cols() { return portrait() ? 2 : 3; }
 Rect cellRect(int i) {
@@ -36,7 +36,7 @@ Spec spec(Item it) {
         case Item::Brightness:   return {"Brightness %",   &cfg.brightness, 10, 100, 10};
         case Item::BleInterval:  return {"BLE every s",    &cfg.bleScanInterval, 2, 30, 1};
         case Item::ChannelHop:   return {"WiFi hop ms",    &cfg.channelHopMs, 100, 5000, 100};
-        case Item::MaxDevices:   return {"Max devices",    &cfg.maxDevices, 50, 500, 50};
+        case Item::Touch:        return {"Touch",          nullptr, 0, 0, 0};
         case Item::Orientation:  return {"Screen",         &cfg.orientation, 0, 3, 1};
         default:                 return {"Log file",       nullptr, 0, 0, 0};
     }
@@ -67,6 +67,8 @@ struct SettingsScreen : Screen {
             bool armed = millis() < clearArmedUntil;
             drawButton(tft, controlRect(c), armed ? "Tap again" : "Clear",
                        armed ? Col::ALERT : Col::PANEL2, armed ? TFT_BLACK : Col::TEXT, 2);
+        } else if (it == Item::Touch) {
+            drawButton(tft, controlRect(c), "Calibrate", Col::PANEL2, Col::TEXT, 2);
         } else if (it == Item::Orientation) {
             drawButton(tft, controlRect(c), valueText(it).c_str(), Col::PANEL2, Col::TEXT, 2);
         } else {
@@ -110,8 +112,14 @@ struct SettingsScreen : Screen {
             if (!c.hit(x, y)) continue;
             Item it = ITEMS[i];
             if (it == Item::Orientation) {
-                if (controlRect(c).hit(x, y)) change(it, +1);
+                if (controlRect(c).hit(x, y)) {
+                    change(it, +1);
+                    if (!uiTouchCalibrated()) uiCalibrateTouch();
+                }
                 return;  // the whole screen redraws in the new orientation
+            } else if (it == Item::Touch) {
+                if (controlRect(c).hit(x, y)) uiCalibrateTouch();
+                return;
             } else if (it == Item::ClearLog) {
                 if (millis() < clearArmedUntil) {
                     clearLog();

@@ -23,7 +23,7 @@ A revamp is in progress; see "Revamp plan" below.
 - PlatformIO env `esp32-2432s028r` (board `esp32dev`, Arduino framework)
 - Libraries: NimBLE-Arduino, TinyGPSPlus, SD, SixCell v1.0.0 (S2 cell IDs), and TFT_eSPI vendored in `lib/TFT_eSPI`
 - **The active display config is `lib/TFT_eSPI/User_Setup.h`** (the Marauder CYD setup with SOFTSPI touch and the HSPI port).
-- Touch calibration is hard-coded in `src/ui.cpp` (`touchCal`, one row per rotation; rotation 0 is the measured v0.5 portrait calibration, the others are derived from it). Every tap is printed to serial as `Touch x,y`
+- Touch calibration: Settings > Touch > Calibrate runs TFT_eSPI calibrateTouch for the current orientation and saves it to `/touch.txt` (`rotation,p0,p1,p2,p3,flags`). An orientation without a saved calibration calibrates automatically when chosen or at boot (portrait falls back to the measured v0.5 values in `src/ui.cpp`). Every tap is printed to serial as `Touch x,y raw rx,ry rot r`
 
 ## SD card files
 

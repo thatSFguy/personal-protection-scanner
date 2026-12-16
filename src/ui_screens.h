@@ -23,7 +23,9 @@ void uiShowDetail(const String& mac);   // open device detail over the current t
 void uiBack();                          // close detail: back to the tab it opened from
 void uiInvalidate();                    // full redraw of the current screen
 void uiApplyBrightness();
-void uiApplyRotation();                 // after flipScreen changes
+void uiApplyRotation();                 // after the orientation changes
+void uiCalibrateTouch();                // run touch calibration for the current orientation
+bool uiTouchCalibrated();               // current orientation has a measured calibration
 
 // Device detail target
 extern String detailMac;

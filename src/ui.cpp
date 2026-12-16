@@ -9,14 +9,18 @@
 #include "scanner.h"
 #include "storage.h"
 #include "zones.h"
+#include <SD.h>
 
 static const int TFT_BACKLIGHT = 21;
 static const int BL_CHANNEL = 0;
 static const int BOOT_BUTTON = 0;
 
-// Touch calibration per TFT rotation, from the v0.5 portrait calibration (rotation 0).
-// Flags: 1 = swap axes, 2 = invert x, 4 = invert y. Rotation 1 swaps the axes (MADCTL MV);
-// rotations 2 and 3 are 0 and 1 turned 180 degrees, so both axes invert relative to those.
+// Touch calibration per TFT rotation. Defaults: rotation 0 is the measured v0.5 portrait
+// calibration, the others are guesses derived from it. Calibrating on the device
+// (Settings > Touch) replaces a row and saves it to /touch.txt.
+// Flags: 1 = swap axes, 2 = invert x, 4 = invert y.
+static const char* TOUCH_PATH = "/touch.txt";
+static bool touchCalibrated[4] = {false, false, false, false};
 static uint16_t touchCal[4][5] = {
     {339, 3470, 237, 3438, 2},          // 0 portrait (v0.5 calibration)
     {237, 3438, 339, 3470, 1},          // 1 landscape
@@ -59,6 +63,69 @@ void uiBack() {
 
 void uiApplyBrightness() {
     ledcWrite(BL_CHANNEL, screenOn ? cfg.brightness * 255 / 100 : 0);
+}
+
+static void loadTouchCal() {
+    if (!sdReady || !SD.exists(TOUCH_PATH)) return;
+    File f = SD.open(TOUCH_PATH, FILE_READ);
+    if (!f) return;
+    // One line per calibrated rotation: rotation,p0,p1,p2,p3,flags
+    while (f.available()) {
+        String line = f.readStringUntil('\n');
+        line.trim();
+        int v[6], n = 0, start = 0;
+        while (n < 6 && start <= (int)line.length()) {
+            int comma = line.indexOf(',', start);
+            if (comma < 0) comma = line.length();
+            v[n++] = line.substring(start, comma).toInt();
+            start = comma + 1;
+        }
+        if (n == 6 && v[0] >= 0 && v[0] < 4) {
+            for (int i = 0; i < 5; i++) touchCal[v[0]][i] = v[i + 1];
+            touchCalibrated[v[0]] = true;
+        }
+    }
+    f.close();
+}
+
+static void saveTouchCal() {
+    if (!sdReady) return;
+    File f = SD.open(TOUCH_PATH, FILE_WRITE);
+    if (!f) return;
+    for (int r = 0; r < 4; r++) {
+        if (!touchCalibrated[r]) continue;
+        f.printf("%d,%u,%u,%u,%u,%u\n", r, touchCal[r][0], touchCal[r][1], touchCal[r][2], touchCal[r][3], touchCal[r][4]);
+    }
+    f.close();
+}
+
+void uiCalibrateTouch() {
+    int r = constrain(cfg.orientation, 0, 3);
+    tft.fillScreen(Col::BG);
+    tft.setTextDatum(MC_DATUM);
+    tft.setTextColor(Col::TEXT, Col::BG);
+    tft.drawString("Touch calibration", SCREEN_W / 2, SCREEN_H / 2 - 30, 4);
+    tft.setTextColor(Col::MUTED, Col::BG);
+    tft.drawString("Tap the tip of each arrow", SCREEN_W / 2, SCREEN_H / 2 + 4, 2);
+    tft.drawString("as it appears in the corners", SCREEN_W / 2, SCREEN_H / 2 + 22, 2);
+    tft.setTextDatum(TL_DATUM);
+    uint16_t cal[5];
+    tft.calibrateTouch(cal, Col::WARN, Col::BG, 15);
+    for (int i = 0; i < 5; i++) touchCal[r][i] = cal[i];
+    touchCalibrated[r] = true;
+    tft.setTouch(touchCal[r]);
+    saveTouchCal();
+    Serial.printf("Touch calibrated for rotation %d: %u,%u,%u,%u,%u\n", r, cal[0], cal[1], cal[2], cal[3], cal[4]);
+    // Let the finger lift before normal touch handling resumes
+    uint16_t x, y;
+    unsigned long until = millis() + 400;
+    while (millis() < until) { if (tft.getTouch(&x, &y)) until = millis() + 400; delay(20); }
+    tft.fillScreen(Col::BG);
+    fullPending = true;
+}
+
+bool uiTouchCalibrated() {
+    return touchCalibrated[constrain(cfg.orientation, 0, 3)] || cfg.orientation == 0;
 }
 
 void uiApplyRotation() {
@@ -110,7 +177,9 @@ void uiSplashLine(const char* msg) {
 
 void uiSplashDone() {
     // Settings are loaded now: apply them
+    loadTouchCal();
     uiApplyRotation();
+    if (!uiTouchCalibrated()) uiCalibrateTouch();
     uiApplyBrightness();
     Serial.printf("UI ready, free heap %d\n", ESP.getFreeHeap());
     current = &homeScreen;
@@ -189,7 +258,9 @@ static Screen& tabScreen(int i) {
 }
 
 static void handleTouch(int x, int y) {
-    Serial.printf("Touch %d,%d\n", x, y);
+    uint16_t rx = 0, ry = 0;
+    tft.getTouchRaw(&rx, &ry);
+    Serial.printf("Touch %d,%d raw %u,%u rot %d\n", x, y, rx, ry, cfg.orientation);
     if (!screenOn) {
         setScreenOn(true);
         return;
