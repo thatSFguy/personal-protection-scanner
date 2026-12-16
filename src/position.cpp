@@ -20,9 +20,41 @@ TinyGPSPlus gps;
 
 sixcell_id_t currentCell = 0;
 int currentZone = -1;
-static uint16_t placeId = 0;      // last place started (0 = none yet)
+static uint16_t placeId = 0;      // current place (0 = none yet)
 static bool placeActive = false;
 static double placeLat = 0, placeLon = 0;
+static uint16_t nextPlaceId = 1;
+
+// Places are geographic: coming back within placeSpacingM of an earlier place reuses its ID,
+// so driving the same road out and back does not double the places a roadside device is seen in.
+struct PlaceAnchor { uint16_t id; float lat, lon; };
+static const int MAX_ANCHORS = 128;  // oldest is replaced when full
+static PlaceAnchor anchors[MAX_ANCHORS];
+static int anchorCount = 0, anchorNext = 0;
+
+static void enterPlace(double lat, double lon) {
+    int best = -1;
+    double bestD = cfg.placeSpacingM;
+    for (int i = 0; i < anchorCount; i++) {
+        double dd = distanceM(lat, lon, anchors[i].lat, anchors[i].lon);
+        if (dd < bestD) { bestD = dd; best = i; }
+    }
+    if (best >= 0) {
+        placeId = anchors[best].id;
+        placeLat = anchors[best].lat;
+        placeLon = anchors[best].lon;
+        Serial.printf("Back at place %u (%.0f m away)\n", placeId, bestD);
+        return;
+    }
+    placeId = nextPlaceId;
+    nextPlaceId = nextPlaceId == 0xFFFF ? 1 : nextPlaceId + 1;
+    placeLat = lat;
+    placeLon = lon;
+    anchors[anchorNext] = {placeId, (float)lat, (float)lon};
+    anchorNext = (anchorNext + 1) % MAX_ANCHORS;
+    if (anchorCount < MAX_ANCHORS) anchorCount++;
+    Serial.printf("Place %u at %.6f,%.6f (%d sats)\n", placeId, lat, lon, (int)gps.satellites.value());
+}
 char currentCellText[SIXCELL_TEXT_SIZE] = "";
 
 void positionBegin() {
@@ -84,15 +116,14 @@ void positionUpdate() {
     currentCell = cell;
 
     static unsigned long lastZoneCheck = 0;
-    if (millis() - lastZoneCheck >= 2000) {
+    static bool zoneChecked = false;
+    if (!zoneChecked || millis() - lastZoneCheck >= 2000) {
+        zoneChecked = true;
         lastZoneCheck = millis();
         currentZone = zoneNow();
     }
-    placeActive = goodFix() && currentZone < 0;
-    if (placeActive && (placeId == 0 || distanceM(curLat(), curLon(), placeLat, placeLon) >= cfg.placeSpacingM)) {
-        placeId = placeId == 0xFFFF ? 1 : placeId + 1;
-        placeLat = curLat();
-        placeLon = curLon();
-        Serial.printf("Place %u at %.6f,%.6f (%d sats)\n", placeId, placeLat, placeLon, (int)gps.satellites.value());
-    }
+    // No places in the first 30 s after boot: a safe place known by its WiFi needs time to hear it
+    placeActive = millis() > 30000 && goodFix() && currentZone < 0;
+    if (placeActive && (placeId == 0 || distanceM(curLat(), curLon(), placeLat, placeLon) >= cfg.placeSpacingM))
+        enterPlace(curLat(), curLon());
 }

@@ -14,3 +14,13 @@ void logDevice(const String& mac, const String& name, int rssi, bool isBLE, int 
 
 // Delete and reopen /devices.jsonl
 void clearLog();
+
+// Serial commands for copying files off the card without removing it:
+//   ls           list files in / with sizes
+//   cat <path>   print a file between "-----BEGIN <path> <size>-----" and "-----END <path>-----"
+//   clearlog     delete /devices.jsonl (settings, lists and safe places are kept)
+void storageSerialCommands();
+
+// /health.txt: one line at boot (reset reason) and every 5 minutes (uptime, memory, devices)
+void healthBoot();
+void healthUpdate(int devices);

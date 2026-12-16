@@ -1,5 +1,8 @@
 #include "storage.h"
 #include "position.h"
+#include "config.h"
+#include "tracker.h"
+#include <esp_system.h>
 #include <FS.h>
 #include <SD.h>
 
@@ -37,6 +40,75 @@ void logDevice(const String& mac, const String& name, int rssi, bool isBLE, int 
         lat, lon, cellText, sigKey, millis() / 1000, (unsigned long)gpsUnixTime());
     logFile.println(buf);
     logFile.flush();
+}
+
+static const char* HEALTH_PATH = "/health.txt";
+
+static void healthLine(const char* line) {
+    Serial.println(line);
+    if (!sdReady) return;
+    File f = SD.open(HEALTH_PATH, FILE_APPEND);
+    if (!f) return;
+    f.println(line);
+    f.close();
+}
+
+void healthBoot() {
+    static const char* REASONS[] = {"unknown", "power-on", "external", "software", "panic", "int-watchdog",
+                                    "task-watchdog", "watchdog", "deep-sleep", "brownout", "sdio"};
+    int r = (int)esp_reset_reason();
+    char line[96];
+    snprintf(line, sizeof(line), "boot fw=%s reason=%s utc=%lu", FW_VERSION,
+             r >= 0 && r <= 10 ? REASONS[r] : "other", (unsigned long)gpsUnixTime());
+    healthLine(line);
+}
+
+void healthUpdate(int devices) {
+    static unsigned long last = 0;
+    if (millis() - last < 5UL * 60 * 1000) return;
+    last = millis();
+    char line[128];
+    snprintf(line, sizeof(line), "up=%lumin heap=%u minheap=%u maxblock=%u devices=%d utc=%lu",
+             millis() / 60000, (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMinFreeHeap(),
+             (unsigned)ESP.getMaxAllocHeap(), devices, (unsigned long)gpsUnixTime());
+    healthLine(line);
+}
+
+static void listFiles() {
+    File root = SD.open("/");
+    for (File f = root.openNextFile(); f; f = root.openNextFile())
+        Serial.printf("FILE %s %u\n", f.name(), (unsigned)f.size());
+    Serial.println("-----LS END-----");
+}
+
+static void catFile(const String& path) {
+    if (logFile) logFile.flush();
+    File f = SD.open(path, FILE_READ);
+    if (!f) { Serial.printf("-----NO FILE %s-----\n", path.c_str()); return; }
+    Serial.printf("\n-----BEGIN %s %u-----\n", path.c_str(), (unsigned)f.size());
+    uint8_t buf[512];
+    while (int n = f.read(buf, sizeof(buf))) Serial.write(buf, n);
+    f.close();
+    Serial.printf("\n-----END %s-----\n", path.c_str());
+}
+
+void storageSerialCommands() {
+    static String line;
+    while (Serial.available()) {
+        char c = Serial.read();
+        if (c != '\n' && c != '\r') { if (line.length() < 80) line += c; continue; }
+        line.trim();
+        if (line.length() && sdReady) {
+            if (line == "ls") listFiles();
+            else if (line.startsWith("cat ")) catFile(line.substring(4));
+            else if (line == "clearlog") {
+                clearLog();
+                clearLoggedCells();  // log each device again from now on
+                Serial.println("-----CLEARED-----");
+            }
+        }
+        line = "";
+    }
 }
 
 void clearLog() {

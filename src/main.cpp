@@ -8,6 +8,7 @@
 #include "position.h"
 #include "scanner.h"
 #include "storage.h"
+#include "tracker.h"
 #include "ui.h"
 #include "zones.h"
 
@@ -28,6 +29,7 @@ void setup() {
     scannerBegin();
 
     loadConfig();
+    healthBoot();
     listsBegin();
     zonesBegin();
 
@@ -40,5 +42,7 @@ void loop() {
     uiUpdate();
     buzzerUpdate();
     scannerUpdate();
+    storageSerialCommands();
+    healthUpdate((int)latestDevices.size());
     delay(20);
 }

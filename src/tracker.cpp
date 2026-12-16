@@ -5,6 +5,7 @@
 #include "signatures.h"
 #include "storage.h"
 #include "ui.h"
+#include "zones.h"
 #include <climits>
 
 std::map<String, DeviceInfo> latestDevices;
@@ -45,14 +46,22 @@ void resetPlaces() {
     for (auto& p : latestDevices) {
         p.second.placeIds.clear();
         p.second.places = 0;
+        p.second.hasBox = false;
         p.second.score = 0;
     }
     loggedCells.clear();
 }
 
-// Threat score 0-100: places seen (up to 50), time nearby (up to 25), signature (up to 25)
+float DeviceInfo::spreadM() const {
+    return hasBox ? (float)distanceM(minLat, minLon, maxLat, maxLon) : 0.0f;
+}
+
+// Threat score 0-100: places seen (up to 50), time nearby (up to 25), signature (up to 25).
+// The places part scales with how far apart they are: a roadside router seen from several
+// spots on one street stays low, a device seen across town gets the full 50.
 static uint8_t computeScore(const DeviceInfo& d) {
     float places = min(d.places, cfg.followGrids) / (float)cfg.followGrids;
+    places *= min(1.0f, d.spreadM() / (float)cfg.followSpreadM);
     float dwellMin = d.dwellSec() / 60.0f;
     float dwell = min(dwellMin, (float)cfg.dwellAlertMin) / cfg.dwellAlertMin;
     int sigPts = 0;
@@ -64,6 +73,15 @@ static uint8_t computeScore(const DeviceInfo& d) {
 }
 
 static void countPlace(DeviceInfo& d, uint16_t place) {
+    float lat = curLat(), lon = curLon();
+    if (!d.hasBox) {
+        d.minLat = d.maxLat = lat;
+        d.minLon = d.maxLon = lon;
+        d.hasBox = true;
+    } else {
+        d.minLat = min(d.minLat, lat); d.maxLat = max(d.maxLat, lat);
+        d.minLon = min(d.minLon, lon); d.maxLon = max(d.maxLon, lon);
+    }
     for (uint16_t p : d.placeIds) if (p == place) return;
     d.placeIds.push_back(place);
     d.places++;
@@ -83,7 +101,10 @@ void processDevice(const String& mac, const String& name, int rssi, bool isBLE, 
         fresh.channel = channel;
         fresh.isBLE = isBLE;
         fresh.sig = SIG_NONE;
+        fresh.firstSeen = now;
         fresh.runStart = now;
+        fresh.hasBox = false;
+        fresh.minLat = fresh.maxLat = fresh.minLon = fresh.maxLon = 0;
         fresh.lastSeen = now;
         fresh.places = 0;
         fresh.score = 0;

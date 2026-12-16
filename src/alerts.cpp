@@ -69,8 +69,12 @@ void checkAlerts(const DeviceInfo& d) {
     // In a safe place only the flag list alerts
     if (currentZone >= 0) return;
 
-    if (d.places >= cfg.followGrids) {
-        raise(AlertKind::Following, d, String("Seen in ") + d.places + " places");
+    // Following: enough places, spread far enough apart that a fixed device can't explain it,
+    // and around for long enough that a car beside you in traffic doesn't count
+    bool spreadOk = d.spreadM() >= cfg.followSpreadM;
+    if (d.places >= cfg.followGrids && spreadOk && d.knownMin() >= (unsigned long)cfg.dwellAlertMin) {
+        raise(AlertKind::Following, d, String("Seen in ") + d.places + " places, " +
+              String(d.spreadM() / 1000.0f, 1) + " km apart, " + d.knownMin() + " min");
         return;
     }
 
@@ -79,7 +83,7 @@ void checkAlerts(const DeviceInfo& d) {
     if (s && s->tracker && !snoozed) {
         unsigned long dwellMin = d.dwellSec() / 60;
         bool strong = s->conf >= Confidence::Medium;
-        if ((strong && dwellMin >= (unsigned long)cfg.dwellAlertMin) || d.places >= 2) {
+        if ((strong && dwellMin >= (unsigned long)cfg.dwellAlertMin) || (d.places >= 2 && spreadOk)) {
             raise(AlertKind::Tracker, d, String(s->label) + ", near you " + dwellMin + " min");
         }
     }

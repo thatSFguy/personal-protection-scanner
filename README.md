@@ -38,9 +38,18 @@ GPS indoors is unreliable: during testing the fix wandered about 300 m in two mi
 
 - you are at least **200 m** (adjustable) from the previous place,
 - the fix has **6 or more satellites**, and
-- you are **outside every safe place**.
+- you are **outside every safe place**, and
+- the scanner has been on for 30 seconds (so a safe place known by its WiFi is recognized first).
 
-A device seen in **3 places** (adjustable) raises a **Following** alert.
+Places are geographic: coming back within 200 m of an earlier place reuses it, so driving the same road out and back doesn't double anything.
+
+A device raises a **Following** alert when all three hold:
+
+- it was seen in **3 places** (adjustable),
+- those places are at least **1.5 km** apart (`followSpreadM` in `config.txt`), and
+- it has been near you for at least **10 minutes** (the *Tracker min* setting).
+
+The spread and time rules come from a real test drive (home → gym 5 km away → home, with two housemates). With places alone, about 250 devices would have alerted: every router along the road was seen once going and once coming back, and cars beside you in traffic picked up three places in a minute. With all three rules, only the two Bluetooth devices that rode along the whole time remained, which is exactly what *Ignore* is for.
 
 **Safe places** are saved from the device (Lists > Places > *Save this location*). Each one stores a GPS circle and a **WiFi fingerprint**: the 8 strongest fixed access points heard at that moment (randomized phone-hotspot addresses are skipped). You are "in" a safe place when GPS puts you inside its circle, or when enough of its access points were heard in the last 2 minutes. That works indoors, even with no GPS fix at all.
 
@@ -50,7 +59,7 @@ A device seen in **3 places** (adjustable) raises a **Following** alert.
 
 | Part | Points | How |
 |---|---|---|
-| Places seen | up to 50 | 50 × places ÷ the alert threshold (3) |
+| Places seen | up to 50 | 50 × places ÷ the alert threshold (3), scaled down when they are less than 1.5 km apart |
 | Time near you | up to 25 | 25 × minutes ÷ the tracker minutes (10); restarts after a 3-minute gap |
 | Signature | up to 25 | High confidence 25, Medium 15, Low 5 |
 
@@ -63,8 +72,8 @@ A score of 40 or more shows amber (watching) in the lists. The score orders the 
 | Alert | Fires when |
 |---|---|
 | **Flagged** | the MAC or name matches the flag list (camera vendors and names are preloaded) |
-| **Following** | the device was seen in 3 or more places |
-| **Tracker** | a High or Medium tracker signature stays near you for 10 minutes, or any tracker is seen in 2 or more places |
+| **Following** | the device was seen in 3 or more places at least 1.5 km apart, over at least 10 minutes |
+| **Tracker** | a High or Medium tracker signature stays near you for 10 minutes, or any tracker is seen in 2 or more places at least 1.5 km apart |
 
 Only flag-list matches alert inside a safe place. One alert shows at a time; others queue behind it with a "+N more" note.
 
@@ -169,30 +178,38 @@ The screen turns off after a minute without a touch (**Sleep after** in Settings
 | File | Contents |
 |---|---|
 | `devices.jsonl` | one line per sighting when a device enters a new cell: `{"mac","name","rssi","type","channel","lat","lon","cell","sig","ts","utc"}` |
-| `config.txt` | the settings above, plus `cellLevel` (S2 level for the log, default 18 ≈ 35 m) and `maxDevices` |
+| `config.txt` | the settings above, plus `followSpreadM` (how far apart places must be for a following alert, default 1500), `cellLevel` (S2 level for the log, default 18 ≈ 35 m) and `maxDevices` |
 | `whitelist.txt` | ignored MACs |
 | `flagged.txt` | MAC and name prefixes that always alert (created with camera vendor defaults) |
 | `zones.txt` | safe places: `name,lat,lon,radiusM,bssid;bssid;...` |
 | `touch.txt` | touch calibration per orientation |
+| `health.txt` | a line at each boot with the restart reason, and every 5 minutes with uptime and free memory |
 
 `ts` is seconds since boot (it restarts at 0 each power-up). `utc` is the GPS time as Unix seconds, or 0 before the GPS has the time (logs from before v0.6 don't have it). `cell` is a [SixCell](https://github.com/thatSFguy/SixCell) text ID, the same cell Google's S2 library gives, so logs can be mapped with any S2 tool.
 
 ## Viewing your logs
 
-[`docs/index.html`](docs/index.html) is a log viewer that runs entirely in the browser. Copy the files from the SD card, open the page and drop in `devices.jsonl` (plus `zones.txt`, `whitelist.txt` and `flagged.txt` if you want safe places, ignored devices and flags applied). It shows:
+[`docs/index.html`](docs/index.html) is a log viewer that runs entirely in the browser. Two ways to get the files in:
 
-- totals: sightings, devices, trackers, flagged devices, devices seen in 2+ places
+- **Copy from scanner (USB)**: plug the scanner into the computer and click the button (Chrome or Edge). The page copies `devices.jsonl`, `zones.txt`, `whitelist.txt` and `flagged.txt` over the USB cable, so the SD card stays in the case. It runs at serial speed, about 11 KB a second (a 3 MB log takes about 4 minutes). **Clear log on scanner** then starts a fresh log; settings, lists and safe places are kept.
+- **Drop files** copied from the SD card onto the page.
+
+It shows:
+
+- totals: sightings, devices, trackers, flagged devices, devices that would raise a following alert
 - a sortable device table scored the same way as on the scanner (places, time near you, tracker signature), with filters
 - a map of your route, your safe places, and where the selected device was seen, with its places circled
-- downloads: the table as CSV, and sightings as GeoJSON or KML for Google Earth, QGIS or geojson.io
+- downloads: the log itself, the table as CSV, and sightings as GeoJSON or KML for Google Earth, QGIS or geojson.io
 
 Your files are never uploaded. The map has an optional **Street map** switch (off by default) that loads OpenStreetMap tiles; turning it on lets OpenStreetMap see the area you are viewing.
 
 To try it without a scanner, serve the `docs` folder (`python3 -m http.server -d docs`) and open `http://localhost:8000/?sample`. The sample in `docs/sample` is made-up data, generated by `make_sample.py`. Once the repository is public, GitHub Pages can serve the `docs` folder as the viewer's website.
 
+The USB copy uses three commands on the scanner's serial port (115200 baud), which also work from any serial terminal: `ls`, `cat <path>` and `clearlog`. USB mass storage isn't possible on this board: its USB port goes through a USB-to-serial chip, not the ESP32.
+
 ## Limitations
 
-- **Rotating Bluetooth addresses.** AirTags and most phones change their Bluetooth MAC every 15 minutes or so. Each change looks like a new device, so its places and time nearby start over. Linking old and new addresses is planned.
+- **Rotating Bluetooth addresses.** AirTags and most phones change their Bluetooth MAC every 15 minutes or so. Each change looks like a new device, so its places and time nearby start over. In practice the phones of people traveling with you show up as a new device every drive, and usually stay under the 10-minute rule. Linking old and new addresses is planned.
 - **WiFi sees access points only.** The scanner reads beacons and probe responses, so it catches routers and phone hotspots, not phones that are merely scanning.
 - **A short signature list.** Three tracker families today; anything else relies on the places and time rules.
 - **It is a helper, not a guarantee.** Few or no alerts does not prove nobody is tracking you. If you believe you are in danger, contact local authorities or a support organization.

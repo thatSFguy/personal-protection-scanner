@@ -87,6 +87,11 @@
       <span class="muted"><span class="mono">devices.jsonl</span> (required), plus <span class="mono">zones.txt</span>, <span class="mono">whitelist.txt</span> and <span class="mono">flagged.txt</span> if you have them</span>
     </div>
     <input id="picker" type="file" multiple accept=".jsonl,.json,.txt,.log" class="hidden">
+    <div class="row" id="usbrow" style="margin-top:12px">
+      <button id="usbCopy" type="button">Copy from scanner (USB)</button>
+      <button id="usbClear" type="button" disabled>Clear log on scanner</button>
+      <span class="muted" id="usbStatus">Plug the scanner into this computer, then copy its files without taking out the SD card (Chrome or Edge).</span>
+    </div>
     <div class="row" id="files"><button id="sample" type="button">Try the sample log</button><span class="muted" id="status"></span></div>
   </section>
 
@@ -101,7 +106,7 @@
         <input id="q" type="search" placeholder="Search MAC or name" aria-label="Search MAC or name">
         <select id="ftype" aria-label="Type"><option value="">WiFi + BLE</option><option value="wifi">WiFi</option><option value="ble">BLE</option></select>
         <label class="inline"><input id="ftrack" type="checkbox"> Trackers only</label>
-        <label class="inline"><input id="fmulti" type="checkbox" checked> 2+ places</label>
+        <label class="inline"><input id="fmulti" type="checkbox" checked> Score 40+</label>
         <label class="inline"><input id="fign" type="checkbox" checked> Hide ignored</label>
         <span class="muted" id="count"></span>
       </div>
@@ -111,8 +116,9 @@
           <label class="inline">Place every <input id="spacing" type="number" min="50" max="2000" step="50" value="200"> m</label>
           <label class="inline">Alert places <input id="alertPlaces" type="number" min="2" max="20" value="3"></label>
           <label class="inline">Tracker min <input id="dwellMin" type="number" min="1" max="120" value="10"></label>
+          <label class="inline">Follow spread <input id="spreadKm" type="number" min="0.3" max="50" step="0.1" value="1.5"> km</label>
         </div>
-        <div class="note">Sightings inside a safe place from <span class="mono">zones.txt</span> don't count as places. Time near you comes from the first and last sighting in each power-up, so it is an estimate: the scanner only logs a device again when you move to a new cell.</div>
+        <div class="note">A device counts as <b>following</b> when it was seen in at least <i>Alert places</i> places, those places are at least <i>Follow spread</i> apart (so a router you drive past on one street doesn't count), and it was near you for at least <i>Tracker min</i> minutes (so a car beside you at a light doesn't count). The places part of the score scales with the spread. Sightings inside a safe place from <span class="mono">zones.txt</span> don't count as places. Time near you comes from the first and last sighting in each power-up, so it is an estimate: the scanner only logs a device again when you move to a new cell.</div>
       </details>
       <div class="tablewrap">
         <table>
@@ -135,6 +141,7 @@
         <button id="csv" type="button">Download table (CSV)</button>
         <button id="geojson" type="button">Download shown devices (GeoJSON)</button>
         <button id="kml" type="button">Download shown devices (KML)</button>
+        <button id="rawlog" type="button">Download the log (devices.jsonl)</button>
       </div>
     </div>
 
@@ -216,6 +223,113 @@ async function loadSample() {
 
 function setStatus(msg) { $("status").textContent = msg; }
 
+// ---- Copy from the scanner over USB (Web Serial: Chrome and Edge) ----
+// The firmware answers "ls", "cat <path>" and "clearlog" on its USB serial port (115200 baud).
+const usb = { port: null, reader: null, buf: "", writer: null };
+function usbSay(msg) { $("usbStatus").textContent = msg; }
+if (!("serial" in navigator)) {
+  $("usbCopy").disabled = true;
+  usbSay("Copying over USB needs Chrome or Edge on a computer. You can still drop in files copied from the SD card.");
+}
+async function usbOpen() {
+  if (usb.port) return;
+  const port = await navigator.serial.requestPort();
+  await port.open({ baudRate: 115200, bufferSize: 65536 });
+  usb.port = port;
+  usb.writer = port.writable.getWriter();
+  usb.reader = port.readable.pipeThrough(new TextDecoderStream()).getReader();
+  usb.buf = "";
+  (async () => {
+    try {
+      for (;;) {
+        const { value, done } = await usb.reader.read();
+        if (done) break;
+        usb.buf += value;
+      }
+    } catch (e) { /* port closed or unplugged */ }
+    usb.port = null;
+    $("usbClear").disabled = true;
+  })();
+}
+async function usbSend(line) { await usb.writer.write(new TextEncoder().encode(line + "\n")); }
+// Wait until `marker` appears in the received text after `from`; returns its index
+async function usbWait(marker, from, ms, onTick) {
+  const end = Date.now() + ms;
+  for (;;) {
+    const i = usb.buf.indexOf(marker, from);
+    if (i >= 0) return i;
+    if (!usb.port) throw new Error("The scanner was disconnected.");
+    if (Date.now() > end) return -1;
+    if (onTick) onTick();
+    await new Promise((r) => setTimeout(r, 200));
+  }
+}
+async function usbList() {
+  // Opening the port can restart the scanner: keep asking until it answers
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const from = usb.buf.length;
+    await usbSend("ls");
+    const i = await usbWait("-----LS END-----", from, 2500);
+    if (i >= 0) {
+      const files = {};
+      for (const m of usb.buf.slice(from, i).matchAll(/FILE (\S+) (\d+)/g)) files["/" + m[1].replace(/^\//, "")] = Number(m[2]);
+      return files;
+    }
+    usbSay("Waiting for the scanner to answer...");
+  }
+  throw new Error("The scanner didn't answer. Check that it runs firmware v0.6 or later and that nothing else (a serial monitor) has the port open.");
+}
+async function usbCat(path, size) {
+  const from = usb.buf.length;
+  await usbSend("cat " + path);
+  const begin = await usbWait("-----BEGIN " + path, from, 5000);
+  if (begin < 0) throw new Error("No answer for " + path);
+  const start = usb.buf.indexOf("\n", begin) + 1;
+  const endMark = "\n-----END " + path + "-----";
+  const secs = Math.ceil(size / 11000);
+  const end = await usbWait(endMark, start, 30000 + size / 4, () => {
+    const got = usb.buf.length - start;
+    usbSay(`Copying ${path}: ${Math.min(100, Math.round(100 * got / Math.max(size, 1)))}% (about ${secs} s in all)`);
+  });
+  if (end < 0) throw new Error("Copying " + path + " timed out.");
+  const text = usb.buf.slice(start, end);
+  usb.buf = usb.buf.slice(end + endMark.length);  // keep memory down
+  return text;
+}
+$("usbCopy").addEventListener("click", async () => {
+  $("usbCopy").disabled = true;
+  try {
+    await usbOpen();
+    usbSay("Connecting...");
+    const files = await usbList();
+    const want = [["log", "/devices.jsonl"], ["zones", "/zones.txt"], ["ignored", "/whitelist.txt"], ["flagged", "/flagged.txt"]];
+    let copied = 0;
+    for (const [kind, path] of want) {
+      if (!(path in files)) continue;
+      state.files[kind] = { name: "scanner " + path.slice(1), text: await usbCat(path, files[path]) };
+      copied++;
+    }
+    if (!state.files.log) throw new Error("The scanner has no devices.jsonl yet.");
+    usbSay(`Copied ${copied} file(s) from the scanner. To start a fresh log, use Clear log on scanner.`);
+    $("usbClear").disabled = false;
+    load();
+  } catch (e) {
+    usbSay(e.name === "NotFoundError" ? "No port chosen." : e.message);
+  } finally {
+    $("usbCopy").disabled = false;
+  }
+});
+$("usbClear").addEventListener("click", async () => {
+  if (!usb.port) { usbSay("Copy from the scanner first."); return; }
+  if (!confirm("Delete devices.jsonl on the scanner? Settings, safe places and lists are kept. The copy in this page is not saved anywhere: use Download the log first if you want to keep it.")) return;
+  try {
+    const from = usb.buf.length;
+    await usbSend("clearlog");
+    const i = await usbWait("-----CLEARED-----", from, 8000);
+    usbSay(i >= 0 ? "The log on the scanner was cleared. It starts a new one right away." : "The scanner didn't confirm. Copy again to check.");
+  } catch (e) { usbSay(e.message); }
+});
+
 // ---- Parsing ----
 function parseLog(text) {
   const rows = [];
@@ -273,6 +387,7 @@ function analyze() {
   const spacing = Math.max(50, Number($("spacing").value) || 200);
   const alertPlaces = Math.max(2, Number($("alertPlaces").value) || 3);
   const dwellMin = Math.max(1, Number($("dwellMin").value) || 10);
+  const spreadM = Math.max(300, (Number($("spreadKm").value) || 1.5) * 1000);
   const byMac = new Map();
   for (const r of state.rows) {
     let d = byMac.get(r.mac);
@@ -309,7 +424,8 @@ function analyze() {
         far = Math.max(far, distM(d.placeList[i].lat, d.placeList[i].lon, d.placeList[j].lat, d.placeList[j].lon));
     d.spanKm = far / 1000;
     const sig = SIGS[d.sig];
-    d.score = Math.round(50 * Math.min(d.places, alertPlaces) / alertPlaces
+    d.following = d.places >= alertPlaces && far >= spreadM && d.nearMin >= dwellMin;
+    d.score = Math.round(50 * Math.min(d.places, alertPlaces) / alertPlaces * Math.min(1, far / spreadM)
                          + 25 * Math.min(d.nearMin, dwellMin) / dwellMin
                          + (sig ? sig.points : 0));
     d.ignored = state.ignored.has(d.mac);
@@ -373,7 +489,7 @@ function renderTiles() {
   const tiles = [
     [state.rows.length.toLocaleString(), "Sightings"],
     [ds.length.toLocaleString(), `Devices (${ds.filter((d) => d.type === "wifi").length} WiFi, ${ds.filter((d) => d.type === "ble").length} BLE)`],
-    [ds.filter((d) => !d.ignored && d.places >= 2).length, "Devices in 2+ places"],
+    [ds.filter((d) => !d.ignored && d.following).length, "Following you (would alert)"],
     [ds.filter((d) => SIGS[d.sig]?.strong).length, "Tracker signatures (Find My, Tile)"],
     [ds.filter((d) => d.flagged).length, "Flagged devices seen"],
     [state.sessionCount, "Power-ups in the log"],
@@ -404,7 +520,7 @@ function shown() {
   return state.devices.filter((d) =>
     (!type || d.type === type) &&
     (!$("ftrack").checked || SIGS[d.sig]) &&
-    (!$("fmulti").checked || d.places >= 2 || d.flagged) &&
+    (!$("fmulti").checked || d.score >= SCORE_WATCH || d.flagged) &&
     (!$("fign").checked || !d.ignored) &&
     (!q || d.mac.includes(q) || [...d.names].some((n) => n.toLowerCase().includes(q))));
 }
@@ -440,6 +556,7 @@ function renderTable() {
     if (d.name) name.title = d.name;
     if (SIGS[d.sig]) { const t = document.createElement("span"); t.className = "tag"; t.textContent = d.sig; name.appendChild(t); }
     if (d.flagged) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "flagged"; name.appendChild(t); }
+    if (d.following) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "following"; name.appendChild(t); }
     if (d.ignored) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "ignored"; name.appendChild(t); }
     tr.append(sc, td(d.mac, "mono"), name, td(d.type === "ble" ? "BLE" : "WiFi"),
               td(d.places, "num"), td(d.spanKm ? `${d.spanKm.toFixed(2)} km` : "—", "num"),
@@ -458,7 +575,7 @@ document.querySelectorAll("th[data-k]").forEach((th) => th.addEventListener("cli
   renderTable();
 }));
 for (const id of ["q", "ftype", "ftrack", "fmulti", "fign"]) $(id).addEventListener("input", renderTable);
-for (const id of ["spacing", "alertPlaces", "dwellMin"]) $(id).addEventListener("change", () => {
+for (const id of ["spacing", "alertPlaces", "dwellMin", "spreadKm"]) $(id).addEventListener("change", () => {
   const mac = state.selected?.mac;
   analyze();
   state.selected = state.devices.find((d) => d.mac === mac) || null;
@@ -493,7 +610,7 @@ function renderDetail() {
   if (d.names.size > 1) add("Names", [...d.names].join(", "));
   add("Type", d.type === "ble" ? "Bluetooth LE" : "WiFi access point");
   add("Signature", SIGS[d.sig]?.label || "none");
-  add("Score", `${d.score}${d.flagged ? " (flagged)" : ""}`);
+  add("Score", `${d.score}${d.flagged ? " (flagged)" : ""}${d.following ? " (following: would alert)" : ""}`);
   add("Places", `${d.places} outside safe places, ${d.spanKm.toFixed(2)} km apart at most`);
   if (d.inZone) add("In safe places", `${d.inZone} sightings (not counted)`);
   add("Near you", `${fmtMin(d.nearMin)} over ${d.sessions} power-up(s)`);
@@ -677,8 +794,11 @@ function csvCell(v) {
   const s = String(v ?? "");
   return /[",\n]/.test(s) || /^[=+\-@]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;  // also stops formula injection
 }
+$("rawlog").addEventListener("click", () => {
+  if (state.files.log) download("devices.jsonl", state.files.log.text, "application/x-ndjson");
+});
 $("csv").addEventListener("click", () => {
-  const cols = ["score", "mac", "name", "type", "sig", "flagged", "ignored", "places", "spanKm", "nearMin", "sessions", "count", "maxRssi"];
+  const cols = ["score", "mac", "name", "type", "sig", "flagged", "following", "ignored", "places", "spanKm", "nearMin", "sessions", "count", "maxRssi"];
   const lines = [cols.join(",")];
   for (const d of shown()) lines.push(cols.map((c) => csvCell(typeof d[c] === "number" ? +d[c].toFixed(3) : d[c])).join(","));
   download("devices-summary.csv", lines.join("\n") + "\n", "text/csv");

@@ -11,14 +11,20 @@ struct DeviceInfo {
     int channel;               // WiFi channel, 0 for BLE
     bool isBLE;
     int sig;                   // signatures.h id, or SIG_NONE
+    unsigned long firstSeen;   // first sighting since it entered the device table
     unsigned long runStart;    // start of the current stretch of being nearby
     unsigned long lastSeen;
     // Places this device was seen in (see activePlace() in position.h)
     std::vector<uint16_t> placeIds;     // recent places, oldest first (capped)
     int places;                         // distinct places counted (not capped)
     uint8_t score;                      // threat score 0-100
+    // Bounding box of where it was seen while counting places (fixed devices stay small)
+    float minLat, maxLat, minLon, maxLon;
+    bool hasBox;
 
     unsigned long dwellSec() const { return (lastSeen - runStart) / 1000; }
+    unsigned long knownMin() const { return (lastSeen - firstSeen) / 60000; }
+    float spreadM() const;  // diagonal of the bounding box, meters (0 = one spot)
 };
 
 // A gap longer than this ends a stretch of being nearby (dwell starts over)

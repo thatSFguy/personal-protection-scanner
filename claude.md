@@ -62,6 +62,8 @@ A revamp is in progress; see "Revamp plan" below.
   - `signatures`: built-in BLE signatures (pure C++, host-tested)
   - `alerts`: alert checks and actions
   - `buzzer`: non-blocking alert tones on IO26 (SPEAKER amp)
+  - Following rule (from the 2026-12-16 gym drive log: 258 false alerts with places alone): places are geographic (anchors reused within placeSpacingM, 128 kept), plus bounding-box spread >= followSpreadM (1500) and knownMin >= dwellAlertMin. The score's places part scales by spread. No places in the first 30 s after boot
+  - Serial commands (storage.cpp): `ls`, `cat <path>`, `clearlog`; the viewer's "Copy from scanner (USB)" uses them via Web Serial. `/health.txt` logs boot reason and heap every 5 min (an unexplained restart at 89 min uptime was seen on that drive)
   - `docs/index.html`: self-contained log viewer (no external scripts; CSP allows only OpenStreetMap tiles, opt-in "Street map"). Reads devices.jsonl + zones/whitelist/flagged; mirrors the firmware score. Device names/SSIDs are attacker-controlled: render with textContent only. Sample: `docs/sample` (made-up, `make_sample.py`), open `?sample` over http
   - `ui`: screen manager, status bar, tab bar, touch, backlight; `ui_core` shared drawing and layout; `ui_home`, `ui_devices` (list + detail), `ui_alert`, `ui_lists`, `ui_settings`
 

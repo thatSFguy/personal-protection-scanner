@@ -1,366 +1,456 @@
-{"mac":"69:fe:da:a0:ee:e8","name":"DIRECT-roku","rssi":-73,"type":"wifi","channel":6,"lat":37.769369,"lon":-122.486179,"cell":"5d94c2a1fd","sig":"","ts":105,"utc":1797325305}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-78,"type":"ble","channel":0,"lat":37.769369,"lon":-122.486179,"cell":"5d94c2a1fd","sig":"","ts":105,"utc":1797325305}
-{"mac":"69:fe:da:a0:ee:e8","name":"DIRECT-roku","rssi":-65,"type":"wifi","channel":6,"lat":37.769451,"lon":-122.485875,"cell":"5d94c2a1fe","sig":"","ts":213,"utc":1797325413}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-69,"type":"ble","channel":0,"lat":37.769451,"lon":-122.485875,"cell":"5d94c2a1fe","sig":"","ts":213,"utc":1797325413}
-{"mac":"cb:19:71:17:44:94","name":"xfinitywifi","rssi":-58,"type":"wifi","channel":6,"lat":37.769561,"lon":-122.485523,"cell":"5d94c2a1ff","sig":"","ts":237,"utc":1797325437}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-46,"type":"ble","channel":0,"lat":37.769561,"lon":-122.485523,"cell":"5d94c2a1ff","sig":"","ts":237,"utc":1797325437}
-{"mac":"cb:19:71:17:44:94","name":"xfinitywifi","rssi":-51,"type":"wifi","channel":6,"lat":37.769664,"lon":-122.485234,"cell":"5d94c2a200","sig":"","ts":257,"utc":1797325457}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-76,"type":"ble","channel":0,"lat":37.769664,"lon":-122.485234,"cell":"5d94c2a200","sig":"","ts":257,"utc":1797325457}
-{"mac":"cb:19:71:17:44:94","name":"xfinitywifi","rssi":-70,"type":"wifi","channel":6,"lat":37.769763,"lon":-122.484903,"cell":"5d94d2a201","sig":"","ts":275,"utc":1797325475}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-74,"type":"ble","channel":0,"lat":37.769763,"lon":-122.484903,"cell":"5d94d2a201","sig":"","ts":275,"utc":1797325475}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-60,"type":"ble","channel":0,"lat":37.769843,"lon":-122.484559,"cell":"5d94d2a202","sig":"","ts":300,"utc":1797325500}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-51,"type":"ble","channel":0,"lat":37.769914,"lon":-122.484192,"cell":"5d94d2a203","sig":"","ts":330,"utc":1797325530}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-54,"type":"ble","channel":0,"lat":37.770006,"lon":-122.483881,"cell":"5d94e2a204","sig":"","ts":351,"utc":1797325551}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-78,"type":"ble","channel":0,"lat":37.770092,"lon":-122.483574,"cell":"5d94e2a205","sig":"","ts":371,"utc":1797325571}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-51,"type":"ble","channel":0,"lat":37.770206,"lon":-122.48325,"cell":"5d94e2a206","sig":"","ts":399,"utc":1797325599}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-74,"type":"ble","channel":0,"lat":37.770297,"lon":-122.482942,"cell":"5d94e2a207","sig":"","ts":428,"utc":1797325628}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-80,"type":"ble","channel":0,"lat":37.770392,"lon":-122.48258,"cell":"5d94f2a208","sig":"","ts":447,"utc":1797325647}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-47,"type":"ble","channel":0,"lat":37.770506,"lon":-122.482295,"cell":"5d94f2a209","sig":"","ts":477,"utc":1797325677}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-53,"type":"ble","channel":0,"lat":37.770517,"lon":-122.481918,"cell":"5d94f2a20a","sig":"","ts":495,"utc":1797325695}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-81,"type":"ble","channel":0,"lat":37.770643,"lon":-122.481627,"cell":"5d94f2a20b","sig":"","ts":516,"utc":1797325716}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-64,"type":"ble","channel":0,"lat":37.770671,"lon":-122.481285,"cell":"5d9502a20c","sig":"","ts":534,"utc":1797325734}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.770735,"lon":-122.480938,"cell":"5d9502a20d","sig":"","ts":554,"utc":1797325754}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-78,"type":"ble","channel":0,"lat":37.770856,"lon":-122.480572,"cell":"5d9502a20e","sig":"","ts":576,"utc":1797325776}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.770957,"lon":-122.480298,"cell":"5d9502a20f","sig":"","ts":604,"utc":1797325804}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-52,"type":"ble","channel":0,"lat":37.77107,"lon":-122.479966,"cell":"5d9512a210","sig":"","ts":633,"utc":1797325833}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.771157,"lon":-122.479647,"cell":"5d9512a211","sig":"","ts":652,"utc":1797325852}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-78,"type":"ble","channel":0,"lat":37.771208,"lon":-122.479281,"cell":"5d9512a212","sig":"","ts":674,"utc":1797325874}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-57,"type":"ble","channel":0,"lat":37.771269,"lon":-122.479023,"cell":"5d9512a212","sig":"findmy","ts":701,"utc":1797325901}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-61,"type":"ble","channel":0,"lat":37.771358,"lon":-122.47869,"cell":"5d9522a213","sig":"","ts":725,"utc":1797325925}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-59,"type":"ble","channel":0,"lat":37.771358,"lon":-122.47869,"cell":"5d9522a213","sig":"findmy","ts":725,"utc":1797325925}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-83,"type":"ble","channel":0,"lat":37.771526,"lon":-122.478381,"cell":"5d9522a214","sig":"","ts":755,"utc":1797325955}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-45,"type":"ble","channel":0,"lat":37.771526,"lon":-122.478381,"cell":"5d9522a214","sig":"findmy","ts":755,"utc":1797325955}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-79,"type":"ble","channel":0,"lat":37.771544,"lon":-122.477983,"cell":"5d9522a216","sig":"","ts":773,"utc":1797325973}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-64,"type":"ble","channel":0,"lat":37.771544,"lon":-122.477983,"cell":"5d9522a216","sig":"findmy","ts":773,"utc":1797325973}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-62,"type":"ble","channel":0,"lat":37.77164,"lon":-122.477655,"cell":"5d9522a217","sig":"","ts":798,"utc":1797325998}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-65,"type":"ble","channel":0,"lat":37.77164,"lon":-122.477655,"cell":"5d9522a217","sig":"findmy","ts":798,"utc":1797325998}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-60,"type":"ble","channel":0,"lat":37.771759,"lon":-122.477379,"cell":"5d9532a217","sig":"","ts":826,"utc":1797326026}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-75,"type":"ble","channel":0,"lat":37.771759,"lon":-122.477379,"cell":"5d9532a217","sig":"findmy","ts":826,"utc":1797326026}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-60,"type":"ble","channel":0,"lat":37.771867,"lon":-122.476949,"cell":"5d9532a219","sig":"","ts":852,"utc":1797326052}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-80,"type":"ble","channel":0,"lat":37.771867,"lon":-122.476949,"cell":"5d9532a219","sig":"findmy","ts":852,"utc":1797326052}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-71,"type":"ble","channel":0,"lat":37.772023,"lon":-122.476359,"cell":"5d9542a21a","sig":"","ts":891,"utc":1797326091}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-64,"type":"ble","channel":0,"lat":37.772023,"lon":-122.476359,"cell":"5d9542a21a","sig":"findmy","ts":891,"utc":1797326091}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-46,"type":"ble","channel":0,"lat":37.772091,"lon":-122.476057,"cell":"5d9542a21b","sig":"","ts":909,"utc":1797326109}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-57,"type":"ble","channel":0,"lat":37.772091,"lon":-122.476057,"cell":"5d9542a21b","sig":"findmy","ts":909,"utc":1797326109}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-71,"type":"ble","channel":0,"lat":37.772195,"lon":-122.475692,"cell":"5d9542a21c","sig":"","ts":934,"utc":1797326134}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-50,"type":"ble","channel":0,"lat":37.772195,"lon":-122.475692,"cell":"5d9542a21c","sig":"findmy","ts":934,"utc":1797326134}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-59,"type":"ble","channel":0,"lat":37.772213,"lon":-122.475355,"cell":"5d9542a21d","sig":"","ts":956,"utc":1797326156}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-72,"type":"ble","channel":0,"lat":37.772213,"lon":-122.475355,"cell":"5d9542a21d","sig":"findmy","ts":956,"utc":1797326156}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-59,"type":"ble","channel":0,"lat":37.772365,"lon":-122.475059,"cell":"5d9552a21e","sig":"","ts":979,"utc":1797326179}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-76,"type":"ble","channel":0,"lat":37.772365,"lon":-122.475059,"cell":"5d9552a21e","sig":"findmy","ts":979,"utc":1797326179}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-66,"type":"ble","channel":0,"lat":37.772408,"lon":-122.474732,"cell":"5d9552a21f","sig":"","ts":997,"utc":1797326197}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-71,"type":"ble","channel":0,"lat":37.772408,"lon":-122.474732,"cell":"5d9552a21f","sig":"findmy","ts":997,"utc":1797326197}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-70,"type":"ble","channel":0,"lat":37.772507,"lon":-122.474374,"cell":"5d9552a220","sig":"","ts":1020,"utc":1797326220}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-57,"type":"ble","channel":0,"lat":37.772507,"lon":-122.474374,"cell":"5d9552a220","sig":"findmy","ts":1020,"utc":1797326220}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-63,"type":"ble","channel":0,"lat":37.772612,"lon":-122.474067,"cell":"5d9552a221","sig":"","ts":1038,"utc":1797326238}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-77,"type":"ble","channel":0,"lat":37.772612,"lon":-122.474067,"cell":"5d9552a221","sig":"findmy","ts":1038,"utc":1797326238}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-58,"type":"ble","channel":0,"lat":37.772628,"lon":-122.473663,"cell":"5d9552a223","sig":"","ts":1057,"utc":1797326257}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-76,"type":"ble","channel":0,"lat":37.772628,"lon":-122.473663,"cell":"5d9552a223","sig":"findmy","ts":1057,"utc":1797326257}
-{"mac":"98:2e:85:bb:55:b6","name":"CafeGuest","rssi":-76,"type":"wifi","channel":1,"lat":37.772752,"lon":-122.473405,"cell":"5d9562a223","sig":"","ts":1078,"utc":1797326278}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-59,"type":"ble","channel":0,"lat":37.772752,"lon":-122.473405,"cell":"5d9562a223","sig":"","ts":1078,"utc":1797326278}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-74,"type":"ble","channel":0,"lat":37.772752,"lon":-122.473405,"cell":"5d9562a223","sig":"findmy","ts":1078,"utc":1797326278}
-{"mac":"98:2e:85:bb:55:b6","name":"CafeGuest","rssi":-64,"type":"wifi","channel":1,"lat":37.772857,"lon":-122.473098,"cell":"5d9562a224","sig":"","ts":1099,"utc":1797326299}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-51,"type":"ble","channel":0,"lat":37.772857,"lon":-122.473098,"cell":"5d9562a224","sig":"","ts":1099,"utc":1797326299}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-84,"type":"ble","channel":0,"lat":37.772857,"lon":-122.473098,"cell":"5d9562a224","sig":"findmy","ts":1099,"utc":1797326299}
-{"mac":"cd:1f:61:22:6a:e1","name":"CafeGuest","rssi":-74,"type":"wifi","channel":1,"lat":37.772939,"lon":-122.472731,"cell":"5d9562a225","sig":"","ts":1193,"utc":1797326393}
-{"mac":"98:2e:85:bb:55:b6","name":"CafeGuest","rssi":-63,"type":"wifi","channel":1,"lat":37.772939,"lon":-122.472731,"cell":"5d9562a225","sig":"","ts":1193,"utc":1797326393}
-{"mac":"b2:ba:29:70:34:74","name":"xfinitywifi","rssi":-73,"type":"wifi","channel":6,"lat":37.772939,"lon":-122.472731,"cell":"5d9562a225","sig":"","ts":1193,"utc":1797326393}
-{"mac":"7b:db:25:6c:9b:3e","name":"","rssi":-53,"type":"ble","channel":0,"lat":37.772939,"lon":-122.472731,"cell":"5d9562a225","sig":"tile","ts":1193,"utc":1797326393}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-83,"type":"ble","channel":0,"lat":37.772939,"lon":-122.472731,"cell":"5d9562a225","sig":"","ts":1193,"utc":1797326393}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-54,"type":"ble","channel":0,"lat":37.772939,"lon":-122.472731,"cell":"5d9562a225","sig":"findmy","ts":1193,"utc":1797326393}
-{"mac":"cd:1f:61:22:6a:e1","name":"CafeGuest","rssi":-58,"type":"wifi","channel":1,"lat":37.773035,"lon":-122.472416,"cell":"5d9572a226","sig":"","ts":1250,"utc":1797326450}
-{"mac":"98:2e:85:bb:55:b6","name":"CafeGuest","rssi":-80,"type":"wifi","channel":1,"lat":37.773035,"lon":-122.472416,"cell":"5d9572a226","sig":"","ts":1250,"utc":1797326450}
-{"mac":"0e:0e:8f:f1:84:63","name":"Square-POS","rssi":-47,"type":"wifi","channel":11,"lat":37.773035,"lon":-122.472416,"cell":"5d9572a226","sig":"","ts":1250,"utc":1797326450}
-{"mac":"7b:db:25:6c:9b:3e","name":"","rssi":-49,"type":"ble","channel":0,"lat":37.773035,"lon":-122.472416,"cell":"5d9572a226","sig":"tile","ts":1250,"utc":1797326450}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-78,"type":"ble","channel":0,"lat":37.773035,"lon":-122.472416,"cell":"5d9572a226","sig":"","ts":1250,"utc":1797326450}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-74,"type":"ble","channel":0,"lat":37.773035,"lon":-122.472416,"cell":"5d9572a226","sig":"findmy","ts":1250,"utc":1797326450}
-{"mac":"cd:1f:61:22:6a:e1","name":"CafeGuest","rssi":-56,"type":"wifi","channel":1,"lat":37.773087,"lon":-122.472119,"cell":"5d9572a227","sig":"","ts":1317,"utc":1797326517}
-{"mac":"b2:ba:29:70:34:74","name":"xfinitywifi","rssi":-60,"type":"wifi","channel":6,"lat":37.773087,"lon":-122.472119,"cell":"5d9572a227","sig":"","ts":1317,"utc":1797326517}
-{"mac":"7b:db:25:6c:9b:3e","name":"","rssi":-65,"type":"ble","channel":0,"lat":37.773087,"lon":-122.472119,"cell":"5d9572a227","sig":"tile","ts":1317,"utc":1797326517}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-50,"type":"ble","channel":0,"lat":37.773087,"lon":-122.472119,"cell":"5d9572a227","sig":"","ts":1317,"utc":1797326517}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-67,"type":"ble","channel":0,"lat":37.773087,"lon":-122.472119,"cell":"5d9572a227","sig":"findmy","ts":1317,"utc":1797326517}
-{"mac":"cd:1f:61:22:6a:e1","name":"CafeGuest","rssi":-55,"type":"wifi","channel":1,"lat":37.772883,"lon":-122.47191,"cell":"5d9562a228","sig":"","ts":1427,"utc":1797326627}
-{"mac":"34:00:4d:33:ba:0d","name":"CafeStaff","rssi":-71,"type":"wifi","channel":1,"lat":37.772883,"lon":-122.47191,"cell":"5d9562a228","sig":"","ts":1427,"utc":1797326627}
-{"mac":"0e:0e:8f:f1:84:63","name":"Square-POS","rssi":-70,"type":"wifi","channel":11,"lat":37.772883,"lon":-122.47191,"cell":"5d9562a228","sig":"","ts":1427,"utc":1797326627}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-75,"type":"ble","channel":0,"lat":37.772883,"lon":-122.47191,"cell":"5d9562a228","sig":"","ts":1427,"utc":1797326627}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-57,"type":"ble","channel":0,"lat":37.772883,"lon":-122.47191,"cell":"5d9562a228","sig":"findmy","ts":1427,"utc":1797326627}
-{"mac":"a8:72:63:7a:cd:74","name":"CafeStaff","rssi":-80,"type":"wifi","channel":1,"lat":37.772668,"lon":-122.47171,"cell":"5d9562a228","sig":"","ts":1514,"utc":1797326714}
-{"mac":"34:00:4d:33:ba:0d","name":"CafeStaff","rssi":-63,"type":"wifi","channel":1,"lat":37.772416,"lon":-122.471507,"cell":"5d9552a229","sig":"","ts":1532,"utc":1797326732}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.772416,"lon":-122.471507,"cell":"5d9552a229","sig":"","ts":1532,"utc":1797326732}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-70,"type":"ble","channel":0,"lat":37.772416,"lon":-122.471507,"cell":"5d9552a229","sig":"findmy","ts":1532,"utc":1797326732}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-69,"type":"ble","channel":0,"lat":37.772209,"lon":-122.471249,"cell":"5d9542a22a","sig":"","ts":1550,"utc":1797326750}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-47,"type":"ble","channel":0,"lat":37.772209,"lon":-122.471249,"cell":"5d9542a22a","sig":"findmy","ts":1550,"utc":1797326750}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-48,"type":"ble","channel":0,"lat":37.771794,"lon":-122.470897,"cell":"5d9532a22b","sig":"","ts":1594,"utc":1797326794}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-61,"type":"ble","channel":0,"lat":37.771794,"lon":-122.470897,"cell":"5d9532a22b","sig":"findmy","ts":1594,"utc":1797326794}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.771605,"lon":-122.470713,"cell":"5d9522a22b","sig":"","ts":1615,"utc":1797326815}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-83,"type":"ble","channel":0,"lat":37.771605,"lon":-122.470713,"cell":"5d9522a22b","sig":"findmy","ts":1615,"utc":1797326815}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.771303,"lon":-122.470507,"cell":"5d9512a22c","sig":"","ts":1638,"utc":1797326838}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-62,"type":"ble","channel":0,"lat":37.771303,"lon":-122.470507,"cell":"5d9512a22c","sig":"findmy","ts":1638,"utc":1797326838}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-84,"type":"ble","channel":0,"lat":37.771119,"lon":-122.470309,"cell":"5d9512a22d","sig":"","ts":1661,"utc":1797326861}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-47,"type":"ble","channel":0,"lat":37.771119,"lon":-122.470309,"cell":"5d9512a22d","sig":"findmy","ts":1661,"utc":1797326861}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-65,"type":"ble","channel":0,"lat":37.770897,"lon":-122.470032,"cell":"5d9502a22d","sig":"","ts":1683,"utc":1797326883}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-62,"type":"ble","channel":0,"lat":37.770897,"lon":-122.470032,"cell":"5d9502a22d","sig":"findmy","ts":1683,"utc":1797326883}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-45,"type":"ble","channel":0,"lat":37.770721,"lon":-122.469825,"cell":"5d9502a22e","sig":"","ts":1705,"utc":1797326905}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-83,"type":"ble","channel":0,"lat":37.770721,"lon":-122.469825,"cell":"5d9502a22e","sig":"findmy","ts":1705,"utc":1797326905}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.770459,"lon":-122.469702,"cell":"5d94f2a22e","sig":"","ts":1735,"utc":1797326935}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-49,"type":"ble","channel":0,"lat":37.770459,"lon":-122.469702,"cell":"5d94f2a22e","sig":"findmy","ts":1735,"utc":1797326935}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-59,"type":"ble","channel":0,"lat":37.770205,"lon":-122.469444,"cell":"5d94e2a22f","sig":"","ts":1753,"utc":1797326953}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-51,"type":"ble","channel":0,"lat":37.770205,"lon":-122.469444,"cell":"5d94e2a22f","sig":"findmy","ts":1753,"utc":1797326953}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-74,"type":"ble","channel":0,"lat":37.769962,"lon":-122.469263,"cell":"5d94d2a230","sig":"","ts":1778,"utc":1797326978}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-69,"type":"ble","channel":0,"lat":37.769962,"lon":-122.469263,"cell":"5d94d2a230","sig":"findmy","ts":1778,"utc":1797326978}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.769591,"lon":-122.468861,"cell":"5d94c2a231","sig":"","ts":1830,"utc":1797327030}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-76,"type":"ble","channel":0,"lat":37.769591,"lon":-122.468861,"cell":"5d94c2a231","sig":"findmy","ts":1830,"utc":1797327030}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-56,"type":"ble","channel":0,"lat":37.769132,"lon":-122.468523,"cell":"5d94b2a232","sig":"","ts":1875,"utc":1797327075}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-45,"type":"ble","channel":0,"lat":37.769132,"lon":-122.468523,"cell":"5d94b2a232","sig":"findmy","ts":1875,"utc":1797327075}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-64,"type":"ble","channel":0,"lat":37.768923,"lon":-122.468257,"cell":"5d94a2a233","sig":"","ts":1905,"utc":1797327105}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-54,"type":"ble","channel":0,"lat":37.768923,"lon":-122.468257,"cell":"5d94a2a233","sig":"findmy","ts":1905,"utc":1797327105}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-65,"type":"ble","channel":0,"lat":37.76852,"lon":-122.467849,"cell":"5d9492a234","sig":"","ts":1953,"utc":1797327153}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-65,"type":"ble","channel":0,"lat":37.76852,"lon":-122.467849,"cell":"5d9492a234","sig":"findmy","ts":1953,"utc":1797327153}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.768263,"lon":-122.467636,"cell":"5d9482a235","sig":"","ts":1978,"utc":1797327178}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-83,"type":"ble","channel":0,"lat":37.768263,"lon":-122.467636,"cell":"5d9482a235","sig":"findmy","ts":1978,"utc":1797327178}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-57,"type":"ble","channel":0,"lat":37.767834,"lon":-122.46721,"cell":"5d9472a236","sig":"","ts":2023,"utc":1797327223}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-70,"type":"ble","channel":0,"lat":37.767834,"lon":-122.46721,"cell":"5d9472a236","sig":"findmy","ts":2023,"utc":1797327223}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-55,"type":"ble","channel":0,"lat":37.767603,"lon":-122.467027,"cell":"5d9462a236","sig":"","ts":2053,"utc":1797327253}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-60,"type":"ble","channel":0,"lat":37.767603,"lon":-122.467027,"cell":"5d9462a236","sig":"findmy","ts":2053,"utc":1797327253}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.767453,"lon":-122.466854,"cell":"5d9462a237","sig":"","ts":2077,"utc":1797327277}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-47,"type":"ble","channel":0,"lat":37.767453,"lon":-122.466854,"cell":"5d9462a237","sig":"findmy","ts":2077,"utc":1797327277}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-80,"type":"ble","channel":0,"lat":37.767206,"lon":-122.466605,"cell":"5d9452a238","sig":"","ts":2102,"utc":1797327302}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-79,"type":"ble","channel":0,"lat":37.767206,"lon":-122.466605,"cell":"5d9452a238","sig":"findmy","ts":2102,"utc":1797327302}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-55,"type":"ble","channel":0,"lat":37.766955,"lon":-122.466456,"cell":"5d9442a238","sig":"","ts":2125,"utc":1797327325}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-72,"type":"ble","channel":0,"lat":37.766955,"lon":-122.466456,"cell":"5d9442a238","sig":"findmy","ts":2125,"utc":1797327325}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.766757,"lon":-122.466274,"cell":"5d9442a239","sig":"","ts":2144,"utc":1797327344}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-61,"type":"ble","channel":0,"lat":37.766757,"lon":-122.466274,"cell":"5d9442a239","sig":"findmy","ts":2144,"utc":1797327344}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-50,"type":"ble","channel":0,"lat":37.766521,"lon":-122.465966,"cell":"5d9432a23a","sig":"","ts":2171,"utc":1797327371}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-58,"type":"ble","channel":0,"lat":37.766521,"lon":-122.465966,"cell":"5d9432a23a","sig":"findmy","ts":2171,"utc":1797327371}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-71,"type":"ble","channel":0,"lat":37.766302,"lon":-122.465771,"cell":"5d9422a23a","sig":"","ts":2190,"utc":1797327390}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-76,"type":"ble","channel":0,"lat":37.766302,"lon":-122.465771,"cell":"5d9422a23a","sig":"findmy","ts":2190,"utc":1797327390}
-{"mac":"c0:56:e3:a9:97:20","name":"HIK-CAM-0291","rssi":-83,"type":"wifi","channel":6,"lat":37.766022,"lon":-122.465597,"cell":"5d9422a23b","sig":"","ts":2219,"utc":1797327419}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-71,"type":"ble","channel":0,"lat":37.766022,"lon":-122.465597,"cell":"5d9422a23b","sig":"","ts":2219,"utc":1797327419}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-74,"type":"ble","channel":0,"lat":37.766022,"lon":-122.465597,"cell":"5d9422a23b","sig":"findmy","ts":2219,"utc":1797327419}
-{"mac":"51:57:41:0e:4d:ee","name":"HP-Print-3F","rssi":-73,"type":"wifi","channel":11,"lat":37.765917,"lon":-122.465378,"cell":"5d9412a23b","sig":"","ts":2246,"utc":1797327446}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-52,"type":"ble","channel":0,"lat":37.765917,"lon":-122.465378,"cell":"5d9412a23b","sig":"","ts":2246,"utc":1797327446}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-63,"type":"ble","channel":0,"lat":37.765917,"lon":-122.465378,"cell":"5d9412a23b","sig":"findmy","ts":2246,"utc":1797327446}
-{"mac":"5b:de:aa:2c:ca:ed","name":"Store-IoT","rssi":-63,"type":"wifi","channel":6,"lat":37.765637,"lon":-122.465197,"cell":"5d9402a23c","sig":"","ts":2315,"utc":1797327515}
-{"mac":"51:57:41:0e:4d:ee","name":"HP-Print-3F","rssi":-68,"type":"wifi","channel":11,"lat":37.765637,"lon":-122.465197,"cell":"5d9402a23c","sig":"","ts":2315,"utc":1797327515}
-{"mac":"47:de:63:6c:0e:80","name":"StoreWiFi","rssi":-70,"type":"wifi","channel":1,"lat":37.765637,"lon":-122.465197,"cell":"5d9402a23c","sig":"","ts":2315,"utc":1797327515}
-{"mac":"c0:56:e3:a9:97:20","name":"HIK-CAM-0291","rssi":-54,"type":"wifi","channel":6,"lat":37.765637,"lon":-122.465197,"cell":"5d9402a23c","sig":"","ts":2315,"utc":1797327515}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-54,"type":"ble","channel":0,"lat":37.765637,"lon":-122.465197,"cell":"5d9402a23c","sig":"","ts":2315,"utc":1797327515}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-63,"type":"ble","channel":0,"lat":37.765637,"lon":-122.465197,"cell":"5d9402a23c","sig":"findmy","ts":2315,"utc":1797327515}
-{"mac":"47:de:63:6c:0e:80","name":"StoreWiFi","rssi":-58,"type":"wifi","channel":1,"lat":37.765178,"lon":-122.464816,"cell":"5d93f2a23d","sig":"","ts":2476,"utc":1797327676}
-{"mac":"a6:84:d6:43:1f:b5","name":"Store-IoT","rssi":-81,"type":"wifi","channel":6,"lat":37.765178,"lon":-122.464816,"cell":"5d93f2a23d","sig":"","ts":2476,"utc":1797327676}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-59,"type":"ble","channel":0,"lat":37.765178,"lon":-122.464816,"cell":"5d93f2a23d","sig":"","ts":2476,"utc":1797327676}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-73,"type":"ble","channel":0,"lat":37.765178,"lon":-122.464816,"cell":"5d93f2a23d","sig":"findmy","ts":2476,"utc":1797327676}
-{"mac":"51:57:41:0e:4d:ee","name":"HP-Print-3F","rssi":-74,"type":"wifi","channel":11,"lat":37.765239,"lon":-122.465172,"cell":"5d93f2a23c","sig":"","ts":2531,"utc":1797327731}
-{"mac":"47:de:63:6c:0e:80","name":"StoreWiFi","rssi":-69,"type":"wifi","channel":1,"lat":37.765239,"lon":-122.465172,"cell":"5d93f2a23c","sig":"","ts":2531,"utc":1797327731}
-{"mac":"c0:56:e3:a9:97:20","name":"HIK-CAM-0291","rssi":-58,"type":"wifi","channel":6,"lat":37.765239,"lon":-122.465172,"cell":"5d93f2a23c","sig":"","ts":2531,"utc":1797327731}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-73,"type":"ble","channel":0,"lat":37.765239,"lon":-122.465172,"cell":"5d93f2a23c","sig":"","ts":2531,"utc":1797327731}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-83,"type":"ble","channel":0,"lat":37.765239,"lon":-122.465172,"cell":"5d93f2a23c","sig":"findmy","ts":2531,"utc":1797327731}
-{"mac":"51:57:41:0e:4d:ee","name":"HP-Print-3F","rssi":-60,"type":"wifi","channel":11,"lat":37.76532,"lon":-122.46548,"cell":"5d93f2a23b","sig":"","ts":2553,"utc":1797327753}
-{"mac":"a6:84:d6:43:1f:b5","name":"Store-IoT","rssi":-76,"type":"wifi","channel":6,"lat":37.76532,"lon":-122.46548,"cell":"5d93f2a23b","sig":"","ts":2553,"utc":1797327753}
-{"mac":"c0:56:e3:a9:97:20","name":"HIK-CAM-0291","rssi":-60,"type":"wifi","channel":6,"lat":37.76532,"lon":-122.46548,"cell":"5d93f2a23b","sig":"","ts":2553,"utc":1797327753}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-66,"type":"ble","channel":0,"lat":37.76532,"lon":-122.46548,"cell":"5d93f2a23b","sig":"","ts":2553,"utc":1797327753}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-54,"type":"ble","channel":0,"lat":37.76532,"lon":-122.46548,"cell":"5d93f2a23b","sig":"findmy","ts":2553,"utc":1797327753}
-{"mac":"51:57:41:0e:4d:ee","name":"HP-Print-3F","rssi":-61,"type":"wifi","channel":11,"lat":37.765362,"lon":-122.465799,"cell":"5d9402a23a","sig":"","ts":2571,"utc":1797327771}
-{"mac":"c0:56:e3:a9:97:20","name":"HIK-CAM-0291","rssi":-72,"type":"wifi","channel":6,"lat":37.765362,"lon":-122.465799,"cell":"5d9402a23a","sig":"","ts":2571,"utc":1797327771}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-45,"type":"ble","channel":0,"lat":37.765362,"lon":-122.465799,"cell":"5d9402a23a","sig":"","ts":2571,"utc":1797327771}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-65,"type":"ble","channel":0,"lat":37.765362,"lon":-122.465799,"cell":"5d9402a23a","sig":"findmy","ts":2571,"utc":1797327771}
-{"mac":"51:57:41:0e:4d:ee","name":"HP-Print-3F","rssi":-69,"type":"wifi","channel":11,"lat":37.765476,"lon":-122.46614,"cell":"5d9402a239","sig":"","ts":2595,"utc":1797327795}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-84,"type":"ble","channel":0,"lat":37.765476,"lon":-122.46614,"cell":"5d9402a239","sig":"","ts":2595,"utc":1797327795}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-64,"type":"ble","channel":0,"lat":37.765476,"lon":-122.46614,"cell":"5d9402a239","sig":"findmy","ts":2595,"utc":1797327795}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-58,"type":"ble","channel":0,"lat":37.765535,"lon":-122.466438,"cell":"5d9402a238","sig":"","ts":2614,"utc":1797327814}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-47,"type":"ble","channel":0,"lat":37.765535,"lon":-122.466438,"cell":"5d9402a238","sig":"findmy","ts":2614,"utc":1797327814}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-76,"type":"ble","channel":0,"lat":37.765587,"lon":-122.46683,"cell":"5d9402a237","sig":"","ts":2644,"utc":1797327844}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-80,"type":"ble","channel":0,"lat":37.765587,"lon":-122.46683,"cell":"5d9402a237","sig":"findmy","ts":2644,"utc":1797327844}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.765609,"lon":-122.46713,"cell":"5d9402a236","sig":"","ts":2669,"utc":1797327869}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-71,"type":"ble","channel":0,"lat":37.765609,"lon":-122.46713,"cell":"5d9402a236","sig":"findmy","ts":2669,"utc":1797327869}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-70,"type":"ble","channel":0,"lat":37.765763,"lon":-122.467477,"cell":"5d9412a235","sig":"","ts":2688,"utc":1797327888}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-80,"type":"ble","channel":0,"lat":37.765763,"lon":-122.467477,"cell":"5d9412a235","sig":"findmy","ts":2688,"utc":1797327888}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.765786,"lon":-122.467798,"cell":"5d9412a234","sig":"","ts":2708,"utc":1797327908}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-79,"type":"ble","channel":0,"lat":37.765786,"lon":-122.467798,"cell":"5d9412a234","sig":"findmy","ts":2708,"utc":1797327908}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-55,"type":"ble","channel":0,"lat":37.765832,"lon":-122.46814,"cell":"5d9412a233","sig":"","ts":2727,"utc":1797327927}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-70,"type":"ble","channel":0,"lat":37.765832,"lon":-122.46814,"cell":"5d9412a233","sig":"findmy","ts":2727,"utc":1797327927}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-62,"type":"ble","channel":0,"lat":37.765953,"lon":-122.468462,"cell":"5d9412a232","sig":"","ts":2756,"utc":1797327956}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-71,"type":"ble","channel":0,"lat":37.765953,"lon":-122.468462,"cell":"5d9412a232","sig":"findmy","ts":2756,"utc":1797327956}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-64,"type":"ble","channel":0,"lat":37.766083,"lon":-122.468816,"cell":"5d9422a231","sig":"","ts":2778,"utc":1797327978}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-71,"type":"ble","channel":0,"lat":37.766083,"lon":-122.468816,"cell":"5d9422a231","sig":"findmy","ts":2778,"utc":1797327978}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-64,"type":"ble","channel":0,"lat":37.766002,"lon":-122.469103,"cell":"5d9422a230","sig":"","ts":2796,"utc":1797327996}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-81,"type":"ble","channel":0,"lat":37.766002,"lon":-122.469103,"cell":"5d9422a230","sig":"findmy","ts":2796,"utc":1797327996}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-71,"type":"ble","channel":0,"lat":37.766129,"lon":-122.469486,"cell":"5d9422a22f","sig":"","ts":2819,"utc":1797328019}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-71,"type":"ble","channel":0,"lat":37.766129,"lon":-122.469486,"cell":"5d9422a22f","sig":"findmy","ts":2819,"utc":1797328019}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.766226,"lon":-122.469789,"cell":"5d9422a22e","sig":"","ts":2837,"utc":1797328037}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-57,"type":"ble","channel":0,"lat":37.766226,"lon":-122.469789,"cell":"5d9422a22e","sig":"findmy","ts":2837,"utc":1797328037}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-70,"type":"ble","channel":0,"lat":37.766248,"lon":-122.470122,"cell":"5d9422a22d","sig":"","ts":2861,"utc":1797328061}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-58,"type":"ble","channel":0,"lat":37.766248,"lon":-122.470122,"cell":"5d9422a22d","sig":"findmy","ts":2861,"utc":1797328061}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.766282,"lon":-122.47051,"cell":"5d9422a22c","sig":"","ts":2879,"utc":1797328079}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-55,"type":"ble","channel":0,"lat":37.766282,"lon":-122.47051,"cell":"5d9422a22c","sig":"findmy","ts":2879,"utc":1797328079}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-52,"type":"ble","channel":0,"lat":37.766379,"lon":-122.470804,"cell":"5d9432a22b","sig":"","ts":2903,"utc":1797328103}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-50,"type":"ble","channel":0,"lat":37.766379,"lon":-122.470804,"cell":"5d9432a22b","sig":"findmy","ts":2903,"utc":1797328103}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-81,"type":"ble","channel":0,"lat":37.766424,"lon":-122.471127,"cell":"5d9432a22a","sig":"","ts":2927,"utc":1797328127}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-68,"type":"ble","channel":0,"lat":37.766424,"lon":-122.471127,"cell":"5d9432a22a","sig":"findmy","ts":2927,"utc":1797328127}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-55,"type":"ble","channel":0,"lat":37.766534,"lon":-122.471509,"cell":"5d9432a229","sig":"","ts":2952,"utc":1797328152}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-53,"type":"ble","channel":0,"lat":37.766534,"lon":-122.471509,"cell":"5d9432a229","sig":"findmy","ts":2952,"utc":1797328152}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-48,"type":"ble","channel":0,"lat":37.766618,"lon":-122.47176,"cell":"5d9432a228","sig":"","ts":2970,"utc":1797328170}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-80,"type":"ble","channel":0,"lat":37.766618,"lon":-122.47176,"cell":"5d9432a228","sig":"findmy","ts":2970,"utc":1797328170}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-70,"type":"ble","channel":0,"lat":37.766631,"lon":-122.472184,"cell":"5d9432a227","sig":"","ts":2990,"utc":1797328190}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-50,"type":"ble","channel":0,"lat":37.766631,"lon":-122.472184,"cell":"5d9432a227","sig":"findmy","ts":2990,"utc":1797328190}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-84,"type":"ble","channel":0,"lat":37.766705,"lon":-122.472521,"cell":"5d9442a226","sig":"","ts":3017,"utc":1797328217}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-68,"type":"ble","channel":0,"lat":37.766705,"lon":-122.472521,"cell":"5d9442a226","sig":"findmy","ts":3017,"utc":1797328217}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-77,"type":"ble","channel":0,"lat":37.766764,"lon":-122.472814,"cell":"5d9442a225","sig":"","ts":3046,"utc":1797328246}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-55,"type":"ble","channel":0,"lat":37.766764,"lon":-122.472814,"cell":"5d9442a225","sig":"findmy","ts":3046,"utc":1797328246}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-67,"type":"ble","channel":0,"lat":37.766828,"lon":-122.473136,"cell":"5d9442a224","sig":"","ts":3066,"utc":1797328266}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-63,"type":"ble","channel":0,"lat":37.766828,"lon":-122.473136,"cell":"5d9442a224","sig":"findmy","ts":3066,"utc":1797328266}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-78,"type":"ble","channel":0,"lat":37.76689,"lon":-122.473468,"cell":"5d9442a223","sig":"","ts":3086,"utc":1797328286}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-55,"type":"ble","channel":0,"lat":37.76689,"lon":-122.473468,"cell":"5d9442a223","sig":"findmy","ts":3086,"utc":1797328286}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-51,"type":"ble","channel":0,"lat":37.76699,"lon":-122.473835,"cell":"5d9442a222","sig":"","ts":3105,"utc":1797328305}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-69,"type":"ble","channel":0,"lat":37.76699,"lon":-122.473835,"cell":"5d9442a222","sig":"findmy","ts":3105,"utc":1797328305}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-57,"type":"ble","channel":0,"lat":37.767087,"lon":-122.474159,"cell":"5d9452a221","sig":"","ts":3130,"utc":1797328330}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-64,"type":"ble","channel":0,"lat":37.767087,"lon":-122.474159,"cell":"5d9452a221","sig":"findmy","ts":3130,"utc":1797328330}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-47,"type":"ble","channel":0,"lat":37.767103,"lon":-122.474486,"cell":"5d9452a220","sig":"","ts":3150,"utc":1797328350}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-75,"type":"ble","channel":0,"lat":37.767103,"lon":-122.474486,"cell":"5d9452a220","sig":"findmy","ts":3150,"utc":1797328350}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-48,"type":"ble","channel":0,"lat":37.767122,"lon":-122.474793,"cell":"5d9452a21f","sig":"","ts":3173,"utc":1797328373}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-83,"type":"ble","channel":0,"lat":37.767122,"lon":-122.474793,"cell":"5d9452a21f","sig":"findmy","ts":3173,"utc":1797328373}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-69,"type":"ble","channel":0,"lat":37.767295,"lon":-122.475134,"cell":"5d9452a21e","sig":"","ts":3201,"utc":1797328401}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-50,"type":"ble","channel":0,"lat":37.767295,"lon":-122.475134,"cell":"5d9452a21e","sig":"findmy","ts":3201,"utc":1797328401}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-84,"type":"ble","channel":0,"lat":37.767302,"lon":-122.475559,"cell":"5d9452a21d","sig":"","ts":3230,"utc":1797328430}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-55,"type":"ble","channel":0,"lat":37.767302,"lon":-122.475559,"cell":"5d9452a21d","sig":"findmy","ts":3230,"utc":1797328430}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-59,"type":"ble","channel":0,"lat":37.767364,"lon":-122.475825,"cell":"5d9462a21c","sig":"","ts":3258,"utc":1797328458}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-84,"type":"ble","channel":0,"lat":37.767364,"lon":-122.475825,"cell":"5d9462a21c","sig":"findmy","ts":3258,"utc":1797328458}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-84,"type":"ble","channel":0,"lat":37.767409,"lon":-122.476205,"cell":"5d9462a21b","sig":"","ts":3282,"utc":1797328482}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-57,"type":"ble","channel":0,"lat":37.767409,"lon":-122.476205,"cell":"5d9462a21b","sig":"findmy","ts":3282,"utc":1797328482}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-56,"type":"ble","channel":0,"lat":37.767544,"lon":-122.476439,"cell":"5d9462a21a","sig":"","ts":3307,"utc":1797328507}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-81,"type":"ble","channel":0,"lat":37.767544,"lon":-122.476439,"cell":"5d9462a21a","sig":"findmy","ts":3307,"utc":1797328507}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-47,"type":"ble","channel":0,"lat":37.767538,"lon":-122.476827,"cell":"5d9462a219","sig":"","ts":3328,"utc":1797328528}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-70,"type":"ble","channel":0,"lat":37.767538,"lon":-122.476827,"cell":"5d9462a219","sig":"findmy","ts":3328,"utc":1797328528}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-55,"type":"ble","channel":0,"lat":37.767636,"lon":-122.477224,"cell":"5d9462a218","sig":"","ts":3354,"utc":1797328554}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-69,"type":"ble","channel":0,"lat":37.767636,"lon":-122.477224,"cell":"5d9462a218","sig":"findmy","ts":3354,"utc":1797328554}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-52,"type":"ble","channel":0,"lat":37.767687,"lon":-122.477503,"cell":"5d9472a217","sig":"","ts":3377,"utc":1797328577}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-54,"type":"ble","channel":0,"lat":37.767687,"lon":-122.477503,"cell":"5d9472a217","sig":"findmy","ts":3377,"utc":1797328577}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-57,"type":"ble","channel":0,"lat":37.767762,"lon":-122.477871,"cell":"5d9472a216","sig":"","ts":3398,"utc":1797328598}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-47,"type":"ble","channel":0,"lat":37.767762,"lon":-122.477871,"cell":"5d9472a216","sig":"findmy","ts":3398,"utc":1797328598}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-47,"type":"ble","channel":0,"lat":37.767852,"lon":-122.478202,"cell":"5d9472a215","sig":"","ts":3424,"utc":1797328624}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-65,"type":"ble","channel":0,"lat":37.767852,"lon":-122.478202,"cell":"5d9472a215","sig":"findmy","ts":3424,"utc":1797328624}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-69,"type":"ble","channel":0,"lat":37.767894,"lon":-122.478498,"cell":"5d9472a214","sig":"","ts":3443,"utc":1797328643}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-83,"type":"ble","channel":0,"lat":37.767894,"lon":-122.478498,"cell":"5d9472a214","sig":"findmy","ts":3443,"utc":1797328643}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-80,"type":"ble","channel":0,"lat":37.767984,"lon":-122.478856,"cell":"5d9472a213","sig":"","ts":3468,"utc":1797328668}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-85,"type":"ble","channel":0,"lat":37.767984,"lon":-122.478856,"cell":"5d9472a213","sig":"findmy","ts":3468,"utc":1797328668}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-64,"type":"ble","channel":0,"lat":37.76801,"lon":-122.479189,"cell":"5d9482a212","sig":"","ts":3498,"utc":1797328698}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-71,"type":"ble","channel":0,"lat":37.76801,"lon":-122.479189,"cell":"5d9482a212","sig":"findmy","ts":3498,"utc":1797328698}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-82,"type":"ble","channel":0,"lat":37.768111,"lon":-122.479538,"cell":"5d9482a211","sig":"","ts":3520,"utc":1797328720}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-60,"type":"ble","channel":0,"lat":37.768111,"lon":-122.479538,"cell":"5d9482a211","sig":"findmy","ts":3520,"utc":1797328720}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-69,"type":"ble","channel":0,"lat":37.768185,"lon":-122.479867,"cell":"5d9482a210","sig":"","ts":3544,"utc":1797328744}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-68,"type":"ble","channel":0,"lat":37.768185,"lon":-122.479867,"cell":"5d9482a210","sig":"findmy","ts":3544,"utc":1797328744}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-77,"type":"ble","channel":0,"lat":37.768234,"lon":-122.480154,"cell":"5d9482a20f","sig":"","ts":3569,"utc":1797328769}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-73,"type":"ble","channel":0,"lat":37.768234,"lon":-122.480154,"cell":"5d9482a20f","sig":"findmy","ts":3569,"utc":1797328769}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-46,"type":"ble","channel":0,"lat":37.76828,"lon":-122.480493,"cell":"5d9482a20e","sig":"","ts":3589,"utc":1797328789}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-45,"type":"ble","channel":0,"lat":37.76828,"lon":-122.480493,"cell":"5d9482a20e","sig":"findmy","ts":3589,"utc":1797328789}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-76,"type":"ble","channel":0,"lat":37.768347,"lon":-122.480894,"cell":"5d9492a20d","sig":"","ts":3616,"utc":1797328816}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-74,"type":"ble","channel":0,"lat":37.768347,"lon":-122.480894,"cell":"5d9492a20d","sig":"findmy","ts":3616,"utc":1797328816}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-73,"type":"ble","channel":0,"lat":37.768397,"lon":-122.481172,"cell":"5d9492a20c","sig":"","ts":3637,"utc":1797328837}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-84,"type":"ble","channel":0,"lat":37.768397,"lon":-122.481172,"cell":"5d9492a20c","sig":"findmy","ts":3637,"utc":1797328837}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-74,"type":"ble","channel":0,"lat":37.768437,"lon":-122.481514,"cell":"5d9492a20b","sig":"","ts":3667,"utc":1797328867}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-56,"type":"ble","channel":0,"lat":37.768437,"lon":-122.481514,"cell":"5d9492a20b","sig":"findmy","ts":3667,"utc":1797328867}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-75,"type":"ble","channel":0,"lat":37.768578,"lon":-122.481824,"cell":"5d9492a20a","sig":"","ts":3697,"utc":1797328897}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-70,"type":"ble","channel":0,"lat":37.768578,"lon":-122.481824,"cell":"5d9492a20a","sig":"findmy","ts":3697,"utc":1797328897}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.768644,"lon":-122.482171,"cell":"5d9492a209","sig":"","ts":3716,"utc":1797328916}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-53,"type":"ble","channel":0,"lat":37.768644,"lon":-122.482171,"cell":"5d9492a209","sig":"findmy","ts":3716,"utc":1797328916}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.768692,"lon":-122.482557,"cell":"5d94a2a208","sig":"","ts":3739,"utc":1797328939}
-{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-68,"type":"ble","channel":0,"lat":37.768692,"lon":-122.482557,"cell":"5d94a2a208","sig":"findmy","ts":3739,"utc":1797328939}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-73,"type":"ble","channel":0,"lat":37.768718,"lon":-122.482848,"cell":"5d94a2a207","sig":"","ts":3758,"utc":1797328958}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-77,"type":"ble","channel":0,"lat":37.768811,"lon":-122.483222,"cell":"5d94a2a206","sig":"","ts":3784,"utc":1797328984}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-47,"type":"ble","channel":0,"lat":37.768854,"lon":-122.483532,"cell":"5d94a2a205","sig":"","ts":3812,"utc":1797329012}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.768958,"lon":-122.483825,"cell":"5d94a2a204","sig":"","ts":3830,"utc":1797329030}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-50,"type":"ble","channel":0,"lat":37.768994,"lon":-122.484168,"cell":"5d94a2a203","sig":"","ts":3850,"utc":1797329050}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-65,"type":"ble","channel":0,"lat":37.769079,"lon":-122.484547,"cell":"5d94b2a202","sig":"","ts":3879,"utc":1797329079}
-{"mac":"cb:19:71:17:44:94","name":"xfinitywifi","rssi":-76,"type":"wifi","channel":6,"lat":37.769198,"lon":-122.484855,"cell":"5d94b2a201","sig":"","ts":3909,"utc":1797329109}
-{"mac":"b5:56:3b:fc:1e:6f","name":"Linksys-2G","rssi":-71,"type":"wifi","channel":6,"lat":37.769198,"lon":-122.484855,"cell":"5d94b2a201","sig":"","ts":3909,"utc":1797329109}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-69,"type":"ble","channel":0,"lat":37.769198,"lon":-122.484855,"cell":"5d94b2a201","sig":"","ts":3909,"utc":1797329109}
-{"mac":"7c:29:99:fd:af:e5","name":"Pixel_Hotspot","rssi":-64,"type":"wifi","channel":6,"lat":37.769166,"lon":-122.485164,"cell":"5d94b2a200","sig":"","ts":3937,"utc":1797329137}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-52,"type":"ble","channel":0,"lat":37.769166,"lon":-122.485164,"cell":"5d94b2a200","sig":"","ts":3937,"utc":1797329137}
-{"mac":"cb:19:71:17:44:94","name":"xfinitywifi","rssi":-72,"type":"wifi","channel":6,"lat":37.769275,"lon":-122.485508,"cell":"5d94b2a1ff","sig":"","ts":3958,"utc":1797329158}
-{"mac":"7c:29:99:fd:af:e5","name":"Pixel_Hotspot","rssi":-56,"type":"wifi","channel":6,"lat":37.769275,"lon":-122.485508,"cell":"5d94b2a1ff","sig":"","ts":3958,"utc":1797329158}
-{"mac":"b5:56:3b:fc:1e:6f","name":"Linksys-2G","rssi":-56,"type":"wifi","channel":6,"lat":37.769275,"lon":-122.485508,"cell":"5d94b2a1ff","sig":"","ts":3958,"utc":1797329158}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.769275,"lon":-122.485508,"cell":"5d94b2a1ff","sig":"","ts":3958,"utc":1797329158}
-{"mac":"7c:29:99:fd:af:e5","name":"Pixel_Hotspot","rssi":-67,"type":"wifi","channel":6,"lat":37.769335,"lon":-122.485901,"cell":"5d94c2a1fe","sig":"","ts":4050,"utc":1797329250}
-{"mac":"a3:40:1b:e9:c8:cb","name":"Pixel_Hotspot","rssi":-79,"type":"wifi","channel":6,"lat":37.769335,"lon":-122.485901,"cell":"5d94c2a1fe","sig":"","ts":4050,"utc":1797329250}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-77,"type":"ble","channel":0,"lat":37.769335,"lon":-122.485901,"cell":"5d94c2a1fe","sig":"","ts":4050,"utc":1797329250}
-{"mac":"69:fe:da:a0:ee:e8","name":"DIRECT-roku","rssi":-71,"type":"wifi","channel":6,"lat":37.7694,"lon":-122.4862,"cell":"5d94c2a1fd","sig":"","ts":4118,"utc":1797329318}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-60,"type":"ble","channel":0,"lat":37.7694,"lon":-122.4862,"cell":"5d94c2a1fd","sig":"","ts":4118,"utc":1797329318}
-{"mac":"69:fe:da:a0:ee:e8","name":"DIRECT-roku","rssi":-68,"type":"wifi","channel":6,"lat":37.769397,"lon":-122.486193,"cell":"5d94c2a1fd","sig":"","ts":143,"utc":1797411743}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-48,"type":"ble","channel":0,"lat":37.769397,"lon":-122.486193,"cell":"5d94c2a1fd","sig":"","ts":143,"utc":1797411743}
-{"mac":"18:25:30:bb:1d:6d","name":"NETGEAR42","rssi":-76,"type":"wifi","channel":1,"lat":37.769457,"lon":-122.486527,"cell":"5d94c2a1fc","sig":"","ts":235,"utc":1797411835}
-{"mac":"69:fe:da:a0:ee:e8","name":"DIRECT-roku","rssi":-78,"type":"wifi","channel":6,"lat":37.769457,"lon":-122.486527,"cell":"5d94c2a1fc","sig":"","ts":235,"utc":1797411835}
-{"mac":"dc:8e:d4:b7:c2:76","name":"TheSmiths","rssi":-78,"type":"wifi","channel":1,"lat":37.769457,"lon":-122.486527,"cell":"5d94c2a1fc","sig":"","ts":235,"utc":1797411835}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-50,"type":"ble","channel":0,"lat":37.769457,"lon":-122.486527,"cell":"5d94c2a1fc","sig":"","ts":235,"utc":1797411835}
-{"mac":"18:25:30:bb:1d:6d","name":"NETGEAR42","rssi":-72,"type":"wifi","channel":1,"lat":37.769542,"lon":-122.486903,"cell":"5d94c2a1fb","sig":"","ts":261,"utc":1797411861}
-{"mac":"f9:53:72:52:dc:ce","name":"Galaxy Buds","rssi":-60,"type":"ble","channel":0,"lat":37.769542,"lon":-122.486903,"cell":"5d94c2a1fb","sig":"","ts":261,"utc":1797411861}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-65,"type":"ble","channel":0,"lat":37.769542,"lon":-122.486903,"cell":"5d94c2a1fb","sig":"","ts":261,"utc":1797411861}
-{"mac":"d6:54:af:4d:fa:d7","name":"ATT8kq2","rssi":-51,"type":"wifi","channel":1,"lat":37.769564,"lon":-122.48724,"cell":"5d94c2a1fa","sig":"","ts":282,"utc":1797411882}
-{"mac":"f9:53:72:52:dc:ce","name":"Galaxy Buds","rssi":-67,"type":"ble","channel":0,"lat":37.769564,"lon":-122.48724,"cell":"5d94c2a1fa","sig":"","ts":282,"utc":1797411882}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-75,"type":"ble","channel":0,"lat":37.769564,"lon":-122.48724,"cell":"5d94c2a1fa","sig":"","ts":282,"utc":1797411882}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-45,"type":"ble","channel":0,"lat":37.769603,"lon":-122.487586,"cell":"5d94c2a1f9","sig":"","ts":307,"utc":1797411907}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.769608,"lon":-122.487922,"cell":"5d94c2a1f8","sig":"","ts":325,"utc":1797411925}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-59,"type":"ble","channel":0,"lat":37.769661,"lon":-122.48821,"cell":"5d94c2a1f7","sig":"","ts":354,"utc":1797411954}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-64,"type":"ble","channel":0,"lat":37.769713,"lon":-122.488613,"cell":"5d94d2a1f6","sig":"","ts":381,"utc":1797411981}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-58,"type":"ble","channel":0,"lat":37.76981,"lon":-122.488952,"cell":"5d94d2a1f5","sig":"","ts":411,"utc":1797412011}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-84,"type":"ble","channel":0,"lat":37.769892,"lon":-122.489288,"cell":"5d94d2a1f4","sig":"","ts":435,"utc":1797412035}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.769858,"lon":-122.489596,"cell":"5d94d2a1f3","sig":"","ts":462,"utc":1797412062}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-55,"type":"ble","channel":0,"lat":37.769942,"lon":-122.48988,"cell":"5d94d2a1f2","sig":"","ts":489,"utc":1797412089}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-47,"type":"ble","channel":0,"lat":37.769975,"lon":-122.490328,"cell":"5d94d2a1f1","sig":"","ts":509,"utc":1797412109}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-52,"type":"ble","channel":0,"lat":37.770053,"lon":-122.490689,"cell":"5d94e2a1ef","sig":"","ts":527,"utc":1797412127}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-55,"type":"ble","channel":0,"lat":37.770203,"lon":-122.491326,"cell":"5d94e2a1ee","sig":"","ts":573,"utc":1797412173}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-54,"type":"ble","channel":0,"lat":37.770199,"lon":-122.491643,"cell":"5d94e2a1ed","sig":"","ts":596,"utc":1797412196}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-46,"type":"ble","channel":0,"lat":37.77029,"lon":-122.492033,"cell":"5d94e2a1eb","sig":"","ts":625,"utc":1797412225}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-47,"type":"ble","channel":0,"lat":37.770287,"lon":-122.492394,"cell":"5d94e2a1ea","sig":"","ts":643,"utc":1797412243}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.770358,"lon":-122.492714,"cell":"5d94f2a1e9","sig":"","ts":663,"utc":1797412263}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.770425,"lon":-122.493024,"cell":"5d94f2a1e8","sig":"","ts":681,"utc":1797412281}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-47,"type":"ble","channel":0,"lat":37.770417,"lon":-122.493385,"cell":"5d94f2a1e7","sig":"","ts":710,"utc":1797412310}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-82,"type":"ble","channel":0,"lat":37.770513,"lon":-122.493753,"cell":"5d94f2a1e6","sig":"","ts":729,"utc":1797412329}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.770556,"lon":-122.494043,"cell":"5d94f2a1e5","sig":"","ts":759,"utc":1797412359}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-79,"type":"ble","channel":0,"lat":37.770602,"lon":-122.494428,"cell":"5d94f2a1e4","sig":"","ts":780,"utc":1797412380}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.770641,"lon":-122.49476,"cell":"5d94f2a1e3","sig":"","ts":808,"utc":1797412408}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-51,"type":"ble","channel":0,"lat":37.770687,"lon":-122.495098,"cell":"5d9502a1e2","sig":"","ts":838,"utc":1797412438}
-{"mac":"36:1d:7f:61:8d:15","name":"ParkWiFi","rssi":-53,"type":"wifi","channel":1,"lat":37.770715,"lon":-122.495477,"cell":"5d9502a1e1","sig":"","ts":902,"utc":1797412502}
-{"mac":"20:e2:a6:66:8d:e7","name":"","rssi":-53,"type":"wifi","channel":11,"lat":37.770715,"lon":-122.495477,"cell":"5d9502a1e1","sig":"","ts":902,"utc":1797412502}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.770715,"lon":-122.495477,"cell":"5d9502a1e1","sig":"","ts":902,"utc":1797412502}
-{"mac":"36:1d:7f:61:8d:15","name":"ParkWiFi","rssi":-46,"type":"wifi","channel":1,"lat":37.770812,"lon":-122.49576,"cell":"5d9502a1e0","sig":"","ts":978,"utc":1797412578}
-{"mac":"20:e2:a6:66:8d:e7","name":"","rssi":-47,"type":"wifi","channel":11,"lat":37.770812,"lon":-122.49576,"cell":"5d9502a1e0","sig":"","ts":978,"utc":1797412578}
-{"mac":"7e:84:67:e5:46:d5","name":"ParkWiFi","rssi":-50,"type":"wifi","channel":1,"lat":37.770812,"lon":-122.49576,"cell":"5d9502a1e0","sig":"","ts":978,"utc":1797412578}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.770812,"lon":-122.49576,"cell":"5d9502a1e0","sig":"","ts":978,"utc":1797412578}
-{"mac":"36:1d:7f:61:8d:15","name":"ParkWiFi","rssi":-57,"type":"wifi","channel":1,"lat":37.770734,"lon":-122.495455,"cell":"5d9502a1e1","sig":"","ts":1031,"utc":1797412631}
-{"mac":"20:e2:a6:66:8d:e7","name":"","rssi":-57,"type":"wifi","channel":11,"lat":37.770734,"lon":-122.495455,"cell":"5d9502a1e1","sig":"","ts":1031,"utc":1797412631}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-83,"type":"ble","channel":0,"lat":37.770734,"lon":-122.495455,"cell":"5d9502a1e1","sig":"","ts":1031,"utc":1797412631}
-{"mac":"36:1d:7f:61:8d:15","name":"ParkWiFi","rssi":-74,"type":"wifi","channel":1,"lat":37.770721,"lon":-122.495123,"cell":"5d9502a1e2","sig":"","ts":1057,"utc":1797412657}
-{"mac":"20:e2:a6:66:8d:e7","name":"","rssi":-69,"type":"wifi","channel":11,"lat":37.770721,"lon":-122.495123,"cell":"5d9502a1e2","sig":"","ts":1057,"utc":1797412657}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-71,"type":"ble","channel":0,"lat":37.770721,"lon":-122.495123,"cell":"5d9502a1e2","sig":"","ts":1057,"utc":1797412657}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.770658,"lon":-122.494761,"cell":"5d94f2a1e3","sig":"","ts":1075,"utc":1797412675}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-51,"type":"ble","channel":0,"lat":37.770561,"lon":-122.494475,"cell":"5d94f2a1e4","sig":"","ts":1101,"utc":1797412701}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-75,"type":"ble","channel":0,"lat":37.770556,"lon":-122.494116,"cell":"5d94f2a1e5","sig":"","ts":1124,"utc":1797412724}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-48,"type":"ble","channel":0,"lat":37.7705,"lon":-122.493738,"cell":"5d94f2a1e6","sig":"","ts":1153,"utc":1797412753}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-81,"type":"ble","channel":0,"lat":37.770426,"lon":-122.49343,"cell":"5d94f2a1e7","sig":"","ts":1179,"utc":1797412779}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-50,"type":"ble","channel":0,"lat":37.770375,"lon":-122.493022,"cell":"5d94f2a1e8","sig":"","ts":1200,"utc":1797412800}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-63,"type":"ble","channel":0,"lat":37.770284,"lon":-122.49269,"cell":"5d94e2a1e9","sig":"","ts":1227,"utc":1797412827}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.770298,"lon":-122.492394,"cell":"5d94e2a1ea","sig":"","ts":1247,"utc":1797412847}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-78,"type":"ble","channel":0,"lat":37.770257,"lon":-122.492034,"cell":"5d94e2a1eb","sig":"","ts":1265,"utc":1797412865}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-63,"type":"ble","channel":0,"lat":37.77017,"lon":-122.491692,"cell":"5d94e2a1ec","sig":"","ts":1286,"utc":1797412886}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-48,"type":"ble","channel":0,"lat":37.770151,"lon":-122.491332,"cell":"5d94e2a1ee","sig":"","ts":1316,"utc":1797412916}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-76,"type":"ble","channel":0,"lat":37.769982,"lon":-122.49068,"cell":"5d94d2a1ef","sig":"","ts":1357,"utc":1797412957}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-76,"type":"ble","channel":0,"lat":37.770013,"lon":-122.490299,"cell":"5d94e2a1f1","sig":"","ts":1376,"utc":1797412976}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-56,"type":"ble","channel":0,"lat":37.769922,"lon":-122.489994,"cell":"5d94d2a1f2","sig":"","ts":1405,"utc":1797413005}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-67,"type":"ble","channel":0,"lat":37.769862,"lon":-122.489263,"cell":"5d94d2a1f4","sig":"","ts":1457,"utc":1797413057}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-61,"type":"ble","channel":0,"lat":37.769797,"lon":-122.488934,"cell":"5d94d2a1f5","sig":"","ts":1483,"utc":1797413083}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-55,"type":"ble","channel":0,"lat":37.76979,"lon":-122.488634,"cell":"5d94d2a1f6","sig":"","ts":1510,"utc":1797413110}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-58,"type":"ble","channel":0,"lat":37.769699,"lon":-122.48826,"cell":"5d94d2a1f7","sig":"","ts":1532,"utc":1797413132}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-59,"type":"ble","channel":0,"lat":37.769678,"lon":-122.487955,"cell":"5d94d2a1f8","sig":"","ts":1561,"utc":1797413161}
-{"mac":"d6:54:af:4d:fa:d7","name":"ATT8kq2","rssi":-66,"type":"wifi","channel":1,"lat":37.769552,"lon":-122.487561,"cell":"5d94c2a1f9","sig":"","ts":1586,"utc":1797413186}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-76,"type":"ble","channel":0,"lat":37.769552,"lon":-122.487561,"cell":"5d94c2a1f9","sig":"","ts":1586,"utc":1797413186}
-{"mac":"d6:54:af:4d:fa:d7","name":"ATT8kq2","rssi":-49,"type":"wifi","channel":1,"lat":37.769529,"lon":-122.487222,"cell":"5d94c2a1fa","sig":"","ts":1616,"utc":1797413216}
-{"mac":"dc:8e:d4:b7:c2:76","name":"TheSmiths","rssi":-80,"type":"wifi","channel":1,"lat":37.769529,"lon":-122.487222,"cell":"5d94c2a1fa","sig":"","ts":1616,"utc":1797413216}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-70,"type":"ble","channel":0,"lat":37.769529,"lon":-122.487222,"cell":"5d94c2a1fa","sig":"","ts":1616,"utc":1797413216}
-{"mac":"dc:8e:d4:b7:c2:76","name":"TheSmiths","rssi":-75,"type":"wifi","channel":1,"lat":37.769517,"lon":-122.486872,"cell":"5d94c2a1fb","sig":"","ts":1645,"utc":1797413245}
-{"mac":"f9:53:72:52:dc:ce","name":"Galaxy Buds","rssi":-66,"type":"ble","channel":0,"lat":37.769517,"lon":-122.486872,"cell":"5d94c2a1fb","sig":"","ts":1645,"utc":1797413245}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-79,"type":"ble","channel":0,"lat":37.769517,"lon":-122.486872,"cell":"5d94c2a1fb","sig":"","ts":1645,"utc":1797413245}
-{"mac":"18:25:30:bb:1d:6d","name":"NETGEAR42","rssi":-74,"type":"wifi","channel":1,"lat":37.769476,"lon":-122.486536,"cell":"5d94c2a1fc","sig":"","ts":1711,"utc":1797413311}
-{"mac":"d6:54:af:4d:fa:d7","name":"ATT8kq2","rssi":-69,"type":"wifi","channel":1,"lat":37.769476,"lon":-122.486536,"cell":"5d94c2a1fc","sig":"","ts":1711,"utc":1797413311}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-67,"type":"ble","channel":0,"lat":37.769476,"lon":-122.486536,"cell":"5d94c2a1fc","sig":"","ts":1711,"utc":1797413311}
-{"mac":"69:fe:da:a0:ee:e8","name":"DIRECT-roku","rssi":-70,"type":"wifi","channel":6,"lat":37.7694,"lon":-122.4862,"cell":"5d94c2a1fd","sig":"","ts":1788,"utc":1797413388}
-{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-80,"type":"ble","channel":0,"lat":37.7694,"lon":-122.4862,"cell":"5d94c2a1fd","sig":"","ts":1788,"utc":1797413388}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-76,"type":"ble","channel":0,"lat":37.769369,"lon":-122.486179,"cell":"5d94c2a1fd","sig":"","ts":83,"utc":1797325283}
+{"mac":"69:fe:da:a0:ee:e8","name":"DIRECT-roku","rssi":-61,"type":"wifi","channel":6,"lat":37.769451,"lon":-122.485875,"cell":"5d94c2a1fe","sig":"","ts":151,"utc":1797325351}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-54,"type":"ble","channel":0,"lat":37.769451,"lon":-122.485875,"cell":"5d94c2a1fe","sig":"","ts":151,"utc":1797325351}
+{"mac":"cb:19:71:17:44:94","name":"xfinitywifi","rssi":-52,"type":"wifi","channel":6,"lat":37.769561,"lon":-122.485523,"cell":"5d94c2a1ff","sig":"","ts":175,"utc":1797325375}
+{"mac":"7c:29:99:fd:af:e5","name":"Pixel_Hotspot","rssi":-72,"type":"wifi","channel":6,"lat":37.769561,"lon":-122.485523,"cell":"5d94c2a1ff","sig":"","ts":175,"utc":1797325375}
+{"mac":"b5:56:3b:fc:1e:6f","name":"Linksys-2G","rssi":-71,"type":"wifi","channel":6,"lat":37.769561,"lon":-122.485523,"cell":"5d94c2a1ff","sig":"","ts":175,"utc":1797325375}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-70,"type":"ble","channel":0,"lat":37.769561,"lon":-122.485523,"cell":"5d94c2a1ff","sig":"","ts":175,"utc":1797325375}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-52,"type":"ble","channel":0,"lat":37.769664,"lon":-122.485234,"cell":"5d94c2a200","sig":"","ts":200,"utc":1797325400}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-66,"type":"ble","channel":0,"lat":37.769763,"lon":-122.484903,"cell":"5d94d2a201","sig":"","ts":219,"utc":1797325419}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-56,"type":"ble","channel":0,"lat":37.769843,"lon":-122.484559,"cell":"5d94d2a202","sig":"","ts":240,"utc":1797325440}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-78,"type":"ble","channel":0,"lat":37.769914,"lon":-122.484192,"cell":"5d94d2a203","sig":"","ts":268,"utc":1797325468}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-74,"type":"ble","channel":0,"lat":37.770006,"lon":-122.483881,"cell":"5d94e2a204","sig":"","ts":297,"utc":1797325497}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-64,"type":"ble","channel":0,"lat":37.770092,"lon":-122.483574,"cell":"5d94e2a205","sig":"","ts":315,"utc":1797325515}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-69,"type":"ble","channel":0,"lat":37.770206,"lon":-122.48325,"cell":"5d94e2a206","sig":"","ts":343,"utc":1797325543}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-66,"type":"ble","channel":0,"lat":37.770297,"lon":-122.482942,"cell":"5d94e2a207","sig":"","ts":366,"utc":1797325566}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-55,"type":"ble","channel":0,"lat":37.770392,"lon":-122.48258,"cell":"5d94f2a208","sig":"","ts":391,"utc":1797325591}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-45,"type":"ble","channel":0,"lat":37.770506,"lon":-122.482295,"cell":"5d94f2a209","sig":"","ts":410,"utc":1797325610}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-62,"type":"ble","channel":0,"lat":37.770517,"lon":-122.481918,"cell":"5d94f2a20a","sig":"","ts":429,"utc":1797325629}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-67,"type":"ble","channel":0,"lat":37.770643,"lon":-122.481627,"cell":"5d94f2a20b","sig":"","ts":448,"utc":1797325648}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-52,"type":"ble","channel":0,"lat":37.770671,"lon":-122.481285,"cell":"5d9502a20c","sig":"","ts":472,"utc":1797325672}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-58,"type":"ble","channel":0,"lat":37.770735,"lon":-122.480938,"cell":"5d9502a20d","sig":"","ts":498,"utc":1797325698}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-67,"type":"ble","channel":0,"lat":37.770856,"lon":-122.480572,"cell":"5d9502a20e","sig":"","ts":522,"utc":1797325722}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-64,"type":"ble","channel":0,"lat":37.770957,"lon":-122.480298,"cell":"5d9502a20f","sig":"","ts":552,"utc":1797325752}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.77107,"lon":-122.479966,"cell":"5d9512a210","sig":"","ts":582,"utc":1797325782}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-48,"type":"ble","channel":0,"lat":37.771157,"lon":-122.479647,"cell":"5d9512a211","sig":"","ts":601,"utc":1797325801}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-75,"type":"ble","channel":0,"lat":37.771208,"lon":-122.479281,"cell":"5d9512a212","sig":"","ts":630,"utc":1797325830}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-79,"type":"ble","channel":0,"lat":37.771358,"lon":-122.47869,"cell":"5d9522a213","sig":"","ts":674,"utc":1797325874}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-57,"type":"ble","channel":0,"lat":37.771526,"lon":-122.478381,"cell":"5d9522a214","sig":"","ts":699,"utc":1797325899}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.771544,"lon":-122.477983,"cell":"5d9522a216","sig":"","ts":722,"utc":1797325922}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-75,"type":"ble","channel":0,"lat":37.77164,"lon":-122.477655,"cell":"5d9522a217","sig":"","ts":751,"utc":1797325951}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.771759,"lon":-122.477379,"cell":"5d9532a217","sig":"","ts":769,"utc":1797325969}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-60,"type":"ble","channel":0,"lat":37.771867,"lon":-122.476949,"cell":"5d9532a219","sig":"","ts":793,"utc":1797325993}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-85,"type":"ble","channel":0,"lat":37.771952,"lon":-122.476697,"cell":"5d9532a219","sig":"findmy","ts":823,"utc":1797326023}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-70,"type":"ble","channel":0,"lat":37.772023,"lon":-122.476359,"cell":"5d9542a21a","sig":"","ts":853,"utc":1797326053}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-47,"type":"ble","channel":0,"lat":37.772023,"lon":-122.476359,"cell":"5d9542a21a","sig":"findmy","ts":853,"utc":1797326053}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-47,"type":"ble","channel":0,"lat":37.772091,"lon":-122.476057,"cell":"5d9542a21b","sig":"","ts":877,"utc":1797326077}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-74,"type":"ble","channel":0,"lat":37.772091,"lon":-122.476057,"cell":"5d9542a21b","sig":"findmy","ts":877,"utc":1797326077}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-48,"type":"ble","channel":0,"lat":37.772195,"lon":-122.475692,"cell":"5d9542a21c","sig":"","ts":896,"utc":1797326096}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-61,"type":"ble","channel":0,"lat":37.772195,"lon":-122.475692,"cell":"5d9542a21c","sig":"findmy","ts":896,"utc":1797326096}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.772213,"lon":-122.475355,"cell":"5d9542a21d","sig":"","ts":917,"utc":1797326117}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-83,"type":"ble","channel":0,"lat":37.772213,"lon":-122.475355,"cell":"5d9542a21d","sig":"findmy","ts":917,"utc":1797326117}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.772365,"lon":-122.475059,"cell":"5d9552a21e","sig":"","ts":940,"utc":1797326140}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-62,"type":"ble","channel":0,"lat":37.772365,"lon":-122.475059,"cell":"5d9552a21e","sig":"findmy","ts":940,"utc":1797326140}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-84,"type":"ble","channel":0,"lat":37.772408,"lon":-122.474732,"cell":"5d9552a21f","sig":"","ts":963,"utc":1797326163}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-47,"type":"ble","channel":0,"lat":37.772408,"lon":-122.474732,"cell":"5d9552a21f","sig":"findmy","ts":963,"utc":1797326163}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-65,"type":"ble","channel":0,"lat":37.772507,"lon":-122.474374,"cell":"5d9552a220","sig":"","ts":985,"utc":1797326185}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-62,"type":"ble","channel":0,"lat":37.772507,"lon":-122.474374,"cell":"5d9552a220","sig":"findmy","ts":985,"utc":1797326185}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-45,"type":"ble","channel":0,"lat":37.772612,"lon":-122.474067,"cell":"5d9552a221","sig":"","ts":1007,"utc":1797326207}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-83,"type":"ble","channel":0,"lat":37.772612,"lon":-122.474067,"cell":"5d9552a221","sig":"findmy","ts":1007,"utc":1797326207}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.772628,"lon":-122.473663,"cell":"5d9552a223","sig":"","ts":1037,"utc":1797326237}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-49,"type":"ble","channel":0,"lat":37.772628,"lon":-122.473663,"cell":"5d9552a223","sig":"findmy","ts":1037,"utc":1797326237}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-51,"type":"ble","channel":0,"lat":37.772752,"lon":-122.473405,"cell":"5d9562a223","sig":"","ts":1055,"utc":1797326255}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-75,"type":"ble","channel":0,"lat":37.772752,"lon":-122.473405,"cell":"5d9562a223","sig":"findmy","ts":1055,"utc":1797326255}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-69,"type":"ble","channel":0,"lat":37.772857,"lon":-122.473098,"cell":"5d9562a224","sig":"","ts":1084,"utc":1797326284}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-61,"type":"ble","channel":0,"lat":37.772857,"lon":-122.473098,"cell":"5d9562a224","sig":"findmy","ts":1084,"utc":1797326284}
+{"mac":"cd:1f:61:22:6a:e1","name":"CafeGuest","rssi":-78,"type":"wifi","channel":1,"lat":37.772939,"lon":-122.472731,"cell":"5d9562a225","sig":"","ts":1190,"utc":1797326390}
+{"mac":"98:2e:85:bb:55:b6","name":"CafeGuest","rssi":-67,"type":"wifi","channel":1,"lat":37.772939,"lon":-122.472731,"cell":"5d9562a225","sig":"","ts":1190,"utc":1797326390}
+{"mac":"b2:ba:29:70:34:74","name":"xfinitywifi","rssi":-70,"type":"wifi","channel":6,"lat":37.772939,"lon":-122.472731,"cell":"5d9562a225","sig":"","ts":1190,"utc":1797326390}
+{"mac":"7b:db:25:6c:9b:3e","name":"","rssi":-58,"type":"ble","channel":0,"lat":37.772939,"lon":-122.472731,"cell":"5d9562a225","sig":"tile","ts":1190,"utc":1797326390}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-74,"type":"ble","channel":0,"lat":37.772939,"lon":-122.472731,"cell":"5d9562a225","sig":"","ts":1190,"utc":1797326390}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-68,"type":"ble","channel":0,"lat":37.772939,"lon":-122.472731,"cell":"5d9562a225","sig":"findmy","ts":1190,"utc":1797326390}
+{"mac":"cd:1f:61:22:6a:e1","name":"CafeGuest","rssi":-64,"type":"wifi","channel":1,"lat":37.773035,"lon":-122.472416,"cell":"5d9572a226","sig":"","ts":1300,"utc":1797326500}
+{"mac":"98:2e:85:bb:55:b6","name":"CafeGuest","rssi":-77,"type":"wifi","channel":1,"lat":37.773035,"lon":-122.472416,"cell":"5d9572a226","sig":"","ts":1300,"utc":1797326500}
+{"mac":"0e:0e:8f:f1:84:63","name":"Square-POS","rssi":-47,"type":"wifi","channel":11,"lat":37.773035,"lon":-122.472416,"cell":"5d9572a226","sig":"","ts":1300,"utc":1797326500}
+{"mac":"b2:ba:29:70:34:74","name":"xfinitywifi","rssi":-62,"type":"wifi","channel":6,"lat":37.773035,"lon":-122.472416,"cell":"5d9572a226","sig":"","ts":1300,"utc":1797326500}
+{"mac":"7b:db:25:6c:9b:3e","name":"","rssi":-52,"type":"ble","channel":0,"lat":37.773035,"lon":-122.472416,"cell":"5d9572a226","sig":"tile","ts":1300,"utc":1797326500}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-55,"type":"ble","channel":0,"lat":37.773035,"lon":-122.472416,"cell":"5d9572a226","sig":"","ts":1300,"utc":1797326500}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-72,"type":"ble","channel":0,"lat":37.773035,"lon":-122.472416,"cell":"5d9572a226","sig":"findmy","ts":1300,"utc":1797326500}
+{"mac":"cd:1f:61:22:6a:e1","name":"CafeGuest","rssi":-51,"type":"wifi","channel":1,"lat":37.773087,"lon":-122.472119,"cell":"5d9572a227","sig":"","ts":1353,"utc":1797326553}
+{"mac":"a8:72:63:7a:cd:74","name":"CafeStaff","rssi":-77,"type":"wifi","channel":1,"lat":37.773087,"lon":-122.472119,"cell":"5d9572a227","sig":"","ts":1353,"utc":1797326553}
+{"mac":"0e:0e:8f:f1:84:63","name":"Square-POS","rssi":-61,"type":"wifi","channel":11,"lat":37.773087,"lon":-122.472119,"cell":"5d9572a227","sig":"","ts":1353,"utc":1797326553}
+{"mac":"b2:ba:29:70:34:74","name":"xfinitywifi","rssi":-61,"type":"wifi","channel":6,"lat":37.773087,"lon":-122.472119,"cell":"5d9572a227","sig":"","ts":1353,"utc":1797326553}
+{"mac":"7b:db:25:6c:9b:3e","name":"","rssi":-64,"type":"ble","channel":0,"lat":37.773087,"lon":-122.472119,"cell":"5d9572a227","sig":"tile","ts":1353,"utc":1797326553}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-79,"type":"ble","channel":0,"lat":37.773087,"lon":-122.472119,"cell":"5d9572a227","sig":"","ts":1353,"utc":1797326553}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-52,"type":"ble","channel":0,"lat":37.773087,"lon":-122.472119,"cell":"5d9572a227","sig":"findmy","ts":1353,"utc":1797326553}
+{"mac":"cd:1f:61:22:6a:e1","name":"CafeGuest","rssi":-60,"type":"wifi","channel":1,"lat":37.772959,"lon":-122.47182,"cell":"5d9562a228","sig":"","ts":1466,"utc":1797326666}
+{"mac":"34:00:4d:33:ba:0d","name":"CafeStaff","rssi":-77,"type":"wifi","channel":1,"lat":37.772959,"lon":-122.47182,"cell":"5d9562a228","sig":"","ts":1466,"utc":1797326666}
+{"mac":"a8:72:63:7a:cd:74","name":"CafeStaff","rssi":-64,"type":"wifi","channel":1,"lat":37.772959,"lon":-122.47182,"cell":"5d9562a228","sig":"","ts":1466,"utc":1797326666}
+{"mac":"0e:0e:8f:f1:84:63","name":"Square-POS","rssi":-75,"type":"wifi","channel":11,"lat":37.772959,"lon":-122.47182,"cell":"5d9562a228","sig":"","ts":1466,"utc":1797326666}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-56,"type":"ble","channel":0,"lat":37.772959,"lon":-122.47182,"cell":"5d9562a228","sig":"","ts":1466,"utc":1797326666}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-60,"type":"ble","channel":0,"lat":37.772959,"lon":-122.47182,"cell":"5d9562a228","sig":"findmy","ts":1466,"utc":1797326666}
+{"mac":"cd:1f:61:22:6a:e1","name":"CafeGuest","rssi":-75,"type":"wifi","channel":1,"lat":37.77282,"lon":-122.47153,"cell":"5d9562a229","sig":"","ts":1526,"utc":1797326726}
+{"mac":"34:00:4d:33:ba:0d","name":"CafeStaff","rssi":-76,"type":"wifi","channel":1,"lat":37.77282,"lon":-122.47153,"cell":"5d9562a229","sig":"","ts":1526,"utc":1797326726}
+{"mac":"a8:72:63:7a:cd:74","name":"CafeStaff","rssi":-65,"type":"wifi","channel":1,"lat":37.77282,"lon":-122.47153,"cell":"5d9562a229","sig":"","ts":1526,"utc":1797326726}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-77,"type":"ble","channel":0,"lat":37.77282,"lon":-122.47153,"cell":"5d9562a229","sig":"","ts":1526,"utc":1797326726}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-78,"type":"ble","channel":0,"lat":37.77282,"lon":-122.47153,"cell":"5d9562a229","sig":"findmy","ts":1526,"utc":1797326726}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-51,"type":"ble","channel":0,"lat":37.772643,"lon":-122.471237,"cell":"5d9552a22a","sig":"","ts":1547,"utc":1797326747}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-74,"type":"ble","channel":0,"lat":37.772643,"lon":-122.471237,"cell":"5d9552a22a","sig":"findmy","ts":1547,"utc":1797326747}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-51,"type":"ble","channel":0,"lat":37.772512,"lon":-122.470889,"cell":"5d9552a22b","sig":"","ts":1565,"utc":1797326765}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-45,"type":"ble","channel":0,"lat":37.772512,"lon":-122.470889,"cell":"5d9552a22b","sig":"findmy","ts":1565,"utc":1797326765}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-59,"type":"ble","channel":0,"lat":37.772447,"lon":-122.470598,"cell":"5d9552a22c","sig":"","ts":1590,"utc":1797326790}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-73,"type":"ble","channel":0,"lat":37.772447,"lon":-122.470598,"cell":"5d9552a22c","sig":"findmy","ts":1590,"utc":1797326790}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-47,"type":"ble","channel":0,"lat":37.772249,"lon":-122.470358,"cell":"5d9542a22c","sig":"","ts":1613,"utc":1797326813}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-63,"type":"ble","channel":0,"lat":37.772249,"lon":-122.470358,"cell":"5d9542a22c","sig":"findmy","ts":1613,"utc":1797326813}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-52,"type":"ble","channel":0,"lat":37.772136,"lon":-122.470084,"cell":"5d9542a22d","sig":"","ts":1634,"utc":1797326834}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-48,"type":"ble","channel":0,"lat":37.772136,"lon":-122.470084,"cell":"5d9542a22d","sig":"findmy","ts":1634,"utc":1797326834}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-83,"type":"ble","channel":0,"lat":37.771909,"lon":-122.469787,"cell":"5d9532a22e","sig":"","ts":1655,"utc":1797326855}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-82,"type":"ble","channel":0,"lat":37.771909,"lon":-122.469787,"cell":"5d9532a22e","sig":"findmy","ts":1655,"utc":1797326855}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.771801,"lon":-122.4695,"cell":"5d9532a22f","sig":"","ts":1676,"utc":1797326876}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-68,"type":"ble","channel":0,"lat":37.771801,"lon":-122.4695,"cell":"5d9532a22f","sig":"findmy","ts":1676,"utc":1797326876}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-56,"type":"ble","channel":0,"lat":37.771655,"lon":-122.469132,"cell":"5d9522a230","sig":"","ts":1702,"utc":1797326902}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-73,"type":"ble","channel":0,"lat":37.771655,"lon":-122.469132,"cell":"5d9522a230","sig":"findmy","ts":1702,"utc":1797326902}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-61,"type":"ble","channel":0,"lat":37.771554,"lon":-122.468836,"cell":"5d9522a231","sig":"","ts":1729,"utc":1797326929}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-45,"type":"ble","channel":0,"lat":37.771554,"lon":-122.468836,"cell":"5d9522a231","sig":"findmy","ts":1729,"utc":1797326929}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.771369,"lon":-122.468622,"cell":"5d9522a232","sig":"","ts":1748,"utc":1797326948}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-83,"type":"ble","channel":0,"lat":37.771369,"lon":-122.468622,"cell":"5d9522a232","sig":"findmy","ts":1748,"utc":1797326948}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-84,"type":"ble","channel":0,"lat":37.771191,"lon":-122.468274,"cell":"5d9512a233","sig":"","ts":1777,"utc":1797326977}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-67,"type":"ble","channel":0,"lat":37.771191,"lon":-122.468274,"cell":"5d9512a233","sig":"findmy","ts":1777,"utc":1797326977}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.770946,"lon":-122.467748,"cell":"5d9502a234","sig":"","ts":1816,"utc":1797327016}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-66,"type":"ble","channel":0,"lat":37.770946,"lon":-122.467748,"cell":"5d9502a234","sig":"findmy","ts":1816,"utc":1797327016}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-47,"type":"ble","channel":0,"lat":37.770804,"lon":-122.467421,"cell":"5d9502a235","sig":"","ts":1836,"utc":1797327036}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-58,"type":"ble","channel":0,"lat":37.770804,"lon":-122.467421,"cell":"5d9502a235","sig":"findmy","ts":1836,"utc":1797327036}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-47,"type":"ble","channel":0,"lat":37.770637,"lon":-122.467173,"cell":"5d94f2a236","sig":"","ts":1858,"utc":1797327058}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-83,"type":"ble","channel":0,"lat":37.770637,"lon":-122.467173,"cell":"5d94f2a236","sig":"findmy","ts":1858,"utc":1797327058}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-58,"type":"ble","channel":0,"lat":37.770496,"lon":-122.466904,"cell":"5d94f2a237","sig":"","ts":1887,"utc":1797327087}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-45,"type":"ble","channel":0,"lat":37.770496,"lon":-122.466904,"cell":"5d94f2a237","sig":"findmy","ts":1887,"utc":1797327087}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-71,"type":"ble","channel":0,"lat":37.770363,"lon":-122.466548,"cell":"5d94f2a238","sig":"","ts":1910,"utc":1797327110}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-68,"type":"ble","channel":0,"lat":37.770363,"lon":-122.466548,"cell":"5d94f2a238","sig":"findmy","ts":1910,"utc":1797327110}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-84,"type":"ble","channel":0,"lat":37.770269,"lon":-122.466234,"cell":"5d94e2a239","sig":"","ts":1930,"utc":1797327130}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-64,"type":"ble","channel":0,"lat":37.770269,"lon":-122.466234,"cell":"5d94e2a239","sig":"findmy","ts":1930,"utc":1797327130}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-58,"type":"ble","channel":0,"lat":37.770112,"lon":-122.46596,"cell":"5d94e2a23a","sig":"","ts":1949,"utc":1797327149}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-47,"type":"ble","channel":0,"lat":37.770112,"lon":-122.46596,"cell":"5d94e2a23a","sig":"findmy","ts":1949,"utc":1797327149}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-76,"type":"ble","channel":0,"lat":37.769931,"lon":-122.465657,"cell":"5d94d2a23b","sig":"","ts":1979,"utc":1797327179}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-80,"type":"ble","channel":0,"lat":37.769931,"lon":-122.465657,"cell":"5d94d2a23b","sig":"findmy","ts":1979,"utc":1797327179}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-71,"type":"ble","channel":0,"lat":37.769654,"lon":-122.465051,"cell":"5d94c2a23c","sig":"","ts":2023,"utc":1797327223}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-51,"type":"ble","channel":0,"lat":37.769654,"lon":-122.465051,"cell":"5d94c2a23c","sig":"findmy","ts":2023,"utc":1797327223}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-70,"type":"ble","channel":0,"lat":37.769498,"lon":-122.464779,"cell":"5d94c2a23d","sig":"","ts":2053,"utc":1797327253}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-80,"type":"ble","channel":0,"lat":37.769498,"lon":-122.464779,"cell":"5d94c2a23d","sig":"findmy","ts":2053,"utc":1797327253}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.769424,"lon":-122.464515,"cell":"5d94c2a23e","sig":"","ts":2073,"utc":1797327273}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-79,"type":"ble","channel":0,"lat":37.769424,"lon":-122.464515,"cell":"5d94c2a23e","sig":"findmy","ts":2073,"utc":1797327273}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-55,"type":"ble","channel":0,"lat":37.769253,"lon":-122.464176,"cell":"5d94b2a23f","sig":"","ts":2092,"utc":1797327292}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-70,"type":"ble","channel":0,"lat":37.769253,"lon":-122.464176,"cell":"5d94b2a23f","sig":"findmy","ts":2092,"utc":1797327292}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-62,"type":"ble","channel":0,"lat":37.769077,"lon":-122.463938,"cell":"5d94b2a240","sig":"","ts":2121,"utc":1797327321}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-71,"type":"ble","channel":0,"lat":37.769077,"lon":-122.463938,"cell":"5d94b2a240","sig":"findmy","ts":2121,"utc":1797327321}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-64,"type":"ble","channel":0,"lat":37.768956,"lon":-122.463665,"cell":"5d94a2a241","sig":"","ts":2143,"utc":1797327343}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-71,"type":"ble","channel":0,"lat":37.768956,"lon":-122.463665,"cell":"5d94a2a241","sig":"findmy","ts":2143,"utc":1797327343}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-64,"type":"ble","channel":0,"lat":37.768796,"lon":-122.463268,"cell":"5d94a2a242","sig":"","ts":2161,"utc":1797327361}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-81,"type":"ble","channel":0,"lat":37.768796,"lon":-122.463268,"cell":"5d94a2a242","sig":"findmy","ts":2161,"utc":1797327361}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-71,"type":"ble","channel":0,"lat":37.768653,"lon":-122.462982,"cell":"5d9492a243","sig":"","ts":2184,"utc":1797327384}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-71,"type":"ble","channel":0,"lat":37.768653,"lon":-122.462982,"cell":"5d9492a243","sig":"findmy","ts":2184,"utc":1797327384}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.768418,"lon":-122.462409,"cell":"5d9492a244","sig":"","ts":2232,"utc":1797327432}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-57,"type":"ble","channel":0,"lat":37.768418,"lon":-122.462409,"cell":"5d9492a244","sig":"findmy","ts":2232,"utc":1797327432}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-70,"type":"ble","channel":0,"lat":37.768214,"lon":-122.462138,"cell":"5d9482a245","sig":"","ts":2256,"utc":1797327456}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-58,"type":"ble","channel":0,"lat":37.768214,"lon":-122.462138,"cell":"5d9482a245","sig":"findmy","ts":2256,"utc":1797327456}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.768059,"lon":-122.461869,"cell":"5d9482a246","sig":"","ts":2274,"utc":1797327474}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-55,"type":"ble","channel":0,"lat":37.768059,"lon":-122.461869,"cell":"5d9482a246","sig":"findmy","ts":2274,"utc":1797327474}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-52,"type":"ble","channel":0,"lat":37.767907,"lon":-122.461578,"cell":"5d9472a247","sig":"","ts":2298,"utc":1797327498}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-50,"type":"ble","channel":0,"lat":37.767907,"lon":-122.461578,"cell":"5d9472a247","sig":"findmy","ts":2298,"utc":1797327498}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-81,"type":"ble","channel":0,"lat":37.767759,"lon":-122.461307,"cell":"5d9472a248","sig":"","ts":2322,"utc":1797327522}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-68,"type":"ble","channel":0,"lat":37.767759,"lon":-122.461307,"cell":"5d9472a248","sig":"findmy","ts":2322,"utc":1797327522}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-55,"type":"ble","channel":0,"lat":37.76763,"lon":-122.460987,"cell":"5d9462a249","sig":"","ts":2347,"utc":1797327547}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-53,"type":"ble","channel":0,"lat":37.76763,"lon":-122.460987,"cell":"5d9462a249","sig":"findmy","ts":2347,"utc":1797327547}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-80,"type":"ble","channel":0,"lat":37.767368,"lon":-122.460393,"cell":"5d9462a24a","sig":"","ts":2383,"utc":1797327583}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-54,"type":"ble","channel":0,"lat":37.767368,"lon":-122.460393,"cell":"5d9462a24a","sig":"findmy","ts":2383,"utc":1797327583}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-70,"type":"ble","channel":0,"lat":37.767218,"lon":-122.460064,"cell":"5d9452a24b","sig":"","ts":2411,"utc":1797327611}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-50,"type":"ble","channel":0,"lat":37.767218,"lon":-122.460064,"cell":"5d9452a24b","sig":"findmy","ts":2411,"utc":1797327611}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-84,"type":"ble","channel":0,"lat":37.767061,"lon":-122.459829,"cell":"5d9452a24c","sig":"","ts":2438,"utc":1797327638}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-68,"type":"ble","channel":0,"lat":37.767061,"lon":-122.459829,"cell":"5d9452a24c","sig":"findmy","ts":2438,"utc":1797327638}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-77,"type":"ble","channel":0,"lat":37.766874,"lon":-122.459502,"cell":"5d9442a24d","sig":"","ts":2467,"utc":1797327667}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-55,"type":"ble","channel":0,"lat":37.766874,"lon":-122.459502,"cell":"5d9442a24d","sig":"findmy","ts":2467,"utc":1797327667}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-67,"type":"ble","channel":0,"lat":37.766818,"lon":-122.459222,"cell":"5d9442a24e","sig":"","ts":2487,"utc":1797327687}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-63,"type":"ble","channel":0,"lat":37.766818,"lon":-122.459222,"cell":"5d9442a24e","sig":"findmy","ts":2487,"utc":1797327687}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-78,"type":"ble","channel":0,"lat":37.766632,"lon":-122.458916,"cell":"5d9432a24f","sig":"","ts":2507,"utc":1797327707}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-55,"type":"ble","channel":0,"lat":37.766632,"lon":-122.458916,"cell":"5d9432a24f","sig":"findmy","ts":2507,"utc":1797327707}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-51,"type":"ble","channel":0,"lat":37.766468,"lon":-122.45863,"cell":"5d9432a250","sig":"","ts":2526,"utc":1797327726}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-69,"type":"ble","channel":0,"lat":37.766468,"lon":-122.45863,"cell":"5d9432a250","sig":"findmy","ts":2526,"utc":1797327726}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-57,"type":"ble","channel":0,"lat":37.766381,"lon":-122.458325,"cell":"5d9432a251","sig":"","ts":2551,"utc":1797327751}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-64,"type":"ble","channel":0,"lat":37.766381,"lon":-122.458325,"cell":"5d9432a251","sig":"findmy","ts":2551,"utc":1797327751}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-47,"type":"ble","channel":0,"lat":37.766301,"lon":-122.458052,"cell":"5d9422a251","sig":"","ts":2571,"utc":1797327771}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-75,"type":"ble","channel":0,"lat":37.766301,"lon":-122.458052,"cell":"5d9422a251","sig":"findmy","ts":2571,"utc":1797327771}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-48,"type":"ble","channel":0,"lat":37.766011,"lon":-122.457713,"cell":"5d9422a252","sig":"","ts":2594,"utc":1797327794}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-83,"type":"ble","channel":0,"lat":37.766011,"lon":-122.457713,"cell":"5d9422a252","sig":"findmy","ts":2594,"utc":1797327794}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-69,"type":"ble","channel":0,"lat":37.765929,"lon":-122.457469,"cell":"5d9412a253","sig":"","ts":2622,"utc":1797327822}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-50,"type":"ble","channel":0,"lat":37.765929,"lon":-122.457469,"cell":"5d9412a253","sig":"findmy","ts":2622,"utc":1797327822}
+{"mac":"51:57:41:0e:4d:ee","name":"HP-Print-3F","rssi":-63,"type":"wifi","channel":11,"lat":37.765817,"lon":-122.457144,"cell":"5d9412a254","sig":"","ts":2651,"utc":1797327851}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.765817,"lon":-122.457144,"cell":"5d9412a254","sig":"","ts":2651,"utc":1797327851}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-59,"type":"ble","channel":0,"lat":37.765817,"lon":-122.457144,"cell":"5d9412a254","sig":"findmy","ts":2651,"utc":1797327851}
+{"mac":"51:57:41:0e:4d:ee","name":"HP-Print-3F","rssi":-45,"type":"wifi","channel":11,"lat":37.765629,"lon":-122.45685,"cell":"5d9402a255","sig":"","ts":2678,"utc":1797327878}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-56,"type":"ble","channel":0,"lat":37.765629,"lon":-122.45685,"cell":"5d9402a255","sig":"","ts":2678,"utc":1797327878}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-81,"type":"ble","channel":0,"lat":37.765629,"lon":-122.45685,"cell":"5d9402a255","sig":"findmy","ts":2678,"utc":1797327878}
+{"mac":"5b:de:aa:2c:ca:ed","name":"Store-IoT","rssi":-79,"type":"wifi","channel":6,"lat":37.765454,"lon":-122.456611,"cell":"5d9402a256","sig":"","ts":2699,"utc":1797327899}
+{"mac":"51:57:41:0e:4d:ee","name":"HP-Print-3F","rssi":-60,"type":"wifi","channel":11,"lat":37.765454,"lon":-122.456611,"cell":"5d9402a256","sig":"","ts":2699,"utc":1797327899}
+{"mac":"47:de:63:6c:0e:80","name":"StoreWiFi","rssi":-78,"type":"wifi","channel":1,"lat":37.765454,"lon":-122.456611,"cell":"5d9402a256","sig":"","ts":2699,"utc":1797327899}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-57,"type":"ble","channel":0,"lat":37.765454,"lon":-122.456611,"cell":"5d9402a256","sig":"","ts":2699,"utc":1797327899}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-47,"type":"ble","channel":0,"lat":37.765454,"lon":-122.456611,"cell":"5d9402a256","sig":"findmy","ts":2699,"utc":1797327899}
+{"mac":"5b:de:aa:2c:ca:ed","name":"Store-IoT","rssi":-61,"type":"wifi","channel":6,"lat":37.765341,"lon":-122.456278,"cell":"5d9402a257","sig":"","ts":2808,"utc":1797328008}
+{"mac":"51:57:41:0e:4d:ee","name":"HP-Print-3F","rssi":-79,"type":"wifi","channel":11,"lat":37.765341,"lon":-122.456278,"cell":"5d9402a257","sig":"","ts":2808,"utc":1797328008}
+{"mac":"47:de:63:6c:0e:80","name":"StoreWiFi","rssi":-65,"type":"wifi","channel":1,"lat":37.765341,"lon":-122.456278,"cell":"5d9402a257","sig":"","ts":2808,"utc":1797328008}
+{"mac":"a6:84:d6:43:1f:b5","name":"Store-IoT","rssi":-78,"type":"wifi","channel":6,"lat":37.765341,"lon":-122.456278,"cell":"5d9402a257","sig":"","ts":2808,"utc":1797328008}
+{"mac":"c0:56:e3:a9:97:20","name":"HIK-CAM-0291","rssi":-56,"type":"wifi","channel":6,"lat":37.765341,"lon":-122.456278,"cell":"5d9402a257","sig":"","ts":2808,"utc":1797328008}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-82,"type":"ble","channel":0,"lat":37.765341,"lon":-122.456278,"cell":"5d9402a257","sig":"","ts":2808,"utc":1797328008}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-60,"type":"ble","channel":0,"lat":37.765341,"lon":-122.456278,"cell":"5d9402a257","sig":"findmy","ts":2808,"utc":1797328008}
+{"mac":"5b:de:aa:2c:ca:ed","name":"Store-IoT","rssi":-75,"type":"wifi","channel":6,"lat":37.765177,"lon":-122.455974,"cell":"5d93f2a258","sig":"","ts":2886,"utc":1797328086}
+{"mac":"47:de:63:6c:0e:80","name":"StoreWiFi","rssi":-59,"type":"wifi","channel":1,"lat":37.765177,"lon":-122.455974,"cell":"5d93f2a258","sig":"","ts":2886,"utc":1797328086}
+{"mac":"c0:56:e3:a9:97:20","name":"HIK-CAM-0291","rssi":-79,"type":"wifi","channel":6,"lat":37.765177,"lon":-122.455974,"cell":"5d93f2a258","sig":"","ts":2886,"utc":1797328086}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-74,"type":"ble","channel":0,"lat":37.765177,"lon":-122.455974,"cell":"5d93f2a258","sig":"","ts":2886,"utc":1797328086}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-60,"type":"ble","channel":0,"lat":37.765177,"lon":-122.455974,"cell":"5d93f2a258","sig":"findmy","ts":2886,"utc":1797328086}
+{"mac":"5b:de:aa:2c:ca:ed","name":"Store-IoT","rssi":-74,"type":"wifi","channel":6,"lat":37.765269,"lon":-122.45636,"cell":"5d93f2a256","sig":"","ts":2989,"utc":1797328189}
+{"mac":"a6:84:d6:43:1f:b5","name":"Store-IoT","rssi":-69,"type":"wifi","channel":6,"lat":37.765269,"lon":-122.45636,"cell":"5d93f2a256","sig":"","ts":2989,"utc":1797328189}
+{"mac":"c0:56:e3:a9:97:20","name":"HIK-CAM-0291","rssi":-60,"type":"wifi","channel":6,"lat":37.765269,"lon":-122.45636,"cell":"5d93f2a256","sig":"","ts":2989,"utc":1797328189}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.765269,"lon":-122.45636,"cell":"5d93f2a256","sig":"","ts":2989,"utc":1797328189}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-50,"type":"ble","channel":0,"lat":37.765269,"lon":-122.45636,"cell":"5d93f2a256","sig":"findmy","ts":2989,"utc":1797328189}
+{"mac":"5b:de:aa:2c:ca:ed","name":"Store-IoT","rssi":-75,"type":"wifi","channel":6,"lat":37.765334,"lon":-122.456617,"cell":"5d9402a256","sig":"","ts":3077,"utc":1797328277}
+{"mac":"51:57:41:0e:4d:ee","name":"HP-Print-3F","rssi":-63,"type":"wifi","channel":11,"lat":37.765334,"lon":-122.456617,"cell":"5d9402a256","sig":"","ts":3077,"utc":1797328277}
+{"mac":"a6:84:d6:43:1f:b5","name":"Store-IoT","rssi":-76,"type":"wifi","channel":6,"lat":37.765334,"lon":-122.456617,"cell":"5d9402a256","sig":"","ts":3077,"utc":1797328277}
+{"mac":"c0:56:e3:a9:97:20","name":"HIK-CAM-0291","rssi":-60,"type":"wifi","channel":6,"lat":37.765334,"lon":-122.456617,"cell":"5d9402a256","sig":"","ts":3077,"utc":1797328277}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-50,"type":"ble","channel":0,"lat":37.765334,"lon":-122.456617,"cell":"5d9402a256","sig":"","ts":3077,"utc":1797328277}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-48,"type":"ble","channel":0,"lat":37.765334,"lon":-122.456617,"cell":"5d9402a256","sig":"findmy","ts":3077,"utc":1797328277}
+{"mac":"51:57:41:0e:4d:ee","name":"HP-Print-3F","rssi":-66,"type":"wifi","channel":11,"lat":37.765329,"lon":-122.457046,"cell":"5d93f2a254","sig":"","ts":3107,"utc":1797328307}
+{"mac":"c0:56:e3:a9:97:20","name":"HIK-CAM-0291","rssi":-74,"type":"wifi","channel":6,"lat":37.765329,"lon":-122.457046,"cell":"5d93f2a254","sig":"","ts":3107,"utc":1797328307}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-46,"type":"ble","channel":0,"lat":37.765329,"lon":-122.457046,"cell":"5d93f2a254","sig":"","ts":3107,"utc":1797328307}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-49,"type":"ble","channel":0,"lat":37.765329,"lon":-122.457046,"cell":"5d93f2a254","sig":"findmy","ts":3107,"utc":1797328307}
+{"mac":"51:57:41:0e:4d:ee","name":"HP-Print-3F","rssi":-72,"type":"wifi","channel":11,"lat":37.765384,"lon":-122.457388,"cell":"5d9402a253","sig":"","ts":3134,"utc":1797328334}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-57,"type":"ble","channel":0,"lat":37.765384,"lon":-122.457388,"cell":"5d9402a253","sig":"","ts":3134,"utc":1797328334}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-53,"type":"ble","channel":0,"lat":37.765384,"lon":-122.457388,"cell":"5d9402a253","sig":"findmy","ts":3134,"utc":1797328334}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-63,"type":"ble","channel":0,"lat":37.765425,"lon":-122.457686,"cell":"5d9402a252","sig":"","ts":3159,"utc":1797328359}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-55,"type":"ble","channel":0,"lat":37.765425,"lon":-122.457686,"cell":"5d9402a252","sig":"findmy","ts":3159,"utc":1797328359}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-59,"type":"ble","channel":0,"lat":37.76547,"lon":-122.458013,"cell":"5d9402a251","sig":"","ts":3187,"utc":1797328387}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-49,"type":"ble","channel":0,"lat":37.76547,"lon":-122.458013,"cell":"5d9402a251","sig":"findmy","ts":3187,"utc":1797328387}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-84,"type":"ble","channel":0,"lat":37.765514,"lon":-122.45835,"cell":"5d9402a250","sig":"","ts":3210,"utc":1797328410}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-61,"type":"ble","channel":0,"lat":37.765514,"lon":-122.45835,"cell":"5d9402a250","sig":"findmy","ts":3210,"utc":1797328410}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-65,"type":"ble","channel":0,"lat":37.765596,"lon":-122.458722,"cell":"5d9402a24f","sig":"","ts":3230,"utc":1797328430}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-84,"type":"ble","channel":0,"lat":37.765596,"lon":-122.458722,"cell":"5d9402a24f","sig":"findmy","ts":3230,"utc":1797328430}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-74,"type":"ble","channel":0,"lat":37.765674,"lon":-122.45905,"cell":"5d9412a24e","sig":"","ts":3252,"utc":1797328452}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-54,"type":"ble","channel":0,"lat":37.765674,"lon":-122.45905,"cell":"5d9412a24e","sig":"findmy","ts":3252,"utc":1797328452}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-77,"type":"ble","channel":0,"lat":37.765672,"lon":-122.459382,"cell":"5d9412a24d","sig":"","ts":3274,"utc":1797328474}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-75,"type":"ble","channel":0,"lat":37.765672,"lon":-122.459382,"cell":"5d9412a24d","sig":"findmy","ts":3274,"utc":1797328474}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-82,"type":"ble","channel":0,"lat":37.765672,"lon":-122.459694,"cell":"5d9412a24c","sig":"","ts":3295,"utc":1797328495}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-61,"type":"ble","channel":0,"lat":37.765672,"lon":-122.459694,"cell":"5d9412a24c","sig":"findmy","ts":3295,"utc":1797328495}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-77,"type":"ble","channel":0,"lat":37.765827,"lon":-122.46004,"cell":"5d9412a24b","sig":"","ts":3322,"utc":1797328522}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-60,"type":"ble","channel":0,"lat":37.765827,"lon":-122.46004,"cell":"5d9412a24b","sig":"findmy","ts":3322,"utc":1797328522}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.765816,"lon":-122.46047,"cell":"5d9412a24a","sig":"","ts":3345,"utc":1797328545}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-47,"type":"ble","channel":0,"lat":37.765816,"lon":-122.46047,"cell":"5d9412a24a","sig":"findmy","ts":3345,"utc":1797328545}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-56,"type":"ble","channel":0,"lat":37.765859,"lon":-122.460741,"cell":"5d9412a249","sig":"","ts":3366,"utc":1797328566}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-70,"type":"ble","channel":0,"lat":37.765859,"lon":-122.460741,"cell":"5d9412a249","sig":"findmy","ts":3366,"utc":1797328566}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.765885,"lon":-122.461126,"cell":"5d9412a248","sig":"","ts":3386,"utc":1797328586}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-62,"type":"ble","channel":0,"lat":37.765885,"lon":-122.461126,"cell":"5d9412a248","sig":"findmy","ts":3386,"utc":1797328586}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-65,"type":"ble","channel":0,"lat":37.766002,"lon":-122.461365,"cell":"5d9422a247","sig":"","ts":3414,"utc":1797328614}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-69,"type":"ble","channel":0,"lat":37.766002,"lon":-122.461365,"cell":"5d9422a247","sig":"findmy","ts":3414,"utc":1797328614}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-61,"type":"ble","channel":0,"lat":37.765978,"lon":-122.461758,"cell":"5d9412a246","sig":"","ts":3434,"utc":1797328634}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-52,"type":"ble","channel":0,"lat":37.765978,"lon":-122.461758,"cell":"5d9412a246","sig":"findmy","ts":3434,"utc":1797328634}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-78,"type":"ble","channel":0,"lat":37.766057,"lon":-122.46216,"cell":"5d9422a245","sig":"","ts":3464,"utc":1797328664}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-48,"type":"ble","channel":0,"lat":37.766057,"lon":-122.46216,"cell":"5d9422a245","sig":"findmy","ts":3464,"utc":1797328664}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.76609,"lon":-122.462444,"cell":"5d9422a244","sig":"","ts":3492,"utc":1797328692}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-73,"type":"ble","channel":0,"lat":37.76609,"lon":-122.462444,"cell":"5d9422a244","sig":"findmy","ts":3492,"utc":1797328692}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-78,"type":"ble","channel":0,"lat":37.766146,"lon":-122.462817,"cell":"5d9422a243","sig":"","ts":3518,"utc":1797328718}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-82,"type":"ble","channel":0,"lat":37.766146,"lon":-122.462817,"cell":"5d9422a243","sig":"findmy","ts":3518,"utc":1797328718}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-51,"type":"ble","channel":0,"lat":37.766218,"lon":-122.463153,"cell":"5d9422a242","sig":"","ts":3547,"utc":1797328747}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-61,"type":"ble","channel":0,"lat":37.766218,"lon":-122.463153,"cell":"5d9422a242","sig":"findmy","ts":3547,"utc":1797328747}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.766242,"lon":-122.463453,"cell":"5d9422a241","sig":"","ts":3573,"utc":1797328773}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-70,"type":"ble","channel":0,"lat":37.766242,"lon":-122.463453,"cell":"5d9422a241","sig":"findmy","ts":3573,"utc":1797328773}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.766314,"lon":-122.463817,"cell":"5d9422a240","sig":"","ts":3602,"utc":1797328802}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-61,"type":"ble","channel":0,"lat":37.766314,"lon":-122.463817,"cell":"5d9422a240","sig":"findmy","ts":3602,"utc":1797328802}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.76632,"lon":-122.464155,"cell":"5d9422a23f","sig":"","ts":3626,"utc":1797328826}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-81,"type":"ble","channel":0,"lat":37.76632,"lon":-122.464155,"cell":"5d9422a23f","sig":"findmy","ts":3626,"utc":1797328826}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.766403,"lon":-122.464508,"cell":"5d9432a23e","sig":"","ts":3646,"utc":1797328846}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-66,"type":"ble","channel":0,"lat":37.766403,"lon":-122.464508,"cell":"5d9432a23e","sig":"findmy","ts":3646,"utc":1797328846}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-50,"type":"ble","channel":0,"lat":37.766459,"lon":-122.464842,"cell":"5d9432a23d","sig":"","ts":3676,"utc":1797328876}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-73,"type":"ble","channel":0,"lat":37.766459,"lon":-122.464842,"cell":"5d9432a23d","sig":"findmy","ts":3676,"utc":1797328876}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-56,"type":"ble","channel":0,"lat":37.766489,"lon":-122.465135,"cell":"5d9432a23c","sig":"","ts":3697,"utc":1797328897}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-84,"type":"ble","channel":0,"lat":37.766489,"lon":-122.465135,"cell":"5d9432a23c","sig":"findmy","ts":3697,"utc":1797328897}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-48,"type":"ble","channel":0,"lat":37.766517,"lon":-122.465479,"cell":"5d9432a23b","sig":"","ts":3726,"utc":1797328926}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-63,"type":"ble","channel":0,"lat":37.766517,"lon":-122.465479,"cell":"5d9432a23b","sig":"findmy","ts":3726,"utc":1797328926}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-61,"type":"ble","channel":0,"lat":37.766565,"lon":-122.465884,"cell":"5d9432a23a","sig":"","ts":3752,"utc":1797328952}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-64,"type":"ble","channel":0,"lat":37.766565,"lon":-122.465884,"cell":"5d9432a23a","sig":"findmy","ts":3752,"utc":1797328952}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-82,"type":"ble","channel":0,"lat":37.766597,"lon":-122.466167,"cell":"5d9432a239","sig":"","ts":3780,"utc":1797328980}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-65,"type":"ble","channel":0,"lat":37.766597,"lon":-122.466167,"cell":"5d9432a239","sig":"findmy","ts":3780,"utc":1797328980}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-45,"type":"ble","channel":0,"lat":37.766619,"lon":-122.466514,"cell":"5d9432a238","sig":"","ts":3809,"utc":1797329009}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-47,"type":"ble","channel":0,"lat":37.766619,"lon":-122.466514,"cell":"5d9432a238","sig":"findmy","ts":3809,"utc":1797329009}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-54,"type":"ble","channel":0,"lat":37.766742,"lon":-122.466829,"cell":"5d9442a237","sig":"","ts":3830,"utc":1797329030}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-63,"type":"ble","channel":0,"lat":37.766742,"lon":-122.466829,"cell":"5d9442a237","sig":"findmy","ts":3830,"utc":1797329030}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.766789,"lon":-122.467182,"cell":"5d9442a236","sig":"","ts":3857,"utc":1797329057}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-72,"type":"ble","channel":0,"lat":37.766789,"lon":-122.467182,"cell":"5d9442a236","sig":"findmy","ts":3857,"utc":1797329057}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-77,"type":"ble","channel":0,"lat":37.766819,"lon":-122.467572,"cell":"5d9442a235","sig":"","ts":3881,"utc":1797329081}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-68,"type":"ble","channel":0,"lat":37.766819,"lon":-122.467572,"cell":"5d9442a235","sig":"findmy","ts":3881,"utc":1797329081}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-53,"type":"ble","channel":0,"lat":37.766826,"lon":-122.467869,"cell":"5d9442a234","sig":"","ts":3899,"utc":1797329099}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-76,"type":"ble","channel":0,"lat":37.766826,"lon":-122.467869,"cell":"5d9442a234","sig":"findmy","ts":3899,"utc":1797329099}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-84,"type":"ble","channel":0,"lat":37.766901,"lon":-122.468247,"cell":"5d9442a233","sig":"","ts":3920,"utc":1797329120}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-47,"type":"ble","channel":0,"lat":37.766901,"lon":-122.468247,"cell":"5d9442a233","sig":"findmy","ts":3920,"utc":1797329120}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-48,"type":"ble","channel":0,"lat":37.766925,"lon":-122.468562,"cell":"5d9442a232","sig":"","ts":3938,"utc":1797329138}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-45,"type":"ble","channel":0,"lat":37.766925,"lon":-122.468562,"cell":"5d9442a232","sig":"findmy","ts":3938,"utc":1797329138}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-67,"type":"ble","channel":0,"lat":37.767011,"lon":-122.46886,"cell":"5d9452a231","sig":"","ts":3965,"utc":1797329165}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-64,"type":"ble","channel":0,"lat":37.767011,"lon":-122.46886,"cell":"5d9452a231","sig":"findmy","ts":3965,"utc":1797329165}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-78,"type":"ble","channel":0,"lat":37.767028,"lon":-122.469208,"cell":"5d9452a230","sig":"","ts":3984,"utc":1797329184}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-67,"type":"ble","channel":0,"lat":37.767028,"lon":-122.469208,"cell":"5d9452a230","sig":"findmy","ts":3984,"utc":1797329184}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-59,"type":"ble","channel":0,"lat":37.767095,"lon":-122.469592,"cell":"5d9452a22f","sig":"","ts":4010,"utc":1797329210}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-71,"type":"ble","channel":0,"lat":37.767095,"lon":-122.469592,"cell":"5d9452a22f","sig":"findmy","ts":4010,"utc":1797329210}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-64,"type":"ble","channel":0,"lat":37.767195,"lon":-122.469905,"cell":"5d9452a22e","sig":"","ts":4037,"utc":1797329237}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-82,"type":"ble","channel":0,"lat":37.767195,"lon":-122.469905,"cell":"5d9452a22e","sig":"findmy","ts":4037,"utc":1797329237}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-58,"type":"ble","channel":0,"lat":37.767145,"lon":-122.470218,"cell":"5d9452a22d","sig":"","ts":4057,"utc":1797329257}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-68,"type":"ble","channel":0,"lat":37.767145,"lon":-122.470218,"cell":"5d9452a22d","sig":"findmy","ts":4057,"utc":1797329257}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-75,"type":"ble","channel":0,"lat":37.767235,"lon":-122.470568,"cell":"5d9452a22c","sig":"","ts":4084,"utc":1797329284}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-55,"type":"ble","channel":0,"lat":37.767235,"lon":-122.470568,"cell":"5d9452a22c","sig":"findmy","ts":4084,"utc":1797329284}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-45,"type":"ble","channel":0,"lat":37.767277,"lon":-122.470966,"cell":"5d9452a22b","sig":"","ts":4104,"utc":1797329304}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-60,"type":"ble","channel":0,"lat":37.767277,"lon":-122.470966,"cell":"5d9452a22b","sig":"findmy","ts":4104,"utc":1797329304}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-54,"type":"ble","channel":0,"lat":37.767298,"lon":-122.471282,"cell":"5d9452a22a","sig":"","ts":4133,"utc":1797329333}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-73,"type":"ble","channel":0,"lat":37.767298,"lon":-122.471282,"cell":"5d9452a22a","sig":"findmy","ts":4133,"utc":1797329333}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.767357,"lon":-122.471643,"cell":"5d9462a229","sig":"","ts":4152,"utc":1797329352}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-85,"type":"ble","channel":0,"lat":37.767357,"lon":-122.471643,"cell":"5d9462a229","sig":"findmy","ts":4152,"utc":1797329352}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-62,"type":"ble","channel":0,"lat":37.767433,"lon":-122.472005,"cell":"5d9462a227","sig":"","ts":4172,"utc":1797329372}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-70,"type":"ble","channel":0,"lat":37.767433,"lon":-122.472005,"cell":"5d9462a227","sig":"findmy","ts":4172,"utc":1797329372}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-45,"type":"ble","channel":0,"lat":37.76748,"lon":-122.472598,"cell":"5d9462a226","sig":"","ts":4224,"utc":1797329424}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-48,"type":"ble","channel":0,"lat":37.76748,"lon":-122.472598,"cell":"5d9462a226","sig":"findmy","ts":4224,"utc":1797329424}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-80,"type":"ble","channel":0,"lat":37.767536,"lon":-122.472956,"cell":"5d9462a225","sig":"","ts":4252,"utc":1797329452}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-67,"type":"ble","channel":0,"lat":37.767536,"lon":-122.472956,"cell":"5d9462a225","sig":"findmy","ts":4252,"utc":1797329452}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-82,"type":"ble","channel":0,"lat":37.767638,"lon":-122.473378,"cell":"5d9462a223","sig":"","ts":4279,"utc":1797329479}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-73,"type":"ble","channel":0,"lat":37.767638,"lon":-122.473378,"cell":"5d9462a223","sig":"findmy","ts":4279,"utc":1797329479}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-78,"type":"ble","channel":0,"lat":37.767676,"lon":-122.473622,"cell":"5d9472a223","sig":"","ts":4306,"utc":1797329506}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-76,"type":"ble","channel":0,"lat":37.767676,"lon":-122.473622,"cell":"5d9472a223","sig":"findmy","ts":4306,"utc":1797329506}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-55,"type":"ble","channel":0,"lat":37.767706,"lon":-122.474038,"cell":"5d9472a221","sig":"","ts":4327,"utc":1797329527}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-45,"type":"ble","channel":0,"lat":37.767706,"lon":-122.474038,"cell":"5d9472a221","sig":"findmy","ts":4327,"utc":1797329527}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-79,"type":"ble","channel":0,"lat":37.767858,"lon":-122.474632,"cell":"5d9472a220","sig":"","ts":4363,"utc":1797329563}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-46,"type":"ble","channel":0,"lat":37.767858,"lon":-122.474632,"cell":"5d9472a220","sig":"findmy","ts":4363,"utc":1797329563}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-56,"type":"ble","channel":0,"lat":37.767876,"lon":-122.475018,"cell":"5d9472a21e","sig":"","ts":4387,"utc":1797329587}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-60,"type":"ble","channel":0,"lat":37.767876,"lon":-122.475018,"cell":"5d9472a21e","sig":"findmy","ts":4387,"utc":1797329587}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-48,"type":"ble","channel":0,"lat":37.767858,"lon":-122.475335,"cell":"5d9472a21d","sig":"","ts":4407,"utc":1797329607}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-51,"type":"ble","channel":0,"lat":37.767858,"lon":-122.475335,"cell":"5d9472a21d","sig":"findmy","ts":4407,"utc":1797329607}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-84,"type":"ble","channel":0,"lat":37.767941,"lon":-122.475702,"cell":"5d9472a21c","sig":"","ts":4425,"utc":1797329625}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-80,"type":"ble","channel":0,"lat":37.767941,"lon":-122.475702,"cell":"5d9472a21c","sig":"findmy","ts":4425,"utc":1797329625}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-57,"type":"ble","channel":0,"lat":37.768031,"lon":-122.475955,"cell":"5d9482a21c","sig":"","ts":4453,"utc":1797329653}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-54,"type":"ble","channel":0,"lat":37.768031,"lon":-122.475955,"cell":"5d9482a21c","sig":"findmy","ts":4453,"utc":1797329653}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-57,"type":"ble","channel":0,"lat":37.768075,"lon":-122.476324,"cell":"5d9482a21b","sig":"","ts":4477,"utc":1797329677}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-78,"type":"ble","channel":0,"lat":37.768075,"lon":-122.476324,"cell":"5d9482a21b","sig":"findmy","ts":4477,"utc":1797329677}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-77,"type":"ble","channel":0,"lat":37.768061,"lon":-122.476754,"cell":"5d9482a219","sig":"","ts":4504,"utc":1797329704}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-71,"type":"ble","channel":0,"lat":37.768061,"lon":-122.476754,"cell":"5d9482a219","sig":"findmy","ts":4504,"utc":1797329704}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-56,"type":"ble","channel":0,"lat":37.768136,"lon":-122.477046,"cell":"5d9482a218","sig":"","ts":4531,"utc":1797329731}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-77,"type":"ble","channel":0,"lat":37.768136,"lon":-122.477046,"cell":"5d9482a218","sig":"findmy","ts":4531,"utc":1797329731}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.768173,"lon":-122.477379,"cell":"5d9482a217","sig":"","ts":4553,"utc":1797329753}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-64,"type":"ble","channel":0,"lat":37.768173,"lon":-122.477379,"cell":"5d9482a217","sig":"findmy","ts":4553,"utc":1797329753}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-48,"type":"ble","channel":0,"lat":37.768248,"lon":-122.477689,"cell":"5d9482a216","sig":"","ts":4581,"utc":1797329781}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-75,"type":"ble","channel":0,"lat":37.768248,"lon":-122.477689,"cell":"5d9482a216","sig":"findmy","ts":4581,"utc":1797329781}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-79,"type":"ble","channel":0,"lat":37.768314,"lon":-122.478045,"cell":"5d9482a215","sig":"","ts":4610,"utc":1797329810}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-45,"type":"ble","channel":0,"lat":37.768314,"lon":-122.478045,"cell":"5d9482a215","sig":"findmy","ts":4610,"utc":1797329810}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.768356,"lon":-122.478405,"cell":"5d9492a214","sig":"","ts":4634,"utc":1797329834}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-74,"type":"ble","channel":0,"lat":37.768356,"lon":-122.478405,"cell":"5d9492a214","sig":"findmy","ts":4634,"utc":1797329834}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-73,"type":"ble","channel":0,"lat":37.76833,"lon":-122.478741,"cell":"5d9482a213","sig":"","ts":4653,"utc":1797329853}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-56,"type":"ble","channel":0,"lat":37.76833,"lon":-122.478741,"cell":"5d9482a213","sig":"findmy","ts":4653,"utc":1797329853}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-51,"type":"ble","channel":0,"lat":37.76841,"lon":-122.479088,"cell":"5d9492a212","sig":"","ts":4674,"utc":1797329874}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-61,"type":"ble","channel":0,"lat":37.76841,"lon":-122.479088,"cell":"5d9492a212","sig":"findmy","ts":4674,"utc":1797329874}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-47,"type":"ble","channel":0,"lat":37.768434,"lon":-122.479345,"cell":"5d9492a211","sig":"","ts":4695,"utc":1797329895}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-52,"type":"ble","channel":0,"lat":37.768434,"lon":-122.479345,"cell":"5d9492a211","sig":"findmy","ts":4695,"utc":1797329895}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-61,"type":"ble","channel":0,"lat":37.768512,"lon":-122.479731,"cell":"5d9492a210","sig":"","ts":4718,"utc":1797329918}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-48,"type":"ble","channel":0,"lat":37.768512,"lon":-122.479731,"cell":"5d9492a210","sig":"findmy","ts":4718,"utc":1797329918}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.768551,"lon":-122.480094,"cell":"5d9492a20f","sig":"","ts":4740,"utc":1797329940}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-80,"type":"ble","channel":0,"lat":37.768551,"lon":-122.480094,"cell":"5d9492a20f","sig":"findmy","ts":4740,"utc":1797329940}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.7685,"lon":-122.480455,"cell":"5d9492a20e","sig":"","ts":4768,"utc":1797329968}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-78,"type":"ble","channel":0,"lat":37.7685,"lon":-122.480455,"cell":"5d9492a20e","sig":"findmy","ts":4768,"utc":1797329968}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-63,"type":"ble","channel":0,"lat":37.76864,"lon":-122.480745,"cell":"5d9492a20d","sig":"","ts":4790,"utc":1797329990}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-58,"type":"ble","channel":0,"lat":37.76864,"lon":-122.480745,"cell":"5d9492a20d","sig":"findmy","ts":4790,"utc":1797329990}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-77,"type":"ble","channel":0,"lat":37.768704,"lon":-122.481129,"cell":"5d94a2a20c","sig":"","ts":4809,"utc":1797330009}
+{"mac":"d4:5c:8a:42:d8:84","name":"","rssi":-45,"type":"ble","channel":0,"lat":37.768704,"lon":-122.481129,"cell":"5d94a2a20c","sig":"findmy","ts":4809,"utc":1797330009}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-61,"type":"ble","channel":0,"lat":37.768702,"lon":-122.481456,"cell":"5d94a2a20b","sig":"","ts":4829,"utc":1797330029}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-57,"type":"ble","channel":0,"lat":37.768817,"lon":-122.481783,"cell":"5d94a2a20a","sig":"","ts":4850,"utc":1797330050}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-65,"type":"ble","channel":0,"lat":37.768828,"lon":-122.482136,"cell":"5d94a2a209","sig":"","ts":4870,"utc":1797330070}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-69,"type":"ble","channel":0,"lat":37.768902,"lon":-122.482409,"cell":"5d94a2a208","sig":"","ts":4891,"utc":1797330091}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-83,"type":"ble","channel":0,"lat":37.768921,"lon":-122.482817,"cell":"5d94a2a207","sig":"","ts":4914,"utc":1797330114}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-69,"type":"ble","channel":0,"lat":37.76898,"lon":-122.483115,"cell":"5d94a2a206","sig":"","ts":4935,"utc":1797330135}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-79,"type":"ble","channel":0,"lat":37.768999,"lon":-122.48346,"cell":"5d94a2a205","sig":"","ts":4963,"utc":1797330163}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-75,"type":"ble","channel":0,"lat":37.769054,"lon":-122.48387,"cell":"5d94b2a204","sig":"","ts":4988,"utc":1797330188}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-45,"type":"ble","channel":0,"lat":37.769097,"lon":-122.484141,"cell":"5d94b2a203","sig":"","ts":5014,"utc":1797330214}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.769189,"lon":-122.484502,"cell":"5d94b2a202","sig":"","ts":5032,"utc":1797330232}
+{"mac":"cb:19:71:17:44:94","name":"xfinitywifi","rssi":-78,"type":"wifi","channel":6,"lat":37.769218,"lon":-122.484852,"cell":"5d94b2a201","sig":"","ts":5061,"utc":1797330261}
+{"mac":"b5:56:3b:fc:1e:6f","name":"Linksys-2G","rssi":-69,"type":"wifi","channel":6,"lat":37.769218,"lon":-122.484852,"cell":"5d94b2a201","sig":"","ts":5061,"utc":1797330261}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-84,"type":"ble","channel":0,"lat":37.769218,"lon":-122.484852,"cell":"5d94b2a201","sig":"","ts":5061,"utc":1797330261}
+{"mac":"cb:19:71:17:44:94","name":"xfinitywifi","rssi":-67,"type":"wifi","channel":6,"lat":37.769238,"lon":-122.485181,"cell":"5d94b2a200","sig":"","ts":5088,"utc":1797330288}
+{"mac":"7c:29:99:fd:af:e5","name":"Pixel_Hotspot","rssi":-64,"type":"wifi","channel":6,"lat":37.769238,"lon":-122.485181,"cell":"5d94b2a200","sig":"","ts":5088,"utc":1797330288}
+{"mac":"b5:56:3b:fc:1e:6f","name":"Linksys-2G","rssi":-50,"type":"wifi","channel":6,"lat":37.769238,"lon":-122.485181,"cell":"5d94b2a200","sig":"","ts":5088,"utc":1797330288}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-67,"type":"ble","channel":0,"lat":37.769238,"lon":-122.485181,"cell":"5d94b2a200","sig":"","ts":5088,"utc":1797330288}
+{"mac":"cb:19:71:17:44:94","name":"xfinitywifi","rssi":-64,"type":"wifi","channel":6,"lat":37.769308,"lon":-122.485541,"cell":"5d94b2a1ff","sig":"","ts":5182,"utc":1797330382}
+{"mac":"7c:29:99:fd:af:e5","name":"Pixel_Hotspot","rssi":-55,"type":"wifi","channel":6,"lat":37.769308,"lon":-122.485541,"cell":"5d94b2a1ff","sig":"","ts":5182,"utc":1797330382}
+{"mac":"b5:56:3b:fc:1e:6f","name":"Linksys-2G","rssi":-56,"type":"wifi","channel":6,"lat":37.769308,"lon":-122.485541,"cell":"5d94b2a1ff","sig":"","ts":5182,"utc":1797330382}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.769308,"lon":-122.485541,"cell":"5d94b2a1ff","sig":"","ts":5182,"utc":1797330382}
+{"mac":"cb:19:71:17:44:94","name":"xfinitywifi","rssi":-83,"type":"wifi","channel":6,"lat":37.76933,"lon":-122.485856,"cell":"5d94b2a1fe","sig":"","ts":5287,"utc":1797330487}
+{"mac":"7c:29:99:fd:af:e5","name":"Pixel_Hotspot","rssi":-67,"type":"wifi","channel":6,"lat":37.76933,"lon":-122.485856,"cell":"5d94b2a1fe","sig":"","ts":5287,"utc":1797330487}
+{"mac":"b5:56:3b:fc:1e:6f","name":"Linksys-2G","rssi":-74,"type":"wifi","channel":6,"lat":37.76933,"lon":-122.485856,"cell":"5d94b2a1fe","sig":"","ts":5287,"utc":1797330487}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-58,"type":"ble","channel":0,"lat":37.76933,"lon":-122.485856,"cell":"5d94b2a1fe","sig":"","ts":5287,"utc":1797330487}
+{"mac":"69:fe:da:a0:ee:e8","name":"DIRECT-roku","rssi":-64,"type":"wifi","channel":6,"lat":37.7694,"lon":-122.4862,"cell":"5d94c2a1fd","sig":"","ts":5338,"utc":1797330538}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.7694,"lon":-122.4862,"cell":"5d94c2a1fd","sig":"","ts":5338,"utc":1797330538}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-74,"type":"ble","channel":0,"lat":37.769377,"lon":-122.486225,"cell":"5d94c2a1fd","sig":"","ts":90,"utc":1797411690}
+{"mac":"18:25:30:bb:1d:6d","name":"NETGEAR42","rssi":-78,"type":"wifi","channel":1,"lat":37.769486,"lon":-122.486504,"cell":"5d94c2a1fc","sig":"","ts":138,"utc":1797411738}
+{"mac":"69:fe:da:a0:ee:e8","name":"DIRECT-roku","rssi":-76,"type":"wifi","channel":6,"lat":37.769486,"lon":-122.486504,"cell":"5d94c2a1fc","sig":"","ts":138,"utc":1797411738}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-63,"type":"ble","channel":0,"lat":37.769486,"lon":-122.486504,"cell":"5d94c2a1fc","sig":"","ts":138,"utc":1797411738}
+{"mac":"18:25:30:bb:1d:6d","name":"NETGEAR42","rssi":-68,"type":"wifi","channel":1,"lat":37.769485,"lon":-122.486906,"cell":"5d94c2a1fb","sig":"","ts":163,"utc":1797411763}
+{"mac":"d6:54:af:4d:fa:d7","name":"ATT8kq2","rssi":-56,"type":"wifi","channel":1,"lat":37.769485,"lon":-122.486906,"cell":"5d94c2a1fb","sig":"","ts":163,"utc":1797411763}
+{"mac":"dc:8e:d4:b7:c2:76","name":"TheSmiths","rssi":-72,"type":"wifi","channel":1,"lat":37.769485,"lon":-122.486906,"cell":"5d94c2a1fb","sig":"","ts":163,"utc":1797411763}
+{"mac":"a3:2f:bb:09:ad:ea","name":"","rssi":-69,"type":"ble","channel":0,"lat":37.769485,"lon":-122.486906,"cell":"5d94c2a1fb","sig":"","ts":163,"utc":1797411763}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-59,"type":"ble","channel":0,"lat":37.769485,"lon":-122.486906,"cell":"5d94c2a1fb","sig":"","ts":163,"utc":1797411763}
+{"mac":"18:25:30:bb:1d:6d","name":"NETGEAR42","rssi":-75,"type":"wifi","channel":1,"lat":37.769538,"lon":-122.487209,"cell":"5d94c2a1fa","sig":"","ts":191,"utc":1797411791}
+{"mac":"d6:54:af:4d:fa:d7","name":"ATT8kq2","rssi":-48,"type":"wifi","channel":1,"lat":37.769538,"lon":-122.487209,"cell":"5d94c2a1fa","sig":"","ts":191,"utc":1797411791}
+{"mac":"f9:53:72:52:dc:ce","name":"Galaxy Buds","rssi":-64,"type":"ble","channel":0,"lat":37.769538,"lon":-122.487209,"cell":"5d94c2a1fa","sig":"","ts":191,"utc":1797411791}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-61,"type":"ble","channel":0,"lat":37.769538,"lon":-122.487209,"cell":"5d94c2a1fa","sig":"","ts":191,"utc":1797411791}
+{"mac":"d6:54:af:4d:fa:d7","name":"ATT8kq2","rssi":-69,"type":"wifi","channel":1,"lat":37.769559,"lon":-122.487516,"cell":"5d94c2a1f9","sig":"","ts":219,"utc":1797411819}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-60,"type":"ble","channel":0,"lat":37.769559,"lon":-122.487516,"cell":"5d94c2a1f9","sig":"","ts":219,"utc":1797411819}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-70,"type":"ble","channel":0,"lat":37.769698,"lon":-122.487899,"cell":"5d94d2a1f8","sig":"","ts":249,"utc":1797411849}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.769743,"lon":-122.488285,"cell":"5d94d2a1f7","sig":"","ts":278,"utc":1797411878}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-61,"type":"ble","channel":0,"lat":37.769723,"lon":-122.48862,"cell":"5d94d2a1f6","sig":"","ts":298,"utc":1797411898}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-75,"type":"ble","channel":0,"lat":37.769788,"lon":-122.488895,"cell":"5d94d2a1f5","sig":"","ts":322,"utc":1797411922}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-46,"type":"ble","channel":0,"lat":37.769852,"lon":-122.489293,"cell":"5d94d2a1f4","sig":"","ts":347,"utc":1797411947}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-71,"type":"ble","channel":0,"lat":37.769886,"lon":-122.48963,"cell":"5d94d2a1f3","sig":"","ts":374,"utc":1797411974}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-56,"type":"ble","channel":0,"lat":37.769941,"lon":-122.48997,"cell":"5d94d2a1f2","sig":"","ts":400,"utc":1797412000}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-65,"type":"ble","channel":0,"lat":37.769957,"lon":-122.490333,"cell":"5d94d2a1f0","sig":"","ts":428,"utc":1797412028}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-45,"type":"ble","channel":0,"lat":37.770068,"lon":-122.490692,"cell":"5d94e2a1ef","sig":"","ts":458,"utc":1797412058}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-51,"type":"ble","channel":0,"lat":37.770126,"lon":-122.491347,"cell":"5d94e2a1ed","sig":"","ts":507,"utc":1797412107}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-61,"type":"ble","channel":0,"lat":37.7702,"lon":-122.491696,"cell":"5d94e2a1ec","sig":"","ts":525,"utc":1797412125}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-58,"type":"ble","channel":0,"lat":37.770242,"lon":-122.492018,"cell":"5d94e2a1eb","sig":"","ts":551,"utc":1797412151}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-57,"type":"ble","channel":0,"lat":37.770281,"lon":-122.492424,"cell":"5d94e2a1ea","sig":"","ts":571,"utc":1797412171}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-67,"type":"ble","channel":0,"lat":37.770389,"lon":-122.492723,"cell":"5d94f2a1e9","sig":"","ts":597,"utc":1797412197}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-81,"type":"ble","channel":0,"lat":37.770435,"lon":-122.493067,"cell":"5d94f2a1e8","sig":"","ts":616,"utc":1797412216}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-79,"type":"ble","channel":0,"lat":37.770434,"lon":-122.493408,"cell":"5d94f2a1e7","sig":"","ts":641,"utc":1797412241}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-75,"type":"ble","channel":0,"lat":37.770528,"lon":-122.493808,"cell":"5d94f2a1e6","sig":"","ts":662,"utc":1797412262}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-46,"type":"ble","channel":0,"lat":37.770552,"lon":-122.494068,"cell":"5d94f2a1e5","sig":"","ts":688,"utc":1797412288}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.770647,"lon":-122.494448,"cell":"5d94f2a1e4","sig":"","ts":716,"utc":1797412316}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-66,"type":"ble","channel":0,"lat":37.770558,"lon":-122.494766,"cell":"5d94f2a1e3","sig":"","ts":742,"utc":1797412342}
+{"mac":"36:1d:7f:61:8d:15","name":"ParkWiFi","rssi":-78,"type":"wifi","channel":1,"lat":37.770687,"lon":-122.49512,"cell":"5d9502a1e2","sig":"","ts":766,"utc":1797412366}
+{"mac":"20:e2:a6:66:8d:e7","name":"","rssi":-72,"type":"wifi","channel":11,"lat":37.770687,"lon":-122.49512,"cell":"5d9502a1e2","sig":"","ts":766,"utc":1797412366}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-70,"type":"ble","channel":0,"lat":37.770687,"lon":-122.49512,"cell":"5d9502a1e2","sig":"","ts":766,"utc":1797412366}
+{"mac":"20:e2:a6:66:8d:e7","name":"","rssi":-57,"type":"wifi","channel":11,"lat":37.770744,"lon":-122.495445,"cell":"5d9502a1e1","sig":"","ts":870,"utc":1797412470}
+{"mac":"7e:84:67:e5:46:d5","name":"ParkWiFi","rssi":-66,"type":"wifi","channel":1,"lat":37.770744,"lon":-122.495445,"cell":"5d9502a1e1","sig":"","ts":870,"utc":1797412470}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-62,"type":"ble","channel":0,"lat":37.770744,"lon":-122.495445,"cell":"5d9502a1e1","sig":"","ts":870,"utc":1797412470}
+{"mac":"36:1d:7f:61:8d:15","name":"ParkWiFi","rssi":-48,"type":"wifi","channel":1,"lat":37.770857,"lon":-122.495827,"cell":"5d9502a1e0","sig":"","ts":949,"utc":1797412549}
+{"mac":"20:e2:a6:66:8d:e7","name":"","rssi":-54,"type":"wifi","channel":11,"lat":37.770857,"lon":-122.495827,"cell":"5d9502a1e0","sig":"","ts":949,"utc":1797412549}
+{"mac":"7e:84:67:e5:46:d5","name":"ParkWiFi","rssi":-45,"type":"wifi","channel":1,"lat":37.770857,"lon":-122.495827,"cell":"5d9502a1e0","sig":"","ts":949,"utc":1797412549}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-82,"type":"ble","channel":0,"lat":37.770857,"lon":-122.495827,"cell":"5d9502a1e0","sig":"","ts":949,"utc":1797412549}
+{"mac":"36:1d:7f:61:8d:15","name":"ParkWiFi","rssi":-57,"type":"wifi","channel":1,"lat":37.770749,"lon":-122.495489,"cell":"5d9502a1e1","sig":"","ts":1007,"utc":1797412607}
+{"mac":"7e:84:67:e5:46:d5","name":"ParkWiFi","rssi":-63,"type":"wifi","channel":1,"lat":37.770749,"lon":-122.495489,"cell":"5d9502a1e1","sig":"","ts":1007,"utc":1797412607}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-70,"type":"ble","channel":0,"lat":37.770749,"lon":-122.495489,"cell":"5d9502a1e1","sig":"","ts":1007,"utc":1797412607}
+{"mac":"36:1d:7f:61:8d:15","name":"ParkWiFi","rssi":-71,"type":"wifi","channel":1,"lat":37.770682,"lon":-122.495137,"cell":"5d9502a1e2","sig":"","ts":1075,"utc":1797412675}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.770682,"lon":-122.495137,"cell":"5d9502a1e2","sig":"","ts":1075,"utc":1797412675}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-75,"type":"ble","channel":0,"lat":37.77064,"lon":-122.494741,"cell":"5d94f2a1e3","sig":"","ts":1096,"utc":1797412696}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-80,"type":"ble","channel":0,"lat":37.770582,"lon":-122.494434,"cell":"5d94f2a1e4","sig":"","ts":1124,"utc":1797412724}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-59,"type":"ble","channel":0,"lat":37.770592,"lon":-122.49409,"cell":"5d94f2a1e5","sig":"","ts":1153,"utc":1797412753}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-67,"type":"ble","channel":0,"lat":37.770515,"lon":-122.493748,"cell":"5d94f2a1e6","sig":"","ts":1173,"utc":1797412773}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-85,"type":"ble","channel":0,"lat":37.770412,"lon":-122.493426,"cell":"5d94f2a1e7","sig":"","ts":1201,"utc":1797412801}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-71,"type":"ble","channel":0,"lat":37.770394,"lon":-122.493062,"cell":"5d94f2a1e8","sig":"","ts":1231,"utc":1797412831}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-63,"type":"ble","channel":0,"lat":37.770318,"lon":-122.492732,"cell":"5d94e2a1e9","sig":"","ts":1256,"utc":1797412856}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-80,"type":"ble","channel":0,"lat":37.770322,"lon":-122.492396,"cell":"5d94e2a1ea","sig":"","ts":1286,"utc":1797412886}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-53,"type":"ble","channel":0,"lat":37.770225,"lon":-122.492037,"cell":"5d94e2a1eb","sig":"","ts":1314,"utc":1797412914}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-75,"type":"ble","channel":0,"lat":37.770155,"lon":-122.491675,"cell":"5d94e2a1ec","sig":"","ts":1344,"utc":1797412944}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-59,"type":"ble","channel":0,"lat":37.770149,"lon":-122.491321,"cell":"5d94e2a1ee","sig":"","ts":1367,"utc":1797412967}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-69,"type":"ble","channel":0,"lat":37.770078,"lon":-122.490963,"cell":"5d94e2a1ef","sig":"","ts":1389,"utc":1797412989}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.769994,"lon":-122.490264,"cell":"5d94d2a1f1","sig":"","ts":1439,"utc":1797413039}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-75,"type":"ble","channel":0,"lat":37.769886,"lon":-122.489709,"cell":"5d94d2a1f2","sig":"","ts":1487,"utc":1797413087}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-62,"type":"ble","channel":0,"lat":37.769843,"lon":-122.489326,"cell":"5d94d2a1f4","sig":"","ts":1505,"utc":1797413105}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-60,"type":"ble","channel":0,"lat":37.769787,"lon":-122.488925,"cell":"5d94d2a1f5","sig":"","ts":1528,"utc":1797413128}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-64,"type":"ble","channel":0,"lat":37.769772,"lon":-122.488606,"cell":"5d94d2a1f6","sig":"","ts":1556,"utc":1797413156}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-75,"type":"ble","channel":0,"lat":37.769794,"lon":-122.488284,"cell":"5d94d2a1f7","sig":"","ts":1579,"utc":1797413179}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-72,"type":"ble","channel":0,"lat":37.769672,"lon":-122.487877,"cell":"5d94d2a1f8","sig":"","ts":1604,"utc":1797413204}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-68,"type":"ble","channel":0,"lat":37.769606,"lon":-122.487555,"cell":"5d94c2a1f9","sig":"","ts":1631,"utc":1797413231}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-81,"type":"ble","channel":0,"lat":37.769565,"lon":-122.487208,"cell":"5d94c2a1fa","sig":"","ts":1651,"utc":1797413251}
+{"mac":"d6:54:af:4d:fa:d7","name":"ATT8kq2","rssi":-57,"type":"wifi","channel":1,"lat":37.769493,"lon":-122.486863,"cell":"5d94c2a1fb","sig":"","ts":1754,"utc":1797413354}
+{"mac":"f9:53:72:52:dc:ce","name":"Galaxy Buds","rssi":-62,"type":"ble","channel":0,"lat":37.769493,"lon":-122.486863,"cell":"5d94c2a1fb","sig":"","ts":1754,"utc":1797413354}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-49,"type":"ble","channel":0,"lat":37.769493,"lon":-122.486863,"cell":"5d94c2a1fb","sig":"","ts":1754,"utc":1797413354}
+{"mac":"18:25:30:bb:1d:6d","name":"NETGEAR42","rssi":-74,"type":"wifi","channel":1,"lat":37.769501,"lon":-122.486501,"cell":"5d94c2a1fc","sig":"","ts":1830,"utc":1797413430}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-56,"type":"ble","channel":0,"lat":37.769501,"lon":-122.486501,"cell":"5d94c2a1fc","sig":"","ts":1830,"utc":1797413430}
+{"mac":"69:fe:da:a0:ee:e8","name":"DIRECT-roku","rssi":-65,"type":"wifi","channel":6,"lat":37.7694,"lon":-122.4862,"cell":"5d94c2a1fd","sig":"","ts":1918,"utc":1797413518}
+{"mac":"f9:75:35:2b:87:8b","name":"My Watch","rssi":-58,"type":"ble","channel":0,"lat":37.7694,"lon":-122.4862,"cell":"5d94c2a1fd","sig":"","ts":1918,"utc":1797413518}
