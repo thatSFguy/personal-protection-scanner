@@ -41,3 +41,6 @@ void forgetDevice(const String& mac);
 
 // Forget which cell each device was last logged in (after the log is cleared)
 void clearLoggedCells();
+
+// Forget all counted places (after the cell level changes: cells of different levels never match)
+void resetPlaces();

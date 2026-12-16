@@ -4,7 +4,7 @@
 #include <SixCell.h>
 #include <cmath>
 
-Config cfg = { 18, 3, 150, 500, 5, 10 };
+Config cfg = { 18, 3, 150, 500, 5, 10, 100, 0 };
 
 int levelForMeters(int meters) {
     int best = CELL_LEVEL_MIN;
@@ -32,6 +32,8 @@ void loadConfig() {
         else if (key == "channelHopMs") cfg.channelHopMs = constrain(val, 100, 5000);
         else if (key == "bleScanInterval") cfg.bleScanInterval = constrain(val, 2, 30);
         else if (key == "dwellAlertMin") cfg.dwellAlertMin = constrain(val, 2, 60);
+        else if (key == "brightness") cfg.brightness = constrain(val, 10, 100);
+        else if (key == "flipScreen") cfg.flipScreen = val ? 1 : 0;
     }
     f.close();
     Serial.printf("Config loaded: cell=L%d (~%.0fm) follow=%d maxDev=%d chHop=%dms ble=%ds dwell=%dmin\n",
@@ -48,5 +50,7 @@ void saveConfig() {
     f.printf("channelHopMs=%d\n", cfg.channelHopMs);
     f.printf("bleScanInterval=%d\n", cfg.bleScanInterval);
     f.printf("dwellAlertMin=%d\n", cfg.dwellAlertMin);
+    f.printf("brightness=%d\n", cfg.brightness);
+    f.printf("flipScreen=%d\n", cfg.flipScreen);
     f.close();
 }

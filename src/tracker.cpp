@@ -41,6 +41,15 @@ void clearLoggedCells() {
     loggedCells.clear();
 }
 
+void resetPlaces() {
+    for (auto& p : latestDevices) {
+        p.second.anchors.clear();
+        p.second.places = 0;
+        p.second.score = 0;
+    }
+    loggedCells.clear();
+}
+
 // Threat score 0-100: places seen (up to 50), time nearby (up to 25), signature (up to 25)
 static uint8_t computeScore(const DeviceInfo& d) {
     float places = min(d.places, cfg.followGrids) / (float)cfg.followGrids;

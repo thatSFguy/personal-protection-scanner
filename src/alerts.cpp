@@ -4,17 +4,15 @@
 #include "signatures.h"
 #include "tracker.h"
 #include <map>
+#include <set>
+#include <vector>
 
-AlertKind pendingAlert = AlertKind::None;
-bool alertActive = false;
-String alertMac;
-String alertName;
-String alertReason;
-int alertSpots = 0;
-bool alertIsBLE = false;
+static const size_t MAX_QUEUED = 6;
+static std::vector<AlertInfo> queue;
 
-// Monitored devices: MAC -> place count when user hit "Monitor" (re-alert after 5 more places)
-static std::map<String, int> monitoredDevices;
+// MAC -> place count the device must reach before it may alert again
+static std::map<String, int> snoozedUntil;
+static std::set<String> watched;
 
 static String toLowerStr(const String& s) {
     String result = s;
@@ -22,13 +20,15 @@ static String toLowerStr(const String& s) {
     return result;
 }
 
+static bool queued(const String& mac) {
+    for (auto& a : queue) if (a.mac == mac) return true;
+    return false;
+}
+
 static void raise(AlertKind kind, const DeviceInfo& d, const String& reason) {
-    pendingAlert = kind;
-    alertMac = d.mac;
-    alertName = d.name;
-    alertReason = reason;
-    alertSpots = d.places;
-    alertIsBLE = d.isBLE;
+    if (queue.size() >= MAX_QUEUED) return;
+    queue.push_back({kind, d.mac, d.name, reason, d.isBLE, d.score});
+    Serial.printf("Alert %d: %s %s\n", (int)kind, d.mac.c_str(), reason.c_str());
 }
 
 static bool flagMatch(const DeviceInfo& d, String& matched) {
@@ -44,17 +44,22 @@ static bool flagMatch(const DeviceInfo& d, String& matched) {
     return false;
 }
 
-void checkAlerts(const DeviceInfo& d) {
-    if (alertActive || pendingAlert != AlertKind::None) return;  // one alert at a time
+bool isFlaggedDevice(const DeviceInfo& d) {
+    String matched;
+    return flagMatch(d, matched);
+}
 
-    // Monitored devices alert again only after 5 more places
-    auto monIt = monitoredDevices.find(d.mac);
-    bool monitored = monIt != monitoredDevices.end();
-    if (monitored && d.places < monIt->second + 5) return;
+void checkAlerts(const DeviceInfo& d) {
+    if (queued(d.mac)) return;
+
+    // Snoozed devices alert again only after enough new places
+    auto sn = snoozedUntil.find(d.mac);
+    bool snoozed = sn != snoozedUntil.end();
+    if (snoozed && d.places < sn->second) return;
 
     String matched;
     if (flagMatch(d, matched)) {
-        raise(AlertKind::Flagged, d, matched);
+        raise(AlertKind::Flagged, d, String("Flag list match: ") + matched);
         return;
     }
 
@@ -63,9 +68,9 @@ void checkAlerts(const DeviceInfo& d) {
         return;
     }
 
-    const Signature* s = signatureById(d.sig);
     // Trackers: a High or Medium match alerts after staying near you, any match after 2 places
-    if (s && s->tracker && !monitored) {
+    const Signature* s = signatureById(d.sig);
+    if (s && s->tracker && !snoozed) {
         unsigned long dwellMin = d.dwellSec() / 60;
         bool strong = s->conf >= Confidence::Medium;
         if ((strong && dwellMin >= (unsigned long)cfg.dwellAlertMin) || d.places >= 2) {
@@ -74,18 +79,64 @@ void checkAlerts(const DeviceInfo& d) {
     }
 }
 
-void alertMonitorCurrent() {
-    int currentPlaces = placeCount(alertMac);
-    monitoredDevices[alertMac] = currentPlaces;
-    alertActive = false;
-    Serial.printf("Monitoring %s (places=%d, re-alert at %d)\n", alertMac.c_str(), currentPlaces, currentPlaces + 5);
+const AlertInfo* currentAlert() {
+    return queue.empty() ? nullptr : &queue.front();
 }
 
-void alertWhitelistCurrent() {
-    ownDevices.insert(alertMac);
-    forgetDevice(alertMac);
-    monitoredDevices.erase(alertMac);
+int alertsWaiting() {
+    return queue.empty() ? 0 : (int)queue.size() - 1;
+}
+
+static void snooze(const String& mac, int morePlaces) {
+    snoozedUntil[mac] = placeCount(mac) + morePlaces;
+}
+
+void alertDismiss() {
+    if (queue.empty()) return;
+    snooze(queue.front().mac, cfg.followGrids);
+    queue.erase(queue.begin());
+}
+
+void alertWatch() {
+    if (queue.empty()) return;
+    setWatched(queue.front().mac, true);
+    queue.erase(queue.begin());
+}
+
+void alertWhitelist() {
+    if (queue.empty()) return;
+    whitelistDevice(queue.front().mac);
+}
+
+bool isWatched(const String& mac) {
+    return watched.count(mac) > 0;
+}
+
+void setWatched(const String& mac, bool on) {
+    if (on) {
+        watched.insert(mac);
+        snooze(mac, 5);
+        Serial.printf("Watching %s\n", mac.c_str());
+    } else {
+        watched.erase(mac);
+    }
+}
+
+void whitelistDevice(const String& mac) {
+    ownDevices.insert(mac);
     saveWhitelist();
-    alertActive = false;
-    Serial.printf("Whitelisted %s\n", alertMac.c_str());
+    forgetDevice(mac);
+    watched.erase(mac);
+    snoozedUntil.erase(mac);
+    for (size_t i = 0; i < queue.size();) {
+        if (queue[i].mac == mac) queue.erase(queue.begin() + i); else i++;
+    }
+    Serial.printf("Whitelisted %s\n", mac.c_str());
+}
+
+void flagDevice(const String& mac) {
+    flaggedPrefixes.insert(mac);
+    saveFlagged();
+    snoozedUntil.erase(mac);
+    Serial.printf("Flagged %s\n", mac.c_str());
 }

@@ -11,6 +11,8 @@ struct Config {
     int channelHopMs;    // Channel hop interval in ms
     int bleScanInterval; // Seconds between BLE scans
     int dwellAlertMin;   // Minutes a tracker must stay near you before it alerts
+    int brightness;      // Backlight, percent (10-100)
+    int flipScreen;      // 0 = landscape, 1 = landscape upside down
 };
 extern Config cfg;
 
