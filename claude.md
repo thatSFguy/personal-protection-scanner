@@ -61,6 +61,8 @@ A revamp is in progress; see "Revamp plan" below.
   - `tracker`: device table, place counting, dwell time and the threat score
   - `signatures`: built-in BLE signatures (pure C++, host-tested)
   - `alerts`: alert checks and actions
+  - `buzzer`: non-blocking alert tones on IO26 (SPEAKER amp)
+  - `docs/index.html`: self-contained log viewer (no external scripts; CSP allows only OpenStreetMap tiles, opt-in "Street map"). Reads devices.jsonl + zones/whitelist/flagged; mirrors the firmware score. Device names/SSIDs are attacker-controlled: render with textContent only. Sample: `docs/sample` (made-up, `make_sample.py`), open `?sample` over http
   - `ui`: screen manager, status bar, tab bar, touch, backlight; `ui_core` shared drawing and layout; `ui_home`, `ui_devices` (list + detail), `ui_alert`, `ui_lists`, `ui_settings`
 
 ## Revamp plan

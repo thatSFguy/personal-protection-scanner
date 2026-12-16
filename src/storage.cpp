@@ -1,4 +1,5 @@
 #include "storage.h"
+#include "position.h"
 #include <FS.h>
 #include <SD.h>
 
@@ -30,10 +31,10 @@ void logDevice(const String& mac, const String& name, int rssi, bool isBLE, int 
 
     char buf[300];
     snprintf(buf, sizeof(buf),
-        "{\"mac\":\"%s\",\"name\":\"%s\",\"rssi\":%d,\"type\":\"%s\",\"channel\":%d,\"lat\":%.6f,\"lon\":%.6f,\"cell\":\"%s\",\"sig\":\"%s\",\"ts\":%lu}",
+        "{\"mac\":\"%s\",\"name\":\"%s\",\"rssi\":%d,\"type\":\"%s\",\"channel\":%d,\"lat\":%.6f,\"lon\":%.6f,\"cell\":\"%s\",\"sig\":\"%s\",\"ts\":%lu,\"utc\":%lu}",
         mac.c_str(), safeName.c_str(), rssi,
         isBLE ? "ble" : "wifi", channel,
-        lat, lon, cellText, sigKey, millis() / 1000);
+        lat, lon, cellText, sigKey, millis() / 1000, (unsigned long)gpsUnixTime());
     logFile.println(buf);
     logFile.flush();
 }

@@ -35,6 +35,19 @@ uint16_t activePlace() { return placeActive ? placeId : 0; }
 double curLat() { return hasFix() ? gps.location.lat() : 0.0; }
 double curLon() { return hasFix() ? gps.location.lng() : 0.0; }
 
+uint32_t gpsUnixTime() {
+    if (!gps.date.isValid() || !gps.time.isValid() || gps.date.year() < 2020) return 0;
+    if (gps.time.age() > 5000) return 0;
+    // Days since 1970-01-01 (Howard Hinnant's days_from_civil)
+    int y = gps.date.year(), m = gps.date.month(), d = gps.date.day();
+    y -= m <= 2;
+    int era = y / 400, yoe = y - era * 400;
+    int doy = (153 * (m + (m > 2 ? -3 : 9)) + 2) / 5 + d - 1;
+    int doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    uint32_t days = (uint32_t)(era * 146097 + doe - 719468);
+    return days * 86400UL + gps.time.hour() * 3600UL + gps.time.minute() * 60UL + gps.time.second();
+}
+
 void positionUpdate() {
     // Parse GPS + debug (dump raw NMEA to serial)
     static unsigned long lastGpsDebug = 0;

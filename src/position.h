@@ -17,6 +17,9 @@ bool hasFix();
 double curLat();  // 0.0 without a fix
 double curLon();
 
+// UTC time from the GPS as Unix seconds, or 0 if the GPS has not reported a valid time
+uint32_t gpsUnixTime();
+
 // A fix good enough to count places: 6+ satellites (indoor fixes with fewer drift by hundreds of meters)
 bool goodFix();
 

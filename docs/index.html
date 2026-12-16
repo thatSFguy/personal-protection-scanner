@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protection Scanner – Log Viewer</title>
+<!-- Everything runs in this page; your files are never uploaded. The only thing it can load from the
+     internet is OpenStreetMap street tiles, and only after you turn on "Street map". -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self'">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #111111; --surface: #191919; --surface2: #232323; --line: #333333;
+    --text: #efefef; --muted: #9c9c9c;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --track: #6b6b6b;
+    --watch: #e0a526; --high: #e5484d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 20px 24px 8px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  .muted { color: var(--muted); }
+  main { padding: 8px 24px 40px; display: grid; gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  #drop { border: 2px dashed var(--line); border-radius: 10px; padding: 22px; text-align: center; cursor: pointer; }
+  #drop.over { border-color: var(--s1); background: #1b2633; }
+  #drop strong { display: block; font-size: 16px; margin-bottom: 4px; }
+  button, select, input { font: inherit; color: var(--text); background: var(--surface2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button:focus-visible, select:focus-visible, input:focus-visible, tr:focus-visible { outline: 2px solid var(--s1); outline-offset: 1px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  #files { margin-top: 10px; }
+  .chip { background: var(--surface2); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+  #tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .tile .v { font-size: 26px; font-weight: 650; }
+  .tile .l { color: var(--muted); font-size: 12px; }
+  #work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #mapgrid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 900px) { #mapgrid { grid-template-columns: 1fr; } }
+  .tablewrap { max-height: 440px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 10px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid #262626; white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--surface2); font-weight: 600; cursor: pointer; user-select: none; font-size: 12px; }
+  th.num, td.num { text-align: right; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: #202020; }
+  tbody tr.sel { background: #1b2633; }
+  td.name { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+  .badge { display: inline-block; min-width: 54px; padding: 1px 7px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+  .b-high { background: var(--high); color: #fff; }
+  .b-watch { background: var(--watch); color: #111; }
+  .b-low { background: var(--surface2); color: var(--muted); }
+  .tag { font-size: 11px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); margin-left: 4px; }
+  #mapwrap { position: relative; }
+  canvas#map { width: 100%; height: 520px; display: block; background: #141414; border-radius: 8px; border: 1px solid var(--line); cursor: grab; touch-action: none; }
+  #tip { position: absolute; pointer-events: none; background: #000d; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; display: none; white-space: nowrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .legend .line::before { width: 16px; height: 3px; border-radius: 2px; vertical-align: 3px; }
+  .legend .ring::before { background: none; border: 2px solid var(--c); width: 8px; height: 8px; }
+  .legend .dash::before { background: none; border: 2px dashed var(--c); width: 8px; height: 8px; }
+  #detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 10px 0; }
+  #detail dt { color: var(--muted); }
+  #detail dd { margin: 0; }
+  .hidden { display: none !important; }
+  details summary { cursor: pointer; color: var(--muted); }
+  label.inline { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+  input[type=number] { width: 72px; }
+  input[type=search] { width: 200px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Protection Scanner – Log Viewer</h1>
+  <div class="muted">Open the files from the scanner's microSD card to see which devices showed up in more than one place.
+  Everything happens in this page: your files are never uploaded. The street map is off until you turn it on.</div>
+</header>
+<main>
+  <section class="card">
+    <div id="drop" tabindex="0" role="button" aria-label="Open log files">
+      <strong>Drop files here, or click to choose</strong>
+      <span class="muted"><span class="mono">devices.jsonl</span> (required), plus <span class="mono">zones.txt</span>, <span class="mono">whitelist.txt</span> and <span class="mono">flagged.txt</span> if you have them</span>
+    </div>
+    <input id="picker" type="file" multiple accept=".jsonl,.json,.txt,.log" class="hidden">
+    <div class="row" id="files"><button id="sample" type="button">Try the sample log</button><span class="muted" id="status"></span></div>
+  </section>
+
+  <section id="results" class="hidden">
+    <div id="tiles"></div>
+  </section>
+
+  <section id="work" class="hidden">
+    <div class="card">
+      <h2>Devices</h2>
+      <div class="row">
+        <input id="q" type="search" placeholder="Search MAC or name" aria-label="Search MAC or name">
+        <select id="ftype" aria-label="Type"><option value="">WiFi + BLE</option><option value="wifi">WiFi</option><option value="ble">BLE</option></select>
+        <label class="inline"><input id="ftrack" type="checkbox"> Trackers only</label>
+        <label class="inline"><input id="fmulti" type="checkbox" checked> 2+ places</label>
+        <label class="inline"><input id="fign" type="checkbox" checked> Hide ignored</label>
+        <span class="muted" id="count"></span>
+      </div>
+      <details style="margin-top:10px">
+        <summary>Scoring settings (same meaning as on the device)</summary>
+        <div class="row" style="margin-top:8px">
+          <label class="inline">Place every <input id="spacing" type="number" min="50" max="2000" step="50" value="200"> m</label>
+          <label class="inline">Alert places <input id="alertPlaces" type="number" min="2" max="20" value="3"></label>
+          <label class="inline">Tracker min <input id="dwellMin" type="number" min="1" max="120" value="10"></label>
+        </div>
+        <div class="note">Sightings inside a safe place from <span class="mono">zones.txt</span> don't count as places. Time near you comes from the first and last sighting in each power-up, so it is an estimate: the scanner only logs a device again when you move to a new cell.</div>
+      </details>
+      <div class="tablewrap">
+        <table>
+          <thead><tr>
+            <th data-k="score" class="num">Score</th>
+            <th data-k="mac">MAC</th>
+            <th data-k="name">Name</th>
+            <th data-k="type">Type</th>
+            <th data-k="places" class="num">Places</th>
+            <th data-k="spanKm" class="num">Spread</th>
+            <th data-k="nearMin" class="num">Near you</th>
+            <th data-k="sessions" class="num">Days</th>
+            <th data-k="count" class="num">Sightings</th>
+            <th data-k="maxRssi" class="num">Best RSSI</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="csv" type="button">Download table (CSV)</button>
+        <button id="geojson" type="button">Download shown devices (GeoJSON)</button>
+        <button id="kml" type="button">Download shown devices (KML)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 id="mapTitle" style="margin:0">Map</h2>
+        <label class="inline"><input id="streets" type="checkbox"> Street map</label></div>
+      <div class="note" id="streetNote" style="margin:4px 0 8px">Off: only your track and sightings are drawn, and nothing is loaded from the internet. On: street tiles come from OpenStreetMap, which then sees the area you're viewing and your IP address.</div>
+      <div id="mapgrid"><div>
+      <div id="mapwrap">
+        <canvas id="map" aria-label="Map of your track and the selected device's sightings"></canvas>
+        <div id="tip"></div>
+        <div id="attr" class="hidden" style="position:absolute;right:6px;bottom:4px;font-size:11px;background:#000a;padding:1px 6px;border-radius:4px">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--text)">OpenStreetMap</a> contributors</div>
+      </div>
+      <div class="legend">
+        <span class="line" style="--c:var(--track)">Your track</span>
+        <span style="--c:var(--s2)">Selected device</span>
+        <span class="ring" style="--c:var(--s1)">Its places</span>
+        <span class="dash" style="--c:var(--s3)">Safe places</span>
+      </div>
+      <div class="note">Scroll to zoom, drag to pan, double-click to fit. Click a device in the table to show where it was seen. The GeoJSON and KML downloads open in Google Earth, QGIS or geojson.io.</div>
+      </div>
+      <div id="detail"><p class="muted" style="margin-top:0">Click a device in the table to see where it was seen.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+// ---- Signatures (keys match src/signatures.cpp) ----
+const SIGS = {
+  findmy:  { label: "Find My (AirTag etc.)", points: 25, strong: true },
+  tile:    { label: "Tile", points: 15, strong: true },
+  samsung: { label: "Samsung (SmartTag or Galaxy)", points: 5, strong: false },
+};
+const SCORE_WATCH = 40, SCORE_HIGH = 75;
+
+const $ = (id) => document.getElementById(id);
+const state = { rows: [], devices: [], zones: [], ignored: new Set(), flagged: [], track: [], selected: null,
+                sortKey: "score", sortDir: -1, files: {} };
+
+// ---- Files ----
+const drop = $("drop"), picker = $("picker");
+drop.addEventListener("click", () => picker.click());
+drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); picker.click(); } });
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); readFiles(e.dataTransfer.files); });
+picker.addEventListener("change", () => readFiles(picker.files));
+
+async function readFiles(list) {
+  for (const f of list) state.files[kindOf(f.name)] = { name: f.name, text: await f.text() };
+  // A file without a known name that looks like JSON lines is the log
+  load();
+}
+
+function kindOf(name) {
+  const n = name.toLowerCase();
+  if (n.includes("zone")) return "zones";
+  if (n.includes("white") || n.includes("ignore")) return "ignored";
+  if (n.includes("flag")) return "flagged";
+  return "log";
+}
+
+$("sample").addEventListener("click", loadSample);
+if (new URLSearchParams(location.search).has("sample")) loadSample();
+async function loadSample() {
+  try {
+    for (const [k, path] of [["log", "sample/devices.jsonl"], ["zones", "sample/zones.txt"], ["flagged", "sample/flagged.txt"]]) {
+      const r = await fetch(path);
+      if (!r.ok) throw new Error(path);
+      state.files[k] = { name: path + " (made-up sample)", text: await r.text() };
+    }
+    load();
+  } catch (e) {
+    setStatus("The sample loads only when this page is served over http (GitHub Pages, or python3 -m http.server in the docs folder). Opening the file directly blocks it.");
+  }
+}
+
+function setStatus(msg) { $("status").textContent = msg; }
+
+// ---- Parsing ----
+function parseLog(text) {
+  const rows = [];
+  let bad = 0, session = 0, prevTs = -1;
+  const lines = text.split(/\r?\n/);
+  for (const line of lines) {
+    if (!line.trim()) continue;
+    let r;
+    try { r = JSON.parse(line); } catch { bad++; continue; }
+    if (!r || typeof r.mac !== "string") { bad++; continue; }
+    const ts = Number(r.ts) || 0;
+    if (ts < prevTs) session++;  // seconds-since-boot went backwards: the scanner was restarted
+    prevTs = ts;
+    const lat = Number(r.lat), lon = Number(r.lon);
+    rows.push({
+      mac: r.mac.toLowerCase(), name: String(r.name ?? ""), rssi: Number(r.rssi) || 0,
+      type: r.type === "ble" ? "ble" : "wifi", channel: Number(r.channel) || 0,
+      lat, lon, hasPos: Number.isFinite(lat) && Number.isFinite(lon) && !(lat === 0 && lon === 0),
+      cell: String(r.cell ?? ""), sig: String(r.sig ?? ""), ts, utc: Number(r.utc) || 0, session,
+    });
+  }
+  return { rows, bad, sessions: rows.length ? session + 1 : 0 };
+}
+
+function parseZones(text) {
+  const zones = [];
+  for (const line of text.split(/\r?\n/)) {
+    const t = line.trim();
+    if (!t || t.startsWith("#")) continue;
+    const p = t.split(",");
+    const lat = Number(p[1]), lon = Number(p[2]), r = Number(p[3]);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || (lat === 0 && lon === 0)) continue;  // WiFi-only place
+    zones.push({ name: p[0], lat, lon, r: r > 0 ? r : 250 });
+  }
+  return zones;
+}
+
+function parseList(text) {
+  return text.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+}
+
+// ---- Geometry ----
+function distM(aLat, aLon, bLat, bLon) {
+  const R = 6371000, rad = Math.PI / 180;
+  const dLat = (bLat - aLat) * rad, dLon = (bLon - aLon) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+function zoneAt(lat, lon) {
+  return state.zones.find((z) => distM(lat, lon, z.lat, z.lon) <= z.r) || null;
+}
+
+// ---- Analysis ----
+function analyze() {
+  const spacing = Math.max(50, Number($("spacing").value) || 200);
+  const alertPlaces = Math.max(2, Number($("alertPlaces").value) || 3);
+  const dwellMin = Math.max(1, Number($("dwellMin").value) || 10);
+  const byMac = new Map();
+  for (const r of state.rows) {
+    let d = byMac.get(r.mac);
+    if (!d) {
+      d = { mac: r.mac, name: "", names: new Set(), type: r.type, sig: "", rows: [], places: 0, placeList: [],
+            sessions: 0, nearMin: 0, count: 0, maxRssi: -999, first: 0, last: 0, inZone: 0 };
+      byMac.set(r.mac, d);
+    }
+    d.rows.push(r);
+    d.count++;
+    if (r.name) { d.name = r.name; d.names.add(r.name); }
+    if (r.sig) d.sig = r.sig;
+    d.maxRssi = Math.max(d.maxRssi, r.rssi);
+    if (r.utc) { d.first = d.first ? Math.min(d.first, r.utc) : r.utc; d.last = Math.max(d.last, r.utc); }
+  }
+  const flagged = state.flagged.map((f) => f.toLowerCase());
+  for (const d of byMac.values()) {
+    // Places: a sighting starts a new place when it is `spacing` meters from all earlier places
+    const span = new Map();
+    for (const r of d.rows) {
+      const s = span.get(r.session) || { a: r.ts, b: r.ts };
+      s.a = Math.min(s.a, r.ts); s.b = Math.max(s.b, r.ts);
+      span.set(r.session, s);
+      if (!r.hasPos) continue;
+      if (zoneAt(r.lat, r.lon)) { d.inZone++; continue; }
+      if (!d.placeList.some((p) => distM(p.lat, p.lon, r.lat, r.lon) < spacing)) d.placeList.push({ lat: r.lat, lon: r.lon });
+    }
+    d.places = d.placeList.length;
+    d.sessions = span.size;
+    d.nearMin = [...span.values()].reduce((t, s) => t + (s.b - s.a), 0) / 60;
+    let far = 0;
+    for (let i = 0; i < d.placeList.length; i++)
+      for (let j = i + 1; j < d.placeList.length; j++)
+        far = Math.max(far, distM(d.placeList[i].lat, d.placeList[i].lon, d.placeList[j].lat, d.placeList[j].lon));
+    d.spanKm = far / 1000;
+    const sig = SIGS[d.sig];
+    d.score = Math.round(50 * Math.min(d.places, alertPlaces) / alertPlaces
+                         + 25 * Math.min(d.nearMin, dwellMin) / dwellMin
+                         + (sig ? sig.points : 0));
+    d.ignored = state.ignored.has(d.mac);
+    d.flagged = flagged.some((f) => d.mac.startsWith(f) || [...d.names].some((n) => n.toLowerCase().startsWith(f)));
+    if (d.flagged) d.score = Math.max(d.score, SCORE_HIGH);
+  }
+  state.devices = [...byMac.values()];
+}
+
+// ---- Load everything ----
+function load() {
+  const log = state.files.log;
+  if (!log) { setStatus("Add devices.jsonl from the SD card."); return; }
+  const parsed = parseLog(log.text);
+  state.rows = parsed.rows;
+  state.zones = state.files.zones ? parseZones(state.files.zones.text) : [];
+  state.ignored = new Set(state.files.ignored ? parseList(state.files.ignored.text).map((m) => m.toLowerCase()) : []);
+  state.flagged = state.files.flagged ? parseList(state.files.flagged.text) : [];
+  state.sessionCount = parsed.sessions;
+  state.selected = null;
+
+  // Your track: unique positions in log order, split by power-up
+  state.track = [];
+  let last = null;
+  for (const r of state.rows) {
+    if (!r.hasPos) continue;
+    if (last && last.session === r.session && last.lat === r.lat && last.lon === r.lon) continue;
+    last = r;
+    state.track.push(r);
+  }
+
+  const chips = $("files");
+  chips.querySelectorAll(".chip").forEach((c) => c.remove());
+  for (const [k, f] of Object.entries(state.files)) {
+    const c = document.createElement("span");
+    c.className = "chip";
+    c.textContent = k === "log" ? `${f.name}: ${parsed.rows.length} sightings` :
+                    k === "zones" ? `${f.name}: ${state.zones.length} safe places with GPS` :
+                    k === "ignored" ? `${f.name}: ${state.ignored.size} ignored` : `${f.name}: ${state.flagged.length} flag prefixes`;
+    chips.appendChild(c);
+  }
+  setStatus(parsed.bad ? `${parsed.bad} line(s) could not be read and were skipped.` : "");
+  analyze();
+  $("results").classList.remove("hidden");
+  $("work").classList.remove("hidden");
+  renderTiles();
+  renderTable();
+  fitMap();
+  drawMap();
+  renderDetail();
+}
+
+// ---- Summary tiles ----
+function fmtTime(sec) {
+  return new Date(sec * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+}
+function renderTiles() {
+  const ds = state.devices;
+  const utcs = state.rows.map((r) => r.utc).filter(Boolean);
+  const range = utcs.length ? `${fmtTime(Math.min(...utcs))} – ${fmtTime(Math.max(...utcs))}` : "No GPS time in this log";
+  const tiles = [
+    [state.rows.length.toLocaleString(), "Sightings"],
+    [ds.length.toLocaleString(), `Devices (${ds.filter((d) => d.type === "wifi").length} WiFi, ${ds.filter((d) => d.type === "ble").length} BLE)`],
+    [ds.filter((d) => !d.ignored && d.places >= 2).length, "Devices in 2+ places"],
+    [ds.filter((d) => SIGS[d.sig]?.strong).length, "Tracker signatures (Find My, Tile)"],
+    [ds.filter((d) => d.flagged).length, "Flagged devices seen"],
+    [state.sessionCount, "Power-ups in the log"],
+  ];
+  const box = $("tiles");
+  box.replaceChildren();
+  for (const [v, l] of tiles) {
+    const t = document.createElement("div");
+    t.className = "tile";
+    const a = document.createElement("div"); a.className = "v"; a.textContent = v;
+    const b = document.createElement("div"); b.className = "l"; b.textContent = l;
+    t.append(a, b);
+    box.appendChild(t);
+  }
+  const t = document.createElement("div");
+  t.className = "tile";
+  t.style.gridColumn = "1 / -1";
+  const l = document.createElement("div"); l.className = "l"; l.textContent = "Time covered";
+  const v = document.createElement("div"); v.textContent = range;
+  t.append(l, v);
+  box.appendChild(t);
+}
+
+// ---- Table ----
+function shown() {
+  const q = $("q").value.trim().toLowerCase();
+  const type = $("ftype").value;
+  return state.devices.filter((d) =>
+    (!type || d.type === type) &&
+    (!$("ftrack").checked || SIGS[d.sig]) &&
+    (!$("fmulti").checked || d.places >= 2 || d.flagged) &&
+    (!$("fign").checked || !d.ignored) &&
+    (!q || d.mac.includes(q) || [...d.names].some((n) => n.toLowerCase().includes(q))));
+}
+function badge(score) {
+  const s = document.createElement("span");
+  const [cls, word] = score >= SCORE_HIGH ? ["b-high", "High"] : score >= SCORE_WATCH ? ["b-watch", "Watch"] : ["b-low", "Low"];
+  s.className = "badge " + cls;
+  s.textContent = `${score} ${word}`;
+  return s;
+}
+function td(text, cls) {
+  const c = document.createElement("td");
+  if (cls) c.className = cls;
+  c.textContent = text;
+  return c;
+}
+function fmtMin(m) { return m < 1 ? "<1 min" : m < 90 ? `${Math.round(m)} min` : `${(m / 60).toFixed(1)} h`; }
+function renderTable() {
+  const list = shown();
+  const k = state.sortKey, dir = state.sortDir;
+  list.sort((a, b) => {
+    const x = a[k], y = b[k];
+    return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir || b.score - a.score;
+  });
+  const body = $("tbody");
+  body.replaceChildren();
+  for (const d of list) {
+    const tr = document.createElement("tr");
+    tr.tabIndex = 0;
+    if (d === state.selected) tr.className = "sel";
+    const sc = document.createElement("td"); sc.className = "num"; sc.appendChild(badge(d.score));
+    const name = td(d.name || "—", "name");
+    if (d.name) name.title = d.name;
+    if (SIGS[d.sig]) { const t = document.createElement("span"); t.className = "tag"; t.textContent = d.sig; name.appendChild(t); }
+    if (d.flagged) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "flagged"; name.appendChild(t); }
+    if (d.ignored) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "ignored"; name.appendChild(t); }
+    tr.append(sc, td(d.mac, "mono"), name, td(d.type === "ble" ? "BLE" : "WiFi"),
+              td(d.places, "num"), td(d.spanKm ? `${d.spanKm.toFixed(2)} km` : "—", "num"),
+              td(fmtMin(d.nearMin), "num"), td(d.sessions, "num"), td(d.count, "num"), td(d.maxRssi, "num"));
+    const pick = () => select(d);
+    tr.addEventListener("click", pick);
+    tr.addEventListener("keydown", (e) => { if (e.key === "Enter") pick(); });
+    body.appendChild(tr);
+  }
+  $("count").textContent = `${list.length} of ${state.devices.length} shown`;
+}
+document.querySelectorAll("th[data-k]").forEach((th) => th.addEventListener("click", () => {
+  const k = th.dataset.k;
+  state.sortDir = state.sortKey === k ? -state.sortDir : (["mac", "name", "type"].includes(k) ? 1 : -1);
+  state.sortKey = k;
+  renderTable();
+}));
+for (const id of ["q", "ftype", "ftrack", "fmulti", "fign"]) $(id).addEventListener("input", renderTable);
+for (const id of ["spacing", "alertPlaces", "dwellMin"]) $(id).addEventListener("change", () => {
+  const mac = state.selected?.mac;
+  analyze();
+  state.selected = state.devices.find((d) => d.mac === mac) || null;
+  renderTiles(); renderTable(); drawMap(); renderDetail();
+});
+
+function select(d) {
+  state.selected = state.selected === d ? null : d;
+  renderTable();
+  drawMap();
+  renderDetail();
+}
+
+// ---- Detail ----
+function renderDetail() {
+  const box = $("detail");
+  const d = state.selected;
+  $("mapTitle").textContent = d ? `Map: ${d.name || d.mac}` : "Map";
+  box.replaceChildren();
+  if (!d) {
+    const p = document.createElement("p"); p.className = "muted"; p.style.marginTop = "0";
+    p.textContent = "Click a device in the table to see where it was seen.";
+    box.appendChild(p);
+    return;
+  }
+  const h = document.createElement("h2");
+  h.textContent = d.name || d.mac;
+  h.style.marginTop = "0";
+  const dl = document.createElement("dl");
+  const add = (k, v) => { const a = document.createElement("dt"); a.textContent = k; const b = document.createElement("dd"); b.textContent = v; dl.append(a, b); };
+  add("MAC", d.mac);
+  if (d.names.size > 1) add("Names", [...d.names].join(", "));
+  add("Type", d.type === "ble" ? "Bluetooth LE" : "WiFi access point");
+  add("Signature", SIGS[d.sig]?.label || "none");
+  add("Score", `${d.score}${d.flagged ? " (flagged)" : ""}`);
+  add("Places", `${d.places} outside safe places, ${d.spanKm.toFixed(2)} km apart at most`);
+  if (d.inZone) add("In safe places", `${d.inZone} sightings (not counted)`);
+  add("Near you", `${fmtMin(d.nearMin)} over ${d.sessions} power-up(s)`);
+  if (d.first) add("First / last", `${fmtTime(d.first)} / ${fmtTime(d.last)}`);
+  add("Sightings", `${d.count}, best ${d.maxRssi} dBm`);
+  // BLE random addresses: the top bits of the first byte are 11 (static) or 01 (private, rotates)
+  if (d.type === "ble" && /^[4-7c-f]/.test(d.mac)) add("Address", "Random: it may change, which starts a new row here");
+  box.append(h, dl);
+  if (!d.ignored) {
+    const n = document.createElement("div");
+    n.className = "note";
+    n.textContent = "If this is your own device, add its MAC to whitelist.txt (Ignore on the scanner) so it stops appearing.";
+    box.appendChild(n);
+  }
+}
+
+// ---- Map (canvas; optional OpenStreetMap tiles) ----
+const canvas = $("map"), ctx = canvas.getContext("2d"), tip = $("tip");
+// Web Mercator world coordinates 0..1; view.scale is pixels per world unit
+const view = { cx: 0.5, cy: 0.5, scale: 512 };
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function merc(lat, lon) {
+  const s = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180);
+  return [(lon + 180) / 360, 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)];
+}
+function toXY(lat, lon) {
+  const [x, y] = merc(lat, lon);
+  return [canvas.clientWidth / 2 + (x - view.cx) * view.scale, canvas.clientHeight / 2 + (y - view.cy) * view.scale];
+}
+function metersPerPx() {  // at the view center
+  const lat = Math.atan(Math.sinh(Math.PI * (1 - 2 * view.cy))) ;
+  return 40075016.7 * Math.cos(lat) / view.scale;
+}
+function pts() {
+  const p = state.track.map((r) => [r.lat, r.lon]);
+  if (state.selected) for (const r of state.selected.rows) if (r.hasPos) p.push([r.lat, r.lon]);
+  for (const z of state.zones) p.push([z.lat, z.lon]);
+  return p;
+}
+function fitMap() {
+  const p = pts().map(([lat, lon]) => merc(lat, lon));
+  if (!p.length) return;
+  let a = Infinity, b = -Infinity, c = Infinity, d = -Infinity;
+  for (const [x, y] of p) { a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); d = Math.max(d, y); }
+  view.cx = (a + b) / 2; view.cy = (c + d) / 2;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  view.scale = Math.min((w - 60) / Math.max(b - a, 1e-7), (h - 60) / Math.max(d - c, 1e-7), 256 * 2 ** 18);
+}
+const tiles = new Map();
+let streets = localStorage.getItem("ppsStreets") === "1";
+$("streets").checked = streets;
+$("streets").addEventListener("change", () => {
+  streets = $("streets").checked;
+  localStorage.setItem("ppsStreets", streets ? "1" : "0");
+  drawMap();
+});
+function drawTiles(w, h) {
+  const z = Math.max(0, Math.min(19, Math.round(Math.log2(view.scale / 256))));
+  const n = 2 ** z, size = view.scale / n;
+  const x0 = Math.floor((view.cx - w / 2 / view.scale) * n), x1 = Math.floor((view.cx + w / 2 / view.scale) * n);
+  const y0 = Math.max(0, Math.floor((view.cy - h / 2 / view.scale) * n)), y1 = Math.min(n - 1, Math.floor((view.cy + h / 2 / view.scale) * n));
+  for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+    const key = `${z}/${((tx % n) + n) % n}/${ty}`;
+    let img = tiles.get(key);
+    if (!img) {
+      img = new Image();
+      img.onload = () => drawMap();
+      img.src = `https://tile.openstreetmap.org/${key}.png`;
+      tiles.set(key, img);
+    }
+    if (img.complete && img.naturalWidth) {
+      const x = Math.floor(w / 2 + (tx / n - view.cx) * view.scale), y = Math.floor(h / 2 + (ty / n - view.cy) * view.scale);
+      ctx.drawImage(img, x, y, Math.ceil(size) + 1, Math.ceil(size) + 1);
+    }
+  }
+  ctx.fillStyle = "rgba(20, 20, 20, 0.5)";  // one dark layer: the track and sightings stand out, no seams
+  ctx.fillRect(0, 0, w, h);
+}
+function drawMap() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  $("attr").classList.toggle("hidden", !streets);
+  if (!state.track.length) {
+    ctx.fillStyle = css("--muted"); ctx.font = "13px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("No GPS positions in this log", w / 2, h / 2);
+    return;
+  }
+  if (streets) drawTiles(w, h);
+  const mPerPx = metersPerPx();
+  // Safe places
+  ctx.setLineDash([6, 5]); ctx.lineWidth = 2; ctx.strokeStyle = css("--s3");
+  ctx.font = "12px system-ui"; ctx.textAlign = "center";
+  for (const z of state.zones) {
+    const [x, y] = toXY(z.lat, z.lon), r = z.r / mPerPx;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = css("--text"); ctx.fillText(z.name, x, y - r - 6);
+  }
+  ctx.setLineDash([]);
+  // Your track, one line per power-up
+  ctx.strokeStyle = streets ? "#bdbdbd" : css("--track"); ctx.lineWidth = 2; ctx.lineJoin = "round";
+  let prev = null;
+  ctx.beginPath();
+  for (const r of state.track) {
+    const [x, y] = toXY(r.lat, r.lon);
+    if (!prev || prev.session !== r.session) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    prev = r;
+  }
+  ctx.stroke();
+  // Selected device
+  const d = state.selected;
+  state.hits = [];
+  if (d) {
+    ctx.strokeStyle = css("--s1"); ctx.lineWidth = 2;
+    const sp = Math.max(50, Number($("spacing").value) || 200);
+    for (const p of d.placeList) {
+      const [x, y] = toXY(p.lat, p.lon);
+      ctx.beginPath(); ctx.arc(x, y, Math.max(9, sp / 2 / mPerPx), 0, Math.PI * 2); ctx.stroke();
+    }
+    for (const r of d.rows) {
+      if (!r.hasPos) continue;
+      const [x, y] = toXY(r.lat, r.lon);
+      ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2);
+      ctx.fillStyle = css("--s2"); ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = css("--surface"); ctx.stroke();
+      state.hits.push({ x, y, r });
+    }
+  }
+  // Scale bar
+  const target = mPerPx * 100;
+  const nice = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000].find((n) => n >= target * 0.6) || 50000;
+  const px = nice / mPerPx;
+  ctx.strokeStyle = css("--text"); ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(14, h - 14); ctx.lineTo(14 + px, h - 14); ctx.stroke();
+  ctx.fillStyle = css("--text"); ctx.textAlign = "left"; ctx.font = "12px system-ui";
+  ctx.fillText(nice >= 1000 ? `${nice / 1000} km` : `${nice} m`, 14, h - 20);
+}
+// Pan and zoom
+let drag = null;
+canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; });
+canvas.addEventListener("pointerup", () => { drag = null; canvas.style.cursor = "grab"; });
+canvas.addEventListener("pointermove", (e) => {
+  if (drag) {
+    view.cx = drag.cx - (e.clientX - drag.x) / view.scale;
+    view.cy = drag.cy - (e.clientY - drag.y) / view.scale;
+    drawMap();
+    return;
+  }
+  const b = canvas.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top;
+  const hit = (state.hits || []).find((p) => Math.hypot(p.x - mx, p.y - my) < 10);
+  if (!hit) { tip.style.display = "none"; return; }
+  const r = hit.r;
+  tip.textContent = `${r.utc ? fmtTime(r.utc) : "power-up " + (r.session + 1) + ", +" + fmtMin(r.ts / 60)} · ${r.rssi} dBm${zoneAt(r.lat, r.lon) ? " · in safe place" : ""}`;
+  tip.style.display = "block";
+  tip.style.left = Math.min(mx + 12, b.width - tip.offsetWidth - 4) + "px";
+  tip.style.top = (my + 12) + "px";
+});
+canvas.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const b = canvas.getBoundingClientRect(), mx = e.clientX - b.left - b.width / 2, my = e.clientY - b.top - b.height / 2;
+  const wx = view.cx + mx / view.scale, wy = view.cy + my / view.scale;
+  view.scale = Math.max(256, Math.min(256 * 2 ** 19, view.scale * (e.deltaY < 0 ? 1.25 : 0.8)));
+  view.cx = wx - mx / view.scale; view.cy = wy - my / view.scale;
+  drawMap();
+}, { passive: false });
+canvas.addEventListener("dblclick", () => { fitMap(); drawMap(); });
+window.addEventListener("resize", () => { if (state.rows.length) drawMap(); });
+
+// ---- Exports ----
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function csvCell(v) {
+  const s = String(v ?? "");
+  return /[",\n]/.test(s) || /^[=+\-@]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;  // also stops formula injection
+}
+$("csv").addEventListener("click", () => {
+  const cols = ["score", "mac", "name", "type", "sig", "flagged", "ignored", "places", "spanKm", "nearMin", "sessions", "count", "maxRssi"];
+  const lines = [cols.join(",")];
+  for (const d of shown()) lines.push(cols.map((c) => csvCell(typeof d[c] === "number" ? +d[c].toFixed(3) : d[c])).join(","));
+  download("devices-summary.csv", lines.join("\n") + "\n", "text/csv");
+});
+function exportRows() {
+  const list = state.selected ? [state.selected] : shown();
+  return list.flatMap((d) => d.rows.filter((r) => r.hasPos).map((r) => ({ d, r })));
+}
+$("geojson").addEventListener("click", () => {
+  const features = exportRows().map(({ d, r }) => ({
+    type: "Feature", geometry: { type: "Point", coordinates: [r.lon, r.lat] },
+    properties: { mac: d.mac, name: d.name, type: d.type, sig: d.sig, score: d.score, rssi: r.rssi,
+                  time: r.utc ? new Date(r.utc * 1000).toISOString() : null },
+  }));
+  download("sightings.geojson", JSON.stringify({ type: "FeatureCollection", features }, null, 1), "application/geo+json");
+});
+function xml(s) { return String(s).replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[c]); }
+$("kml").addEventListener("click", () => {
+  const marks = exportRows().map(({ d, r }) =>
+    `<Placemark><name>${xml(d.name || d.mac)}</name><description>${xml(`${d.mac} ${r.rssi} dBm score ${d.score}`)}</description>` +
+    (r.utc ? `<TimeStamp><when>${new Date(r.utc * 1000).toISOString()}</when></TimeStamp>` : "") +
+    `<Point><coordinates>${r.lon},${r.lat}</coordinates></Point></Placemark>`).join("\n");
+  download("sightings.kml", `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document>\n${marks}\n</Document></kml>\n`, "application/vnd.google-earth.kml+xml");
+});
+</script>
+</body>
+</html>
