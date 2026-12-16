@@ -3,6 +3,7 @@
 #include "lists.h"
 #include "signatures.h"
 #include "tracker.h"
+#include "zones.h"
 #include "ui.h"
 #include <WiFi.h>
 #include "esp_wifi.h"
@@ -161,6 +162,7 @@ void scannerUpdate() {
         sniffReadIdx = (sniffReadIdx + 1) % SNIFF_BUF_SIZE;
         processed++;
 
+        noteAccessPoint(mac, rssi);  // landmarks for safe places, whitelisted or not
         if (isWhitelisted(mac)) continue;
         processDevice(mac, name, rssi, false, channel, SIG_NONE);
     }

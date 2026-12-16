@@ -1,5 +1,6 @@
 #include "position.h"
 #include "config.h"
+#include "zones.h"
 
 // ESP32 RX (receives FROM GPS TX) = GPIO22, ESP32 TX (sends TO GPS RX) = GPIO27
 static const int GPS_RX = 22;
@@ -9,13 +10,19 @@ static HardwareSerial gpsSerial(2);
 TinyGPSPlus gps;
 
 sixcell_id_t currentCell = 0;
+int currentZone = -1;
+static uint16_t placeId = 0;      // last place started (0 = none yet)
+static bool placeActive = false;
+static double placeLat = 0, placeLon = 0;
 char currentCellText[SIXCELL_TEXT_SIZE] = "";
 
 void positionBegin() {
     gpsSerial.begin(9600, SERIAL_8N1, GPS_RX, GPS_TX);
 }
 
-bool hasFix() { return gps.location.isValid(); }
+bool hasFix() { return gps.location.isValid() && gps.location.age() < 5000; }
+bool goodFix() { return hasFix() && gps.satellites.isValid() && gps.satellites.value() >= 6; }
+uint16_t activePlace() { return placeActive ? placeId : 0; }
 double curLat() { return hasFix() ? gps.location.lat() : 0.0; }
 double curLon() { return hasFix() ? gps.location.lng() : 0.0; }
 
@@ -53,4 +60,17 @@ void positionUpdate() {
         currentCellText[0] = '\0';
     }
     currentCell = cell;
+
+    static unsigned long lastZoneCheck = 0;
+    if (millis() - lastZoneCheck >= 2000) {
+        lastZoneCheck = millis();
+        currentZone = zoneNow();
+    }
+    placeActive = goodFix() && currentZone < 0;
+    if (placeActive && (placeId == 0 || distanceM(curLat(), curLon(), placeLat, placeLon) >= cfg.placeSpacingM)) {
+        placeId = placeId == 0xFFFF ? 1 : placeId + 1;
+        placeLat = curLat();
+        placeLon = curLon();
+        Serial.printf("Place %u at %.6f,%.6f (%d sats)\n", placeId, placeLat, placeLon, (int)gps.satellites.value());
+    }
 }

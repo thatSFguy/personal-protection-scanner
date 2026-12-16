@@ -5,6 +5,8 @@
 #include "alerts.h"
 #include "signatures.h"
 #include "tracker.h"
+#include "position.h"
+#include "zones.h"
 #include <algorithm>
 #include <vector>
 
@@ -78,19 +80,21 @@ struct HomeScreen : Screen {
         int cx = t.x + t.w / 2;
         String counts = String("WiFi ") + wifi + "   BLE " + ble;
         String watching = watchedCount ? String("Watching ") + watchedCount : String("Nothing watched");
+        String where = currentZone >= 0 ? String("At ") + zones[currentZone].name + ": alerts paused"
+                     : !goodFix() ? String("Weak GPS: places paused") : String("Tap for all devices");
         tft.setTextDatum(TC_DATUM);
         tft.setTextColor(TFT_BLACK, bg);
         tft.setTextPadding(t.w - 12);
         if (portrait()) {
             tft.drawString(word, cx, t.y + 6, 4);
             tft.drawString(counts, cx, t.y + 36, 2);
-            tft.drawString(watching + "   Top " + maxScore, cx, t.y + 56, 2);
+            tft.drawString(currentZone >= 0 || !goodFix() ? where : watching + "   Top " + maxScore, cx, t.y + 56, 2);
         } else {
             tft.drawString(word, cx, t.y + 16, 4);
             tft.drawString(counts, cx, t.y + 64, 2);
             tft.drawString(watching, cx, t.y + 86, 2);
             tft.drawString(String("Top score ") + maxScore, cx, t.y + 108, 2);
-            tft.drawString("Tap for all devices", cx, t.y + 146, 1);
+            tft.drawString(where, cx, t.y + 146, 1);
         }
         tft.setTextPadding(0);
         tft.setTextDatum(TL_DATUM);

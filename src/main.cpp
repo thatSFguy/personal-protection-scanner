@@ -8,6 +8,7 @@
 #include "scanner.h"
 #include "storage.h"
 #include "ui.h"
+#include "zones.h"
 
 void setup() {
     Serial.begin(115200);
@@ -26,6 +27,7 @@ void setup() {
 
     loadConfig();
     listsBegin();
+    zonesBegin();
 
     Serial.printf("Free heap: %d\n", ESP.getFreeHeap());
     uiSplashDone();

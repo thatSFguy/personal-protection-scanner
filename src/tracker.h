@@ -13,11 +13,9 @@ struct DeviceInfo {
     int sig;                   // signatures.h id, or SIG_NONE
     unsigned long runStart;    // start of the current stretch of being nearby
     unsigned long lastSeen;
-    // Place tracking: a new place counts only when the device is seen in a cell that
-    // is not the same as, or next to, a place already counted for it, so position
-    // jitter across a cell edge doesn't count as movement.
-    std::vector<sixcell_id_t> anchors;  // counted places, oldest first (capped)
-    int places;                         // total places counted (not capped)
+    // Places this device was seen in (see activePlace() in position.h)
+    std::vector<uint16_t> placeIds;     // recent places, oldest first (capped)
+    int places;                         // distinct places counted (not capped)
     uint8_t score;                      // threat score 0-100
 
     unsigned long dwellSec() const { return (lastSeen - runStart) / 1000; }
@@ -42,5 +40,5 @@ void forgetDevice(const String& mac);
 // Forget which cell each device was last logged in (after the log is cleared)
 void clearLoggedCells();
 
-// Forget all counted places (after the cell level changes: cells of different levels never match)
+// Forget all counted places
 void resetPlaces();

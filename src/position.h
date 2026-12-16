@@ -16,3 +16,13 @@ void positionUpdate();
 bool hasFix();
 double curLat();  // 0.0 without a fix
 double curLon();
+
+// A fix good enough to count places: 6+ satellites (indoor fixes with fewer drift by hundreds of meters)
+bool goodFix();
+
+// Safe place we are in (index into zones), or -1
+extern int currentZone;
+
+// Places are based on our own movement: a new place starts when we are placeSpacingM
+// from the last one, with a good fix and outside safe places. 0 = not counting now.
+uint16_t activePlace();

@@ -43,7 +43,7 @@ void clearLoggedCells() {
 
 void resetPlaces() {
     for (auto& p : latestDevices) {
-        p.second.anchors.clear();
+        p.second.placeIds.clear();
         p.second.places = 0;
         p.second.score = 0;
     }
@@ -63,21 +63,12 @@ static uint8_t computeScore(const DeviceInfo& d) {
     return (uint8_t)min(score, 100);
 }
 
-static void countPlace(DeviceInfo& d, sixcell_id_t cell) {
-    sixcell_id_t near[9];
-    int nearCount = 0;
-    sixcell_neighbors(cell, 1, near, 9, &nearCount);
-    for (sixcell_id_t a : d.anchors) {
-        for (int i = 0; i < nearCount; i++) {
-            if (near[i] == a) return;  // same place
-        }
-    }
-    d.anchors.push_back(cell);
+static void countPlace(DeviceInfo& d, uint16_t place) {
+    for (uint16_t p : d.placeIds) if (p == place) return;
+    d.placeIds.push_back(place);
     d.places++;
-    // Cap stored anchors per device; the place count keeps growing
-    if ((int)d.anchors.size() > cfg.followGrids * 3) {
-        d.anchors.erase(d.anchors.begin());
-    }
+    // Cap stored places per device; the place count keeps growing
+    if ((int)d.placeIds.size() > cfg.followGrids * 3) d.placeIds.erase(d.placeIds.begin());
 }
 
 void processDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel, int sig) {
@@ -111,7 +102,7 @@ void processDevice(const String& mac, const String& name, int rssi, bool isBLE, 
     }
 
     sixcell_id_t cell = currentCell;
-    if (cell != 0) countPlace(d, cell);
+    if (uint16_t place = activePlace()) countPlace(d, place);
     d.score = computeScore(d);
 
     // Only log when device enters a new cell (or first seen with no GPS)

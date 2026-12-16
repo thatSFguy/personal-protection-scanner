@@ -8,6 +8,7 @@
 #include "position.h"
 #include "scanner.h"
 #include "storage.h"
+#include "zones.h"
 
 static const int TFT_BACKLIGHT = 21;
 static const int BL_CHANNEL = 0;
@@ -122,10 +123,15 @@ static void drawStatusBar() {
     int cy = STATUS_H / 2;
 
     if (hasFix()) {
-        strip.setTextColor(Col::OK, Col::PANEL);
+        // Amber when the fix is too weak to count places
+        strip.setTextColor(goodFix() ? Col::OK : Col::WARN, Col::PANEL);
         strip.drawString(String("GPS ") + gps.satellites.value(), 4, cy, 2);
-        if (!portrait()) {
-            strip.setTextColor(Col::MUTED, Col::PANEL);
+        // Safe place name, or the cell ID when there is room
+        if (currentZone >= 0) {
+            strip.setTextColor(Col::OK, Col::PANEL);
+            strip.drawString(fitText(strip, zones[currentZone].name, SCREEN_W - 196, 2), 58, cy, 2);
+        } else if (!portrait()) {
+            strip.setTextColor(goodFix() ? Col::MUTED : Col::WARN, Col::PANEL);
             strip.drawString(currentCellText, 58, cy, 2);
         }
     } else {

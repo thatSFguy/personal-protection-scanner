@@ -33,12 +33,15 @@ A revamp is in progress; see "Revamp plan" below.
 - `/config.txt`: `cellLevel` (S2 level 10-24, default 18 = about 35 m; a v0.5 `gridSize` in meters is converted), following threshold (places), max devices, channel hop ms, BLE scan interval s, `dwellAlertMin` (minutes a tracker must stay near you before it alerts, default 10)
 - `/whitelist.txt`: MACs ignored by alerts
 - `/flagged.txt`: MACs and name prefixes that alert at once (a default list is created on first boot)
+- `/zones.txt`: safe places, one per line: `name,lat,lon,radiusM,bssid;bssid;...` (lat,lon 0,0 = saved without GPS, WiFi only)
 
 ## How it works today
 
 - WiFi: promiscuous mode, management frames only, hopping channels 1-13
 - BLE: NimBLE active scan every few seconds
-- Each device counts the places it was seen in: a cell counts as a new place only if it is not the same as, or next to, a place already counted (SixCell 3x3 neighbors), so jitter across a cell edge never counts. When the count reaches `followGrids`, a following alert fires. Places end up at least 2 cells apart (about 60 m at level 18).
+- Places come from your own movement: a new place starts when you are `placeSpacingM` (default 200 m) from the last one, with a good fix (6+ satellites) and outside safe places. Each device counts the distinct places it was seen in; at `followGrids` a following alert fires. (Indoor GPS was seen drifting ~300 m in 2 minutes with 5 satellites and HDOP 1.6, which is why places are not cell changes.)
+- Safe places (`src/zones.cpp`, Lists > Places): a GPS circle and/or a WiFi fingerprint (8 strongest fixed access points when saved; randomized MACs skipped). You are "in" one inside the circle or when enough of its APs were heard in the last 2 minutes (3 of 8, 2 of 4, 1 of 1). Inside, no places count and only flag-list alerts fire.
+- SixCell cells are used for the log and the status bar.
 - Dwell: how long a device has been near you without a gap of more than 3 minutes (works without GPS)
 - Built-in BLE signatures (`src/signatures.cpp`, from public Bluetooth SIG numbers): Find My away from owner (High), Tile (Medium), Samsung Find `FD5A` (Low; phones send it too)
 - Threat score 0-100: places (up to 50) + dwell (up to 25) + signature (High 25, Medium 15, Low 5); 40 or more = "watching"

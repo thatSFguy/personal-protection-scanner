@@ -4,12 +4,11 @@
 #include "config.h"
 #include "storage.h"
 #include "tracker.h"
-#include <SixCell.h>
 
 namespace {
 
-enum class Item { CellLevel, FollowPlaces, DwellMin, Brightness, BleInterval, ChannelHop, MaxDevices, Orientation, ClearLog };
-const Item ITEMS[9] = {Item::CellLevel, Item::FollowPlaces, Item::DwellMin,
+enum class Item { PlaceSpacing, FollowPlaces, DwellMin, Brightness, BleInterval, ChannelHop, MaxDevices, Orientation, ClearLog };
+const Item ITEMS[9] = {Item::PlaceSpacing, Item::FollowPlaces, Item::DwellMin,
                        Item::Brightness, Item::BleInterval, Item::ChannelHop,
                        Item::MaxDevices, Item::Orientation, Item::ClearLog};
 const char* ORIENTATIONS[4] = {"Portrait", "Landscape", "Portrait 180", "Landsc. 180"};
@@ -31,7 +30,7 @@ struct Spec { const char* label; int* value; int min, max, step; };
 
 Spec spec(Item it) {
     switch (it) {
-        case Item::CellLevel:    return {"Cell size",      &cfg.cellLevel, CELL_LEVEL_MIN, CELL_LEVEL_MAX, 1};
+        case Item::PlaceSpacing: return {"Place every m",  &cfg.placeSpacingM, 100, 1000, 50};
         case Item::FollowPlaces: return {"Alert places",   &cfg.followGrids, 2, 20, 1};
         case Item::DwellMin:     return {"Tracker min",    &cfg.dwellAlertMin, 2, 60, 1};
         case Item::Brightness:   return {"Brightness %",   &cfg.brightness, 10, 100, 10};
@@ -51,10 +50,6 @@ struct SettingsScreen : Screen {
     String valueText(Item it) {
         Spec s = spec(it);
         switch (it) {
-            case Item::CellLevel: {
-                float m = sixcell_cell_size_m(cfg.cellLevel);
-                return m >= 1000 ? String(m / 1000, 1) + "km" : String((int)(m + 0.5f)) + "m";
-            }
             case Item::Orientation: return ORIENTATIONS[constrain(cfg.orientation, 0, 3)];
             default: return String(*s.value);
         }
@@ -105,7 +100,6 @@ struct SettingsScreen : Screen {
         if (v == *s.value) return;
         *s.value = v;
         saveConfig();
-        if (it == Item::CellLevel) resetPlaces();
         if (it == Item::Brightness) uiApplyBrightness();
         if (it == Item::Orientation) { uiApplyRotation(); return; }
     }

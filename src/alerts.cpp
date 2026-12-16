@@ -1,6 +1,7 @@
 #include "alerts.h"
 #include "config.h"
 #include "lists.h"
+#include "position.h"
 #include "signatures.h"
 #include "tracker.h"
 #include <map>
@@ -62,6 +63,9 @@ void checkAlerts(const DeviceInfo& d) {
         raise(AlertKind::Flagged, d, String("Flag list match: ") + matched);
         return;
     }
+
+    // In a safe place only the flag list alerts
+    if (currentZone >= 0) return;
 
     if (d.places >= cfg.followGrids) {
         raise(AlertKind::Following, d, String("Seen in ") + d.places + " places");
