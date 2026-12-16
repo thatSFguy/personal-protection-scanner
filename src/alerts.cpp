@@ -1,4 +1,5 @@
 #include "alerts.h"
+#include "buzzer.h"
 #include "config.h"
 #include "lists.h"
 #include "position.h"
@@ -30,6 +31,7 @@ static void raise(AlertKind kind, const DeviceInfo& d, const String& reason) {
     if (queue.size() >= MAX_QUEUED) return;
     queue.push_back({kind, d.mac, d.name, reason, d.isBLE, d.score});
     Serial.printf("Alert %d: %s %s\n", (int)kind, d.mac.c_str(), reason.c_str());
+    buzzerAlert(kind);
 }
 
 static bool flagMatch(const DeviceInfo& d, String& matched) {

@@ -90,7 +90,7 @@ The board above was wired for ESP32 Marauder first. If you are building one just
 | Part | Connector | Pins | Notes |
 |---|---|---|---|
 | GPS module | 4-pin header next to the ESP32 | **3.3V** → GPS VCC, **IO35** ← GPS TX, **GND** → GND (the third pin is unlabeled: leave it) | IO35 is input-only, which is all the GPS needs: the firmware never sends to it. Use a GPS breakout that runs on 3.3 V. Set `GPS_RX_PIN=35` and `GPS_TX_PIN=-1` in `platformio.ini`. |
-| Buzzer or small speaker | **SPEAKER** | 2-pin | Driven by the onboard amplifier. Passive buzzer or 8 Ω speaker. (Firmware support is planned.) |
+| Buzzer or small speaker | **SPEAKER** | 2-pin | Driven by the onboard amplifier (IO26, enabled by IO4). Passive buzzer or 8 Ω speaker. Turn it on in **Settings > Buzzer**. |
 | Vibration motor | **SPI header, IO27 (CS)** | IO27 → transistor/MOSFET module input | A GPIO can't supply the ~80 mA a coin motor draws, so switch it with a small driver module. Power the motor from the battery (after the switch) or from 3.3V, with a shared GND. (Firmware support is planned.) |
 | Battery | **BAT** | 2-pin | 1S LiPo with protection; put the power switch inline on the positive lead. |
 | GPS antenna | the GPS module's u.FL | | A patch antenna that faces the sky when the device is carried upright. |
@@ -149,6 +149,7 @@ The screen turns off after a minute without a touch (**Sleep after** in Settings
 | Tracker min | 10 | 2-60 |
 | Brightness % | 100 | 10-100 |
 | Sleep after | 1 min | Never, 15 s, 30 s, 1 min, 2 min, 5 min, 10 min |
+| Buzzer | Off | Off, Low, High (beeps once when changed) |
 | BLE every s | 5 | 2-30 |
 | WiFi hop ms | 500 | 100-5000 |
 | Screen | Portrait | Portrait, Landscape, Portrait 180, Landscape 180 |

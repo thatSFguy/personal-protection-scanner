@@ -15,6 +15,7 @@ struct Config {
     int placeSpacingM;   // Meters you must move from the last place before a new place counts
     int orientation;     // TFT rotation: 0 portrait, 1 landscape, 2 portrait 180, 3 landscape 180
     int screenTimeoutS;  // Backlight off after this many seconds without a touch (0 = never)
+    int buzzer;          // Alert sound on the SPEAKER connector: 0 off, 1 low, 2 high
 };
 
 // Choices for the screen timeout, in seconds (0 = never)

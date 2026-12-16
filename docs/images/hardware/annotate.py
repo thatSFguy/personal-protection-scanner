@@ -119,7 +119,7 @@ annotate(
         (330, 1810, GPS, "GPS RX <- ESP32 IO27 (green)", "SPI header pin IO27 (CS). The firmware never sends to the GPS, so this wire is optional and IO27 is the best free pin for a motor."),
         (2018, 868, POWER, "Power switch", "Inline with the battery."),
         (1800, 2900, POWER, "Battery -> BAT connector", "Red/black from the LiPo, through the switch."),
-        (160, 2330, FUTURE, "Future buzzer: SPEAKER", "Plug a small speaker or passive buzzer into this connector. Tones through the onboard amplifier are a planned firmware option."),
+        (160, 2330, FUTURE, "Buzzer: SPEAKER", "Plug a small speaker or passive buzzer into this connector. Turn it on in Settings > Buzzer; it plays through the onboard amplifier."),
         (150, 1700, FUTURE, "Future vibration motor: IO27", "Free IO27 by removing the green wire, then drive a coin motor through a small transistor or MOSFET module (a GPIO can't supply its ~80 mA). Power the module from 3.3V/GND."),
     ],
     "board-modded.jpg", legend_w=620)

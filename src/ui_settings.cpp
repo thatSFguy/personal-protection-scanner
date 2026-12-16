@@ -1,4 +1,5 @@
 // Settings: grid of -/+ controls (3 x 3 landscape, 2 x 5 portrait), plus Clear log (tap twice).
+#include "buzzer.h"
 #include "ui_core.h"
 #include "ui_screens.h"
 #include "config.h"
@@ -7,16 +8,19 @@
 
 namespace {
 
-enum class Item { PlaceSpacing, FollowPlaces, DwellMin, Brightness, ScreenTimeout, BleInterval, ChannelHop, Touch, Orientation, ClearLog };
-const int ITEM_COUNT = 10;
+enum class Item { PlaceSpacing, FollowPlaces, DwellMin, Brightness, ScreenTimeout, Buzzer, BleInterval, ChannelHop, Touch, Orientation, ClearLog };
+const int ITEM_COUNT = 11;
 const Item ITEMS[ITEM_COUNT] = {Item::PlaceSpacing, Item::FollowPlaces, Item::DwellMin,
-                                Item::Brightness, Item::ScreenTimeout, Item::BleInterval,
-                                Item::ChannelHop, Item::Touch, Item::Orientation, Item::ClearLog};
+                                Item::Brightness, Item::ScreenTimeout, Item::Buzzer,
+                                Item::BleInterval, Item::ChannelHop, Item::Touch,
+                                Item::Orientation, Item::ClearLog};
+const char* BUZZER_LEVELS[3] = {"Off", "Low", "High"};
 const char* ORIENTATIONS[4] = {"Portrait", "Landscape", "Portrait 180", "Landsc. 180"};
 
 // Items drawn as one button that acts on a tap instead of -/+
 bool singleButton(Item it) {
-    return it == Item::ClearLog || it == Item::Orientation || it == Item::Touch || it == Item::ScreenTimeout;
+    return it == Item::ClearLog || it == Item::Orientation || it == Item::Touch || it == Item::ScreenTimeout ||
+           it == Item::Buzzer;
 }
 
 int cols() { return portrait() ? 2 : 3; }
@@ -38,6 +42,7 @@ Spec spec(Item it) {
         case Item::DwellMin:     return {"Tracker min",    &cfg.dwellAlertMin, 2, 60, 1};
         case Item::Brightness:   return {"Brightness %",   &cfg.brightness, 10, 100, 10};
         case Item::ScreenTimeout: return {"Sleep after",   &cfg.screenTimeoutS, 0, 0, 0};
+        case Item::Buzzer:       return {"Buzzer",         &cfg.buzzer, 0, 2, 1};
         case Item::BleInterval:  return {"BLE every s",    &cfg.bleScanInterval, 2, 30, 1};
         case Item::ChannelHop:   return {"WiFi hop ms",    &cfg.channelHopMs, 100, 5000, 100};
         case Item::Touch:        return {"Touch",          nullptr, 0, 0, 0};
@@ -55,6 +60,7 @@ struct SettingsScreen : Screen {
         Spec s = spec(it);
         switch (it) {
             case Item::Orientation: return ORIENTATIONS[constrain(cfg.orientation, 0, 3)];
+            case Item::Buzzer: return BUZZER_LEVELS[constrain(cfg.buzzer, 0, 2)];
             case Item::ScreenTimeout: {
                 int t = cfg.screenTimeoutS;
                 if (t == 0) return "Never";
@@ -78,7 +84,7 @@ struct SettingsScreen : Screen {
                        armed ? Col::ALERT : Col::PANEL2, armed ? TFT_BLACK : Col::TEXT, 2);
         } else if (it == Item::Touch) {
             drawButton(tft, controlRect(c), "Calibrate", Col::PANEL2, Col::TEXT, 2);
-        } else if (it == Item::Orientation || it == Item::ScreenTimeout) {
+        } else if (it == Item::Orientation || it == Item::ScreenTimeout || it == Item::Buzzer) {
             drawButton(tft, controlRect(c), valueText(it).c_str(), Col::PANEL2, Col::TEXT, 2);
         } else {
             drawButton(tft, minusRect(c), "-", Col::PANEL2, Col::TEXT, 4);
@@ -107,6 +113,7 @@ struct SettingsScreen : Screen {
         Spec s = spec(it);
         int v = *s.value;
         if (it == Item::Orientation) v = (v + dir + 4) % 4;
+        else if (it == Item::Buzzer) v = (v + dir + 3) % 3;
         else if (it == Item::ScreenTimeout) {
             int idx = 0;  // next choice after the current value (a hand-edited value snaps to the list)
             while (idx < SCREEN_TIMEOUT_COUNT && SCREEN_TIMEOUTS[idx] <= v) idx++;
@@ -137,6 +144,10 @@ struct SettingsScreen : Screen {
             } else if (it == Item::ScreenTimeout) {
                 if (!controlRect(c).hit(x, y)) return;
                 change(it, +1);
+            } else if (it == Item::Buzzer) {
+                if (!controlRect(c).hit(x, y)) return;
+                change(it, +1);
+                buzzerTest();  // silent when switched to Off
             } else if (it == Item::ClearLog) {
                 if (millis() < clearArmedUntil) {
                     clearLog();

@@ -2,6 +2,7 @@
 // Scans WiFi (promiscuous mode) and BLE devices, logs JSON with GPS/S2 cell location,
 // detects following via SixCell place tracking, alerts for flagged devices.
 #include <Arduino.h>
+#include "buzzer.h"
 #include "config.h"
 #include "lists.h"
 #include "position.h"
@@ -15,6 +16,7 @@ void setup() {
     Serial.printf("Protection Scanner %s starting...\n", FW_VERSION);
     positionBegin();
     uiBegin();
+    buzzerBegin();
 
     if (!storageBegin()) {
         uiSplashLine("SD Card failed!");
@@ -36,6 +38,7 @@ void setup() {
 void loop() {
     positionUpdate();
     uiUpdate();
+    buzzerUpdate();
     scannerUpdate();
     delay(20);
 }

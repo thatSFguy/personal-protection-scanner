@@ -34,7 +34,7 @@ You carry the device walking or in a car, glance at it now and then, and it gets
 3. **Device detail** (opens on top of the tab bar): MAC, vendor, name, RSSI, cells seen, first and last seen, and the reasons behind the score. Actions: Ignore / Watch / Flag / Back. Later: Hunt mode (warmer/colder).
 4. **Alert** (full screen, opens over anything): a header in the alert color, a summary of the device and the reason, and a "+N MORE" chip if more alerts are queued. Actions: Dismiss / Watch / Ignore. After an action it returns to the previous screen.
 5. **Lists**: Ignored (whitelist), Flags and Places tabs. Removing an item shows a 6-second UNDO strip. Places: "+ Save this location" stores GPS and a WiFi fingerprint; tap a name to cycle preset names (Home, Work, School, Family, Friend, Gym, Other), tap the size to cycle the radius.
-6. **Settings**: cell level (shown as a size in meters), following threshold, dwell threshold, scan timing, brightness, touch calibration, clear log, and buzzer/LED alerts (off by default, added later).
+6. **Settings**: cell level (shown as a size in meters), following threshold, dwell threshold, scan timing, brightness, touch calibration, screen timeout (Sleep after), buzzer (Off / Low / High, off by default), clear log.
 
 ## Alert life cycle
 
@@ -52,6 +52,6 @@ A device is seen and its score rises; when the score passes the threshold, an **
 
 ## Hardware extras (later, optional)
 
-- RGB LED flashes in the alert color; buzzer on alert. Both off by default in Settings.
+- Buzzer on alert (off by default): three rising beeps for a tracker, two beeps for following, two long tones for a flagged device. No RGB LED alerts on this board: its IO22 channel carries GPS data.
 - BOOT button: short press toggles the screen off (scanning continues).
 - Screen timeout: Settings > Sleep after (default 1 min, or Never) turns the backlight off with no touch; a tap, BOOT or a new alert wakes it, and the waking tap is not passed to the screen.

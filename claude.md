@@ -8,7 +8,9 @@ A revamp is in progress; see "Revamp plan" below.
 
 - **Board**: 2.8" ESP32-32E CYD with USB-C (silkscreen "2.8\" LCD Display ESP32-32E 240x320 Resistance Touch"; ILI9341, XPT2046 touch, RGB LED, SPEAKER amp, BAT connector). Not the micro-USB ESP32-2432S028R, though the display/touch/SD pins match. Photos: `docs/images/hardware/` (regenerate with `annotate.py`)
 - **GPS**: UART2 at 9600 baud. GPS TX -> ESP32 IO22, soldered at the RGB LED pad (wired that way for ESP32 Marauder first; that LED channel flickers with GPS data); GPS RX <- ESP32 IO27 on the SPI header CS pin (optional: the firmware never sends to the GPS)
-- **Free for a buzzer/motor**: SPEAKER connector (onboard amp) for a buzzer; IO27 for a vibration motor via a transistor if the GPS RX wire is removed. IO35 header (3.3V, IO35, unlabeled, GND) is input-only, so it suits a fresh-build GPS (`GPS_RX_PIN=35`, `GPS_TX_PIN=-1` build flags); IO23/19/18 on the SPI header are shared with the SD card; the UART header 5V is only live with USB connected
+- **Buzzer**: SPEAKER connector, FM8002E amp, input IO26 (ledc channel 2), amp enable IO4 active LOW (build flags SPEAKER_PIN / SPEAKER_EN_PIN / SPEAKER_EN_ON; use SPEAKER_EN_PIN=-1 on the micro-USB 2432S028R, where IO4 is the red LED). `src/buzzer.cpp`, Settings > Buzzer Off/Low/High, default Off
+- **Backlight**: GPIO21 PWM on ledc channel 0, attached after `tft.init()` (init calls pinMode on TFT_BL and would detach it)
+- **Free for a motor**: IO27 for a vibration motor via a transistor if the GPS RX wire is removed. IO35 header (3.3V, IO35, unlabeled, GND) is input-only, so it suits a fresh-build GPS (`GPS_RX_PIN=35`, `GPS_TX_PIN=-1` build flags); IO23/19/18 on the SPI header are shared with the SD card; the UART header 5V is only live with USB connected
 - **SD card**: onboard slot, VSPI, CS = GPIO5
 
 ### Pin map (as used by the code)
@@ -66,8 +68,8 @@ A revamp is in progress; see "Revamp plan" below.
 0. Git baseline, docs cleanup, module split (done)
 1. Workflow (done): see `docs/ui-workflow.md`
 2. Replace GARSplus with SixCell; signatures, dwell time and threat score (done). Possible later: more signatures (camera OUIs are in the user flag list for now)
-3. New UI (done, needs hands-on testing): portrait by default (GPS antenna up), landscape selectable; TFT_eSPI with an 8-bit strip sprite (no LVGL; flash is tight). Design in `docs/ui-workflow.md`. Buzzer/LED alerts are an optional setting, off by default, added later
-4. Hardening: fixed-size device table, SD log rotation and batched writes, battery reading, optional buzzer
+3. New UI (done, needs hands-on testing): portrait by default (GPS antenna up), landscape selectable; TFT_eSPI with an 8-bit strip sprite (no LVGL; flash is tight). Design in `docs/ui-workflow.md`. Buzzer alerts done (Settings > Buzzer, off by default); RGB LED alerts dropped on this board (its IO22 channel carries GPS data)
+4. Hardening: fixed-size device table, SD log rotation and batched writes, battery reading
 
 ## References
 
