@@ -79,7 +79,7 @@ Only flag-list matches alert inside a safe place. One alert shows at a time; oth
 
 ![The modded board: GPS module, GPS TX to IO22 at the RGB LED pad, GPS RX to IO27 on the SPI header, power switch, battery, and the attachment points for a buzzer and a vibration motor](docs/images/hardware/board-modded.jpg)
 
-This board has no free header with IO22, so the GPS TX wire is soldered to the **RGB LED pad that carries IO22**. That LED channel flickers while GPS data arrives, so it isn't available for alert colors. The GPS RX wire goes to **IO27**, the CS pin of the SPI header.
+The GPS TX wire is soldered to the **RGB LED pad that carries IO22**, the GPS input [ESP32 Marauder for the CYD](https://github.com/Fr4nkFletcher/ESP32-Marauder-Cheap-Yellow-Display) uses, because this board first ran Marauder; the same wiring works for both firmwares. That LED channel flickers while GPS data arrives, so it isn't available for alert colors. The GPS RX wire goes to **IO27**, the CS pin of the SPI header.
 
 ![In the case: the LiPo battery over the back of the board and the GPS patch antenna in the lid](docs/images/hardware/in-case.jpg)
 

@@ -7,7 +7,7 @@ A revamp is in progress; see "Revamp plan" below.
 ## Hardware
 
 - **Board**: 2.8" ESP32-32E CYD with USB-C (silkscreen "2.8\" LCD Display ESP32-32E 240x320 Resistance Touch"; ILI9341, XPT2046 touch, RGB LED, SPEAKER amp, BAT connector). Not the micro-USB ESP32-2432S028R, though the display/touch/SD pins match. Photos: `docs/images/hardware/` (regenerate with `annotate.py`)
-- **GPS**: UART2 at 9600 baud. GPS TX -> ESP32 IO22, soldered at the RGB LED pad (that LED channel flickers with GPS data); GPS RX <- ESP32 IO27 on the SPI header CS pin (optional: the firmware never sends to the GPS)
+- **GPS**: UART2 at 9600 baud. GPS TX -> ESP32 IO22, soldered at the RGB LED pad (wired that way for ESP32 Marauder first; that LED channel flickers with GPS data); GPS RX <- ESP32 IO27 on the SPI header CS pin (optional: the firmware never sends to the GPS)
 - **Free for a buzzer/motor**: SPEAKER connector (onboard amp) for a buzzer; IO27 for a vibration motor via a transistor if the GPS RX wire is removed. IO35 header is input-only; IO23/19/18 on the SPI header are shared with the SD card
 - **SD card**: onboard slot, VSPI, CS = GPIO5
 
