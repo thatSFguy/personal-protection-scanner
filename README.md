@@ -4,6 +4,16 @@ A pocket counter-surveillance scanner built on the ESP32 "Cheap Yellow Display" 
 
 ![Three device screens in portrait: Home, Devices and a Tracker Nearby alert](docs/images/screens.svg)
 
+## Foreword
+
+In 2022, Matt Edmondson, who spent two decades in US government digital forensics and teaches open-source intelligence, presented [Chasing Your Tail With a Raspberry Pi](https://infocondb.org/con/black-hat/black-hat-usa-2022/chasing-your-tail-with-a-raspberry-pi) at Black Hat USA. The idea came from a colleague at another agency. He had to meet with a confidential informant, and he was worried less about himself than about the person he was meeting: was anyone following him there? He wanted a second set of eyes, an electronic one.
+
+Edmondson built it. Raspberry Pi 3 computers, a WiFi card in monitor mode running [Kismet](https://www.kismetwireless.net/), a small touchscreen and a battery pack, all packed into a waterproof case about the size of a shoebox. His Python code kept track of every phone and radio Kismet heard, and if one that had been nearby in the last twenty minutes turned up again, the screen showed a warning. Devices you trust, like a colleague's phone, could go on an ignore list. A month after that first conversation, he handed it over. The project lives on as [Chasing Your Tail](https://github.com/ArgeliusLabs/Chasing-Your-Tail-NG) from Argelius Labs.
+
+This project asks the same question, *what keeps showing up wherever I go?*, but in a different form factor. The goal was to go from a carry case to a pocket: one ESP32 board with its own screen, a GPS module and a small LiPo, for about the cost of a meal out.
+
+That comes with trade-offs. The ESP32 is not a monitor-mode WiFi card running Kismet, so this device gives up some of the RF reach of the original: it hears WiFi access points (beacons and probe responses) but not the probe requests phones send, and it has no extra radios. In exchange it adds things a pocket device needs: Bluetooth tracker signatures (AirTag-style Find My, Tile), GPS-based places instead of a time window alone, safe places like home and work so neighbors never alert, and an alert you can act on with one tap.
+
 ## What it does
 
 - **Watches WiFi and Bluetooth continuously.** The WiFi radio listens in promiscuous mode and hops channels 1-13; Bluetooth LE is scanned every few seconds.
