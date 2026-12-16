@@ -43,10 +43,10 @@ A revamp is in progress; see "Revamp plan" below.
 ## Revamp plan
 
 0. Git baseline (done), docs cleanup, split `main.cpp` into modules
-1. Workflow: use cases, alert life cycle, screen list and flow
+1. Workflow (done): see `docs/ui-workflow.md`
 2. Replace GARSplus with SixCell (S2 cells, `~/projects/SixCell`); use neighbor lookup so edge jitter doesn't count as a new place
    - Add signature alerts (known surveillance OUIs and names, as in SquachWatch-CYD, SignalSweep and flock-you) and a dwell-time score (as in Pigtail)
-3. New UI: review the SquachWatch-CYD and SignalSweep UIs, then decide between LVGL and TFT_eSPI sprites; tab bar, large touch targets, a single color language
+3. New UI: landscape 320x240, TFT_eSPI with sprites (no LVGL; flash is tight). Design in `docs/ui-workflow.md`. Buzzer/LED alerts are an optional setting, off by default, added later
 4. Hardening: fixed-size device table, SD log rotation and batched writes, battery reading, optional buzzer
 
 ## References
