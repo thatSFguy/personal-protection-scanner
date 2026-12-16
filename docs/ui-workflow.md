@@ -1,6 +1,6 @@
 # UI and workflow (v1 design)
 
-Display: 320x240 **landscape**, resistive touch. Library: TFT_eSPI with sprites (no LVGL: flash is already at about 85%, and the CYD scanners we reviewed are all hand-drawn with TFT_eSPI).
+Display: **portrait 240x320 by default** (the GPS antenna is at the top of the board), or landscape 320x240; Settings > Screen cycles Portrait / Landscape / Portrait 180 / Landscape 180. Every screen lays itself out for the current width. Resistive touch. Library: TFT_eSPI with sprites (no LVGL: flash is already at about 85%, and the CYD scanners we reviewed are all hand-drawn with TFT_eSPI).
 
 ## Use case
 

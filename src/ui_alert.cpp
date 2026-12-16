@@ -5,9 +5,10 @@
 
 namespace {
 
-const Rect BTN_DISMISS   = {0,   184, 106, 56};
-const Rect BTN_WATCH     = {106, 184, 107, 56};
-const Rect BTN_WHITELIST = {213, 184, 107, 56};
+Rect button(int i) {
+    int w = SCREEN_W / 3;
+    return {(int16_t)(i * w), (int16_t)(SCREEN_H - 56), (int16_t)(i == 2 ? SCREEN_W - 2 * w : w), 56};
+}
 
 struct AlertScreen : Screen {
     int tab() const override { return -1; }
@@ -20,42 +21,44 @@ struct AlertScreen : Screen {
         const char* title = a->kind == AlertKind::Flagged ? "FLAGGED DEVICE"
                           : a->kind == AlertKind::Tracker ? "TRACKER NEARBY"
                           : "FOLLOWING YOU?";
+        int textW = SCREEN_W - 20;
 
         tft.fillScreen(Col::BG);
         tft.fillRect(0, 0, SCREEN_W, 46, head);
         tft.setTextColor(TFT_BLACK, head);
-        tft.drawString(title, 10, 12, 4);
-        int waiting = alertsWaiting();
-        if (waiting > 0) {
-            String more = String("+") + waiting + " MORE";
-            int w = tft.textWidth(more, 2) + 14;
-            tft.fillRoundRect(SCREEN_W - w - 6, 12, w, 22, 6, TFT_BLACK);
-            tft.setTextColor(head, TFT_BLACK);
-            tft.setTextDatum(MC_DATUM);
-            tft.drawString(more, SCREEN_W - 6 - w / 2, 24, 2);
-            tft.setTextDatum(TL_DATUM);
-        }
+        tft.drawString(fitText(tft, title, textW, 4), 10, 12, 4);
 
         tft.setTextColor(Col::TEXT, Col::BG);
-        tft.drawString(fitText(tft, a->name, 250, 4), 10, 58, 4);
+        tft.drawString(fitText(tft, a->name, SCREEN_W - 70, 4), 10, 58, 4);
         drawScoreBadge(tft, SCREEN_W - 28, 70, a->score);
         tft.setTextColor(Col::MUTED, Col::BG);
         tft.drawString(String(a->isBLE ? "BLE  " : "WiFi  ") + a->mac, 10, 94, 2);
         tft.setTextColor(Col::TEXT, Col::BG);
-        tft.drawString(fitText(tft, a->reason, 300, 2), 10, 118, 2);
-        tft.setTextColor(Col::MUTED, Col::BG);
-        tft.drawString("Dismiss: alert again after more places", 10, 148, 1);
-        tft.drawString("Watch: keep it highlighted   Whitelist: never alert", 10, 162, 1);
+        int y = drawWrapped(tft, a->reason, 10, 116, textW, 2, 18, 2);
 
-        drawButton(tft, BTN_DISMISS, "Dismiss", Col::PANEL2, Col::TEXT, 4);
-        drawButton(tft, BTN_WATCH, "Watch", Col::WARN, TFT_BLACK, 4);
-        drawButton(tft, BTN_WHITELIST, "Whitelist", Col::OK, TFT_BLACK, 2);
+        int waiting = alertsWaiting();
+        if (waiting > 0) {
+            tft.setTextColor(head, Col::BG);
+            tft.drawString(String("+") + waiting + " more alert" + (waiting > 1 ? "s" : "") + " waiting", 10, y + 2, 2);
+            y += 22;
+        }
+        // Help text only where it fits above the buttons
+        int helpLines = portrait() ? 4 : 2;
+        if (y + 4 + helpLines * 12 <= SCREEN_H - 58) {
+            tft.setTextColor(Col::MUTED, Col::BG);
+            y = drawWrapped(tft, "Dismiss: alert again after more places.", 10, y + 4, textW, 1, 12, helpLines / 2);
+            drawWrapped(tft, "Watch: keep it highlighted. Whitelist: never alert.", 10, y, textW, 1, 12, helpLines / 2);
+        }
+
+        drawButton(tft, button(0), "Dismiss", Col::PANEL2, Col::TEXT, 4);
+        drawButton(tft, button(1), "Watch", Col::WARN, TFT_BLACK, 4);
+        drawButton(tft, button(2), "Whitelist", Col::OK, TFT_BLACK, 4);
     }
 
     void touch(int x, int y) override {
-        if (BTN_DISMISS.hit(x, y)) alertDismiss();
-        else if (BTN_WATCH.hit(x, y)) alertWatch();
-        else if (BTN_WHITELIST.hit(x, y)) alertWhitelist();
+        if (button(0).hit(x, y)) alertDismiss();
+        else if (button(1).hit(x, y)) alertWatch();
+        else if (button(2).hit(x, y)) alertWhitelist();
         else return;
         uiInvalidate();  // next alert, or back to the screen underneath
     }

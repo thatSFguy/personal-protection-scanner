@@ -13,10 +13,15 @@ static const int TFT_BACKLIGHT = 21;
 static const int BL_CHANNEL = 0;
 static const int BOOT_BUTTON = 0;
 
-// Touch calibration from the v0.5 portrait calibration {339, 3470, 237, 3438, invert x},
-// with the axes swapped for landscape (rotation 1); rotation 3 also inverts both axes.
-static uint16_t touchCalLandscape[5] = {237, 3438, 339, 3470, 1};
-static uint16_t touchCalFlipped[5]   = {237, 3438, 339, 3470, 1 | 2 | 4};
+// Touch calibration per TFT rotation, from the v0.5 portrait calibration (rotation 0).
+// Flags: 1 = swap axes, 2 = invert x, 4 = invert y. Rotation 1 swaps the axes (MADCTL MV);
+// rotations 2 and 3 are 0 and 1 turned 180 degrees, so both axes invert relative to those.
+static uint16_t touchCal[4][5] = {
+    {339, 3470, 237, 3438, 2},          // 0 portrait (v0.5 calibration)
+    {237, 3438, 339, 3470, 1},          // 1 landscape
+    {339, 3470, 237, 3438, 4},          // 2 portrait 180
+    {237, 3438, 339, 3470, 1 | 2 | 4},  // 3 landscape 180
+};
 
 static Screen* current = nullptr;
 static Screen* detailReturn = nullptr;
@@ -31,6 +36,7 @@ static int splashY = 0;
 String detailMac;
 
 static const char* TAB_LABELS[4] = {"HOME", "DEVICES", "LISTS", "SETTINGS"};
+static const char* TAB_LABELS_NARROW[4] = {"HOME", "DEVICES", "LISTS", "SETUP"};
 
 void uiRequestRedraw() { dataDirty = true; }
 void uiInvalidate() { fullPending = true; }
@@ -55,8 +61,13 @@ void uiApplyBrightness() {
 }
 
 void uiApplyRotation() {
-    tft.setRotation(cfg.flipScreen ? 3 : 1);
-    tft.setTouch(cfg.flipScreen ? touchCalFlipped : touchCalLandscape);
+    int r = constrain(cfg.orientation, 0, 3);
+    tft.setRotation(r);
+    tft.setTouch(touchCal[r]);
+    SCREEN_W = tft.width();
+    SCREEN_H = tft.height();
+    CONTENT_H = SCREEN_H - STATUS_H - TAB_H;
+    TAB_Y = STATUS_H + CONTENT_H;
     tft.fillScreen(Col::BG);
     fullPending = true;
 }
@@ -73,9 +84,7 @@ void uiBegin() {
     pinMode(BOOT_BUTTON, INPUT_PULLUP);
 
     tft.init();
-    tft.setRotation(1);
-    tft.setTouch(touchCalLandscape);
-    tft.fillScreen(Col::BG);
+    uiApplyRotation();  // default orientation until the config is loaded
     ledcWrite(BL_CHANNEL, 255);
 
     strip.setColorDepth(8);
@@ -115,19 +124,21 @@ static void drawStatusBar() {
     if (hasFix()) {
         strip.setTextColor(Col::OK, Col::PANEL);
         strip.drawString(String("GPS ") + gps.satellites.value(), 4, cy, 2);
-        strip.setTextColor(Col::MUTED, Col::PANEL);
-        strip.drawString(currentCellText, 58, cy, 2);
+        if (!portrait()) {
+            strip.setTextColor(Col::MUTED, Col::PANEL);
+            strip.drawString(currentCellText, 58, cy, 2);
+        }
     } else {
         strip.setTextColor(Col::WARN, Col::PANEL);
         strip.drawString("NO GPS FIX", 4, cy, 2);
     }
 
     strip.setTextColor(bleScanning() ? Col::INFO : Col::MUTED, Col::PANEL);
-    strip.drawString(bleScanning() ? "BLE" : (String("Ch") + currentChannel).c_str(), 186, cy, 2);
+    strip.drawString(bleScanning() ? "BLE" : (String("Ch") + currentChannel).c_str(), SCREEN_W - 134, cy, 2);
 
     bool sdOk = sdReady && storageLogOpen();
     strip.setTextColor(sdOk ? Col::OK : Col::ALERT, Col::PANEL);
-    strip.drawString(sdOk ? "SD" : "NO SD", 228, cy, 2);
+    strip.drawString(sdOk ? "SD" : "NO SD", SCREEN_W - 92, cy, 2);
 
     char clock[12];
     if (gps.time.isValid() && gps.time.age() < 5000) {
@@ -145,15 +156,18 @@ static void drawStatusBar() {
 }
 
 static void drawTabBar(int active) {
+    int w = SCREEN_W / 4;
     for (int i = 0; i < 4; i++) {
-        Rect r = {(int16_t)(i * 80), TAB_Y, 80, TAB_H};
+        Rect r = {(int16_t)(i * w), (int16_t)TAB_Y, (int16_t)w, TAB_H};
         bool on = i == active;
         uint16_t bg = on ? Col::PANEL2 : Col::PANEL;
         tft.fillRect(r.x, r.y, r.w, r.h, bg);
         if (on) tft.fillRect(r.x + 8, r.y, r.w - 16, 3, Col::INFO);
         tft.setTextDatum(MC_DATUM);
         tft.setTextColor(on ? Col::TEXT : Col::MUTED, bg);
-        tft.drawString(TAB_LABELS[i], r.x + r.w / 2, r.y + r.h / 2 + 1, 2);
+        const char* label = portrait() ? TAB_LABELS_NARROW[i] : TAB_LABELS[i];
+        uint8_t font = tft.textWidth(label, 2) <= w - 6 ? 2 : 1;
+        tft.drawString(label, r.x + r.w / 2, r.y + r.h / 2 + 1, font);
         tft.setTextDatum(TL_DATUM);
     }
     tft.drawFastHLine(0, TAB_Y, SCREEN_W, Col::BG);
@@ -179,7 +193,7 @@ static void handleTouch(int x, int y) {
         return;
     }
     if (y >= TAB_Y && current->tab() >= 0) {
-        Screen& s = tabScreen(x / 80);
+        Screen& s = tabScreen(min(3, x / (SCREEN_W / 4)));
         if (&s != current) uiShow(s);
         return;
     }

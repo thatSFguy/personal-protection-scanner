@@ -23,7 +23,7 @@ A revamp is in progress; see "Revamp plan" below.
 - PlatformIO env `esp32-2432s028r` (board `esp32dev`, Arduino framework)
 - Libraries: NimBLE-Arduino, TinyGPSPlus, SD, SixCell v1.0.0 (S2 cell IDs), and TFT_eSPI vendored in `lib/TFT_eSPI`
 - **The active display config is `lib/TFT_eSPI/User_Setup.h`** (the Marauder CYD setup with SOFTSPI touch and the HSPI port).
-- Touch calibration is hard-coded in `src/main.cpp` (`touchCalData`, portrait rotation 0)
+- Touch calibration is hard-coded in `src/ui.cpp` (`touchCal`, one row per rotation; rotation 0 is the measured v0.5 portrait calibration, the others are derived from it). Every tap is printed to serial as `Touch x,y`
 
 ## SD card files
 
@@ -55,14 +55,14 @@ A revamp is in progress; see "Revamp plan" below.
   - `tracker`: device table, place counting, dwell time and the threat score
   - `signatures`: built-in BLE signatures (pure C++, host-tested)
   - `alerts`: alert checks and actions
-  - `ui`: display and touch (still the v0.5 portrait screens, to be replaced)
+  - `ui`: screen manager, status bar, tab bar, touch, backlight; `ui_core` shared drawing and layout; `ui_home`, `ui_devices` (list + detail), `ui_alert`, `ui_lists`, `ui_settings`
 
 ## Revamp plan
 
 0. Git baseline, docs cleanup, module split (done)
 1. Workflow (done): see `docs/ui-workflow.md`
 2. Replace GARSplus with SixCell; signatures, dwell time and threat score (done). Possible later: more signatures (camera OUIs are in the user flag list for now)
-3. New UI: landscape 320x240, TFT_eSPI with sprites (no LVGL; flash is tight). Design in `docs/ui-workflow.md`. Buzzer/LED alerts are an optional setting, off by default, added later
+3. New UI (done, needs hands-on testing): portrait by default (GPS antenna up), landscape selectable; TFT_eSPI with an 8-bit strip sprite (no LVGL; flash is tight). Design in `docs/ui-workflow.md`. Buzzer/LED alerts are an optional setting, off by default, added later
 4. Hardening: fixed-size device table, SD log rotation and batched writes, battery reading, optional buzzer
 
 ## References

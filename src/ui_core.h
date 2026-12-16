@@ -1,5 +1,6 @@
 #pragma once
-// Shared drawing pieces for the landscape UI (320 x 240).
+// Shared drawing pieces for the UI. The layout follows the orientation setting:
+// 240 x 320 in portrait, 320 x 240 in landscape.
 #include <Arduino.h>
 #include <TFT_eSPI.h>
 
@@ -22,14 +23,17 @@ namespace Col {
     constexpr uint16_t INFO   = rgb(60, 140, 230);
 }
 
-// Layout
-constexpr int SCREEN_W = 320;
-constexpr int SCREEN_H = 240;
+// Layout: set by uiApplyRotation()
+extern int SCREEN_W, SCREEN_H, CONTENT_H, TAB_Y;
 constexpr int STATUS_H = 20;
 constexpr int CONTENT_Y = STATUS_H;
-constexpr int CONTENT_H = 180;
-constexpr int TAB_Y = CONTENT_Y + CONTENT_H;  // 200
-constexpr int TAB_H = SCREEN_H - TAB_Y;       // 40
+constexpr int TAB_H = 40;
+constexpr int ROW_H = 25;          // list row height
+constexpr int MAX_ROWS = 10;
+inline bool portrait() { return SCREEN_W < SCREEN_H; }
+inline int listW() { return SCREEN_W - 42; }                     // list width, page buttons to the right
+inline int listY() { return CONTENT_Y + 30; }                    // below a chip row
+inline int listRows() { return min(MAX_ROWS, (CONTENT_H - 30) / ROW_H); }
 
 struct Rect {
     int16_t x, y, w, h;
@@ -45,7 +49,10 @@ void fmtDwell(unsigned long sec, char* out, size_t n);
 // Shorten text with ".." to fit maxW pixels in a font
 String fitText(TFT_eSPI& g, const String& s, int maxW, uint8_t font);
 
-// Rounded button with a centered label (draws on the screen or a sprite)
+// Word-wrap text into at most maxLines lines; returns the y below the last line
+int drawWrapped(TFT_eSPI& g, const String& text, int x, int y, int maxW, uint8_t font, int lineH, int maxLines);
+
+// Rounded button with a centered label; steps down to a smaller font if the label doesn't fit
 void drawButton(TFT_eSPI& g, const Rect& r, const char* label, uint16_t bg, uint16_t fg, uint8_t font = 2);
 
 // Small rounded score badge, centered at (cx, cy)
@@ -55,6 +62,9 @@ void drawScoreBadge(TFT_eSPI& g, int cx, int cy, uint8_t score);
 void clearContent();
 
 // Up/down page buttons in the right column of the content area
-extern const Rect PAGE_UP;
-extern const Rect PAGE_DOWN;
+Rect pageUpRect();
+Rect pageDownRect();
 void drawPageButtons(bool canUp, bool canDown);
+
+// Row of equal chips across the list width; chip i of n
+Rect chipRect(int i, int n);

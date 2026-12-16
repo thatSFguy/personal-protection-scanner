@@ -1,4 +1,4 @@
-// Settings: 3 x 3 grid of -/+ controls, plus Clear log (tap twice).
+// Settings: grid of -/+ controls (3 x 3 landscape, 2 x 5 portrait), plus Clear log (tap twice).
 #include "ui_core.h"
 #include "ui_screens.h"
 #include "config.h"
@@ -8,15 +8,24 @@
 
 namespace {
 
-enum class Item { CellLevel, FollowPlaces, DwellMin, Brightness, BleInterval, ChannelHop, MaxDevices, Flip, ClearLog };
+enum class Item { CellLevel, FollowPlaces, DwellMin, Brightness, BleInterval, ChannelHop, MaxDevices, Orientation, ClearLog };
 const Item ITEMS[9] = {Item::CellLevel, Item::FollowPlaces, Item::DwellMin,
                        Item::Brightness, Item::BleInterval, Item::ChannelHop,
-                       Item::MaxDevices, Item::Flip, Item::ClearLog};
-const int CELL_W = 106, CELL_H = 60;
+                       Item::MaxDevices, Item::Orientation, Item::ClearLog};
+const char* ORIENTATIONS[4] = {"Portrait", "Landscape", "Portrait 180", "Landsc. 180"};
 
-Rect cellRect(int i) { return {(int16_t)((i % 3) * CELL_W + (i % 3 == 2 ? 1 : 0)), (int16_t)(CONTENT_Y + (i / 3) * CELL_H), CELL_W, CELL_H}; }
-Rect minusRect(const Rect& c) { return {c.x, (int16_t)(c.y + 18), 34, 40}; }
-Rect plusRect(const Rect& c) { return {(int16_t)(c.x + c.w - 34), (int16_t)(c.y + 18), 34, 40}; }
+// Items drawn as one button that acts on a tap instead of -/+
+bool singleButton(Item it) { return it == Item::ClearLog || it == Item::Orientation; }
+
+int cols() { return portrait() ? 2 : 3; }
+Rect cellRect(int i) {
+    int c = cols(), rows = (9 + c - 1) / c;
+    int w = SCREEN_W / c, h = CONTENT_H / rows;
+    return {(int16_t)((i % c) * w), (int16_t)(CONTENT_Y + (i / c) * h), (int16_t)w, (int16_t)h};
+}
+Rect controlRect(const Rect& c) { return {c.x, (int16_t)(c.y + 18), c.w, (int16_t)(c.h - 20)}; }
+Rect minusRect(const Rect& c) { Rect r = controlRect(c); r.w = 34; return r; }
+Rect plusRect(const Rect& c) { Rect r = controlRect(c); r.x = c.x + c.w - 34; r.w = 34; return r; }
 
 struct Spec { const char* label; int* value; int min, max, step; };
 
@@ -29,7 +38,7 @@ Spec spec(Item it) {
         case Item::BleInterval:  return {"BLE every s",    &cfg.bleScanInterval, 2, 30, 1};
         case Item::ChannelHop:   return {"WiFi hop ms",    &cfg.channelHopMs, 100, 5000, 100};
         case Item::MaxDevices:   return {"Max devices",    &cfg.maxDevices, 50, 500, 50};
-        case Item::Flip:         return {"Flip screen",    &cfg.flipScreen, 0, 1, 1};
+        case Item::Orientation:  return {"Screen",         &cfg.orientation, 0, 3, 1};
         default:                 return {"Log file",       nullptr, 0, 0, 0};
     }
 }
@@ -46,7 +55,7 @@ struct SettingsScreen : Screen {
                 float m = sixcell_cell_size_m(cfg.cellLevel);
                 return m >= 1000 ? String(m / 1000, 1) + "km" : String((int)(m + 0.5f)) + "m";
             }
-            case Item::Flip: return cfg.flipScreen ? "On" : "Off";
+            case Item::Orientation: return ORIENTATIONS[constrain(cfg.orientation, 0, 3)];
             default: return String(*s.value);
         }
     }
@@ -61,14 +70,20 @@ struct SettingsScreen : Screen {
         tft.drawString(s.label, c.x + c.w / 2, c.y + 4, 2);
         if (it == Item::ClearLog) {
             bool armed = millis() < clearArmedUntil;
-            drawButton(tft, {c.x, (int16_t)(c.y + 18), c.w, 40}, armed ? "Tap again" : "Clear",
+            drawButton(tft, controlRect(c), armed ? "Tap again" : "Clear",
                        armed ? Col::ALERT : Col::PANEL2, armed ? TFT_BLACK : Col::TEXT, 2);
+        } else if (it == Item::Orientation) {
+            drawButton(tft, controlRect(c), valueText(it).c_str(), Col::PANEL2, Col::TEXT, 2);
         } else {
             drawButton(tft, minusRect(c), "-", Col::PANEL2, Col::TEXT, 4);
             drawButton(tft, plusRect(c), "+", Col::PANEL2, Col::TEXT, 4);
             tft.setTextColor(Col::TEXT, Col::PANEL);
             tft.setTextDatum(MC_DATUM);
-            tft.drawString(valueText(it), c.x + c.w / 2, c.y + 38, 2);
+            Rect v = controlRect(c);
+            int avail = c.w - 72;
+            String text = valueText(it);
+            uint8_t font = tft.textWidth(text, 2) <= avail ? 2 : 1;
+            tft.drawString(fitText(tft, text, avail, font), c.x + c.w / 2, v.y + v.h / 2, font);
         }
         tft.setTextDatum(TL_DATUM);
     }
@@ -85,14 +100,14 @@ struct SettingsScreen : Screen {
     void change(Item it, int dir) {
         Spec s = spec(it);
         int v = *s.value;
-        if (it == Item::Flip) v = v ? 0 : 1;
+        if (it == Item::Orientation) v = (v + dir + 4) % 4;
         else v = constrain(v + dir * s.step, s.min, s.max);
         if (v == *s.value) return;
         *s.value = v;
         saveConfig();
         if (it == Item::CellLevel) resetPlaces();
         if (it == Item::Brightness) uiApplyBrightness();
-        if (it == Item::Flip) { uiApplyRotation(); return; }
+        if (it == Item::Orientation) { uiApplyRotation(); return; }
     }
 
     void touch(int x, int y) override {
@@ -100,7 +115,10 @@ struct SettingsScreen : Screen {
             Rect c = cellRect(i);
             if (!c.hit(x, y)) continue;
             Item it = ITEMS[i];
-            if (it == Item::ClearLog) {
+            if (it == Item::Orientation) {
+                if (controlRect(c).hit(x, y)) change(it, +1);
+                return;  // the whole screen redraws in the new orientation
+            } else if (it == Item::ClearLog) {
                 if (millis() < clearArmedUntil) {
                     clearLog();
                     clearLoggedCells();

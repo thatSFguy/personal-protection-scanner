@@ -12,7 +12,7 @@ struct Config {
     int bleScanInterval; // Seconds between BLE scans
     int dwellAlertMin;   // Minutes a tracker must stay near you before it alerts
     int brightness;      // Backlight, percent (10-100)
-    int flipScreen;      // 0 = landscape, 1 = landscape upside down
+    int orientation;     // TFT rotation: 0 portrait, 1 landscape, 2 portrait 180, 3 landscape 180
 };
 extern Config cfg;
 
