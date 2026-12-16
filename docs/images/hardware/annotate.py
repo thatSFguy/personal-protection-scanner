@@ -99,9 +99,9 @@ annotate(
     [
         (1544, 95, FUTURE, "SPEAKER connector", "Driven by the onboard amplifier (the 8-pin chip beside it). Plug in a small speaker or passive buzzer: no soldering."),
         (2306, 105, GPS, "SPI header: IO23, IO19, IO18, IO27", "IO27 (CS) carries the ESP32 -> GPS line. IO23/19/18 are shared with the SD card: leave them alone."),
-        (3032, 105, INFO, "Header: GND, IO35, 3.3V", "IO35 is input-only, so it can't drive a buzzer or motor; the 3.3V and GND pins can power a small driver board."),
+        (3032, 105, INFO, "Header: GND, IO35, 3.3V", "IO35 is input-only: fine as a GPS input (no soldering), but it can't drive a buzzer or motor. 3.3V and GND can power the GPS."),
         (1762, 1129, GPS, "RGB LED", "One of its pads is IO22, where the GPS TX wire is soldered on the modded board."),
-        (1484, 2137, POWER, "UART header: RXD, TXD, GND, 5V", "USB serial (the log you see in the monitor). 5V may only be live on USB power, so check it before powering anything from it."),
+        (1484, 2137, POWER, "UART header: RXD, TXD, GND, 5V", "USB serial (the log you see in the monitor). 5V is only live while USB is connected, so don't power anything that must run on battery from it."),
         (935, 2137, POWER, "BAT connector", "LiPo battery input."),
         (48, 1653, INFO, "BOOT button", "Short press turns the screen off and on."),
         (2218, 1855, INFO, "microSD slot", "Settings, lists, safe places and the log."),

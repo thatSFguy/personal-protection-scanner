@@ -2,9 +2,18 @@
 #include "config.h"
 #include "zones.h"
 
-// ESP32 RX (receives FROM GPS TX) = GPIO22, ESP32 TX (sends TO GPS RX) = GPIO27
-static const int GPS_RX = 22;
-static const int GPS_TX = 27;
+// GPS pins, set with build flags in platformio.ini. Defaults match the Marauder wiring:
+// GPS TX -> ESP32 IO22 (RGB LED pad), GPS RX <- ESP32 IO27 (SPI header CS).
+// A fresh build can use the IO35 header instead: -D GPS_RX_PIN=35 -D GPS_TX_PIN=-1
+// (IO35 is input-only, which is fine: the firmware never sends to the GPS).
+#ifndef GPS_RX_PIN
+#define GPS_RX_PIN 22
+#endif
+#ifndef GPS_TX_PIN
+#define GPS_TX_PIN 27
+#endif
+static const int GPS_RX = GPS_RX_PIN;
+static const int GPS_TX = GPS_TX_PIN;
 
 static HardwareSerial gpsSerial(2);
 TinyGPSPlus gps;

@@ -69,7 +69,7 @@ Only flag-list matches alert inside a safe place. One alert shows at a time; oth
 ## Hardware
 
 - **2.8" ESP32-32E "Cheap Yellow Display"** with USB-C: ESP32, ILI9341 240×320 screen, resistive touch, microSD slot, RGB LED, speaker amplifier, BAT connector. The classic micro-USB ESP32-2432S028R uses the same display, touch and SD pins.
-- **GPS module** with a UART at 9600 baud and an external patch antenna: GPS TX → **IO22**, GPS RX → **IO27** (optional; the firmware never sends to the GPS), plus power and GND
+- **GPS module** with a UART at 9600 baud and an external patch antenna. This build: GPS TX → **IO22**, GPS RX → **IO27** (optional; the firmware never sends to the GPS). A fresh build can use the IO35 header instead, with no soldering: see [Building one for this project](#building-one-for-this-project-which-connector-for-what).
 - **LiPo battery** on the BAT connector, with an inline power switch
 - **microSD card** (FAT32) for settings, lists and the log
 
@@ -83,11 +83,26 @@ The GPS TX wire is soldered to the **RGB LED pad that carries IO22**, the GPS in
 
 ![In the case: the LiPo battery over the back of the board and the GPS patch antenna in the lid](docs/images/hardware/in-case.jpg)
 
-### Adding a buzzer or vibration motor (planned)
+### Building one for this project: which connector for what
 
-- **Buzzer:** plug a small speaker or passive buzzer into the **SPEAKER** connector. It is driven by the onboard amplifier, so no soldering is needed.
-- **Vibration motor:** use **IO27**. Remove the GPS RX wire (the firmware never transmits to the GPS), then drive a coin motor through a small transistor or MOSFET module, because a GPIO can't supply the ~80 mA a motor draws. Power the module from the 3.3V and GND pins on the IO35 header.
-- Avoid **IO35** for outputs (it is input-only) and **IO23, IO19, IO18** on the SPI header (shared with the SD card).
+The board above was wired for ESP32 Marauder first. If you are building one just for this scanner, this layout needs no soldering on the board and keeps the RGB LED free:
+
+| Part | Connector | Pins | Notes |
+|---|---|---|---|
+| GPS module | 4-pin header next to the ESP32 | **3.3V** → GPS VCC, **IO35** ← GPS TX, **GND** → GND (the third pin is unlabeled: leave it) | IO35 is input-only, which is all the GPS needs: the firmware never sends to it. Use a GPS breakout that runs on 3.3 V. Set `GPS_RX_PIN=35` and `GPS_TX_PIN=-1` in `platformio.ini`. |
+| Buzzer or small speaker | **SPEAKER** | 2-pin | Driven by the onboard amplifier. Passive buzzer or 8 Ω speaker. (Firmware support is planned.) |
+| Vibration motor | **SPI header, IO27 (CS)** | IO27 → transistor/MOSFET module input | A GPIO can't supply the ~80 mA a coin motor draws, so switch it with a small driver module. Power the motor from the battery (after the switch) or from 3.3V, with a shared GND. (Firmware support is planned.) |
+| Battery | **BAT** | 2-pin | 1S LiPo with protection; put the power switch inline on the positive lead. |
+| GPS antenna | the GPS module's u.FL | | A patch antenna that faces the sky when the device is carried upright. |
+
+Pins to leave alone:
+
+- **UART header (RXD, TXD, GND, 5V):** RXD/TXD are the USB serial log, and **5V is only live while USB is connected**, so nothing that must run on battery can be powered from it.
+- **IO23, IO19, IO18** on the SPI header: shared with the SD card.
+- **IO35** as an output: it is input-only.
+- **IO0 (BOOT):** used as the screen on/off button.
+
+Most CYD headers are small 1.25 mm JST-style sockets; check the pitch on your board before buying pigtail cables.
 
 | Function | Pins |
 |---|---|
