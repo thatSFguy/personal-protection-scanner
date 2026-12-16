@@ -1,0 +1,50 @@
+#include "config.h"
+#include "storage.h"
+#include <SD.h>
+#include <SixCell.h>
+#include <cmath>
+
+Config cfg = { 18, 3, 150, 500, 5 };
+
+int levelForMeters(int meters) {
+    int best = CELL_LEVEL_MIN;
+    for (int l = CELL_LEVEL_MIN; l <= CELL_LEVEL_MAX; l++) {
+        if (fabs(sixcell_cell_size_m(l) - meters) < fabs(sixcell_cell_size_m(best) - meters)) best = l;
+    }
+    return best;
+}
+
+void loadConfig() {
+    if (!sdReady || !SD.exists("/config.txt")) return;
+    File f = SD.open("/config.txt", FILE_READ);
+    if (!f) return;
+    while (f.available()) {
+        String line = f.readStringUntil('\n');
+        line.trim();
+        int eq = line.indexOf('=');
+        if (eq < 0) continue;
+        String key = line.substring(0, eq);
+        int val = line.substring(eq + 1).toInt();
+        if (key == "cellLevel") cfg.cellLevel = constrain(val, CELL_LEVEL_MIN, CELL_LEVEL_MAX);
+        else if (key == "gridSize") cfg.cellLevel = levelForMeters(val);  // v0.5 config
+        else if (key == "followGrids") cfg.followGrids = constrain(val, 2, 20);
+        else if (key == "maxDevices") cfg.maxDevices = constrain(val, 50, 500);
+        else if (key == "channelHopMs") cfg.channelHopMs = constrain(val, 100, 5000);
+        else if (key == "bleScanInterval") cfg.bleScanInterval = constrain(val, 2, 30);
+    }
+    f.close();
+    Serial.printf("Config loaded: cell=L%d (~%.0fm) follow=%d maxDev=%d chHop=%dms ble=%ds\n",
+                  cfg.cellLevel, sixcell_cell_size_m(cfg.cellLevel), cfg.followGrids, cfg.maxDevices, cfg.channelHopMs, cfg.bleScanInterval);
+}
+
+void saveConfig() {
+    if (!sdReady) return;
+    File f = SD.open("/config.txt", FILE_WRITE);
+    if (!f) return;
+    f.printf("cellLevel=%d\n", cfg.cellLevel);
+    f.printf("followGrids=%d\n", cfg.followGrids);
+    f.printf("maxDevices=%d\n", cfg.maxDevices);
+    f.printf("channelHopMs=%d\n", cfg.channelHopMs);
+    f.printf("bleScanInterval=%d\n", cfg.bleScanInterval);
+    f.close();
+}

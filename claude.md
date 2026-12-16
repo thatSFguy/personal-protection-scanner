@@ -38,11 +38,20 @@ A revamp is in progress; see "Revamp plan" below.
 - BLE: NimBLE active scan every few seconds
 - Each device counts the places it was seen in: a cell counts as a new place only if it is not the same as, or next to, a place already counted (SixCell 3x3 neighbors), so jitter across a cell edge never counts. When the count reaches `followGrids`, a following alert fires. Places end up at least 2 cells apart (about 60 m at level 18).
 - Screens: Scan, Whitelist, Flag, Config, plus a full-screen alert with Monitor and Dismiss buttons
-- All code is in one file, `src/main.cpp`
+- Code layout (`src/`):
+  - `main.cpp`: setup and loop only
+  - `config`: settings and `/config.txt`
+  - `storage`: SD card and the `/devices.jsonl` log
+  - `lists`: whitelist and flag list
+  - `position`: GPS and the current SixCell cell
+  - `scanner`: WiFi sniffer, channel hopping and BLE scans
+  - `tracker`: device table and place counting
+  - `alerts`: alert checks and actions
+  - `ui`: display and touch (still the v0.5 portrait screens, to be replaced)
 
 ## Revamp plan
 
-0. Git baseline (done), docs cleanup, split `main.cpp` into modules
+0. Git baseline, docs cleanup, module split (done)
 1. Workflow (done): see `docs/ui-workflow.md`
 2. Replace GARSplus with SixCell (done)
    - Add signature alerts (known surveillance OUIs and names, as in SquachWatch-CYD, SignalSweep and flock-you) and a dwell-time score (as in Pigtail)

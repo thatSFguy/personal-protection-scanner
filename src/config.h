@@ -1,0 +1,22 @@
+#pragma once
+#include <Arduino.h>
+
+#define FW_VERSION "v0.6-dev"
+
+// --- Configuration (saved to /config.txt on SD) ---
+struct Config {
+    int cellLevel;       // SixCell (S2) level for places, 10-24 (18 is about 35 m)
+    int followGrids;     // Number of distinct places to trigger following alert
+    int maxDevices;      // Max tracked devices in memory
+    int channelHopMs;    // Channel hop interval in ms
+    int bleScanInterval; // Seconds between BLE scans
+};
+extern Config cfg;
+
+const int CELL_LEVEL_MIN = 10;
+const int CELL_LEVEL_MAX = 24;
+
+// Level whose average cell edge is closest to `meters` (for v0.5 gridSize configs)
+int levelForMeters(int meters);
+void loadConfig();
+void saveConfig();

@@ -1,0 +1,16 @@
+#pragma once
+#include <Arduino.h>
+#include <SixCell.h>
+
+extern bool sdReady;
+
+// Mount the SD card and open /devices.jsonl. Returns sdReady.
+bool storageBegin();
+bool storageLogOpen();
+
+// Append one sighting to /devices.jsonl (cell 0 = no GPS fix)
+void logDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel,
+               double lat, double lon, sixcell_id_t cell);
+
+// Delete and reopen /devices.jsonl
+void clearLog();
