@@ -1,23 +1,46 @@
-# Builds the desktop app for Windows, macOS and Linux and attaches the installers to a draft
-# GitHub release. Run it by pushing a tag like app-v0.1.0.
+# Builds the desktop app and attaches the installers to a draft GitHub release named after the
+# app version (app-v0.1.0). A tag like app-v0.1.0 builds all three systems; "Run workflow" on
+# GitHub (or `gh workflow run app.yml -f platform=windows`) builds just one.
 name: Desktop app
 
 on:
   push:
     tags: ["app-v*"]
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Which installers to build
+        type: choice
+        options: [all, windows, macos, linux]
+        default: all
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - id: pick
+        env:
+          WANT: ${{ inputs.platform || 'all' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          all_ = {
+              "linux": {"platform": "ubuntu-22.04", "args": ""},
+              "windows": {"platform": "windows-latest", "args": ""},
+              "macos": {"platform": "macos-latest", "args": "--target universal-apple-darwin"},
+          }
+          want = os.environ["WANT"]
+          pick = list(all_.values()) if want == "all" else [all_[want]]
+          print("matrix=" + json.dumps({"include": pick}))
+          PY
+
   build:
+    needs: plan
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - platform: ubuntu-22.04
-            args: ""
-          - platform: windows-latest
-            args: ""
-          - platform: macos-latest
-            args: "--target universal-apple-darwin"
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ${{ matrix.platform }}
     permissions:
       contents: write
@@ -47,8 +70,8 @@ jobs:
         with:
           projectPath: app
           tauriScript: cargo tauri
-          tagName: ${{ github.ref_name }}
-          releaseName: "Protection Scanner ${{ github.ref_name }}"
+          tagName: app-v__VERSION__
+          releaseName: "Protection Scanner app v__VERSION__"
           releaseBody: "Desktop app. Unsigned: on macOS right-click > Open the first time; on Windows choose More info > Run anyway."
           releaseDraft: true
           args: ${{ matrix.args }}
