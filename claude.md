@@ -96,3 +96,6 @@ For educational and personal security use. Follow local laws on radio monitoring
 - Rust modules: serial.rs (ls/cat/clearlog/version/put), db.rs (SQLite record: sightings deduped by SHA-256 of the line, device_meta tags/notes, lists), flash.rs (espflash; merged image at 0x0 or app image at 0x10000), tiles.rs (tiles:// protocol, OSM cache 30 days, offline switch), watch.rs (plug-in events).
 - Bundled firmware: `python3 app/tools/bundle_firmware.py` writes app/src-tauri/firmware/protection-scanner-<FW_VERSION>.bin (gitignored; CI builds it). Test the flasher without the UI: `cargo run --example flash -- <port> <image>`.
 - Tests: `cargo test` in app/src-tauri. The UI can be tested headless with a mocked `window.__TAURI__`.
+
+## Releasing a new version
+- **Remind the user first:** before bumping the version or starting a release build (an `app-v*` tag or the app workflow), ask them to download a fresh `oui.csv` from https://standards-oui.ieee.org/oui/oui.csv in a browser (the server refuses scripts; don't try to fetch it) and put it in the scratchpad or the repo folder. Then run `python3 docs/tools/make_vendors.py <path/to/oui.csv>` (it also fetches the latest Bluetooth SIG lists) and commit `docs/vendors.js` before building. Don't commit `oui.csv` itself.
