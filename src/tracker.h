@@ -36,7 +36,9 @@ const uint8_t SCORE_WATCH = 40;
 extern std::map<String, DeviceInfo> latestDevices;
 
 // Record one sighting: update the device, count places, score, log, check alerts
-void processDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel, int sig);
+// company / service: BLE company ID and first 16-bit service UUID, -1 if none (logged only)
+void processDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel, int sig,
+                   int company = -1, int service = -1);
 
 int placeCount(const String& mac);
 

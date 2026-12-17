@@ -177,7 +177,7 @@ The screen turns off after a minute without a touch (**Sleep after** in Settings
 
 | File | Contents |
 |---|---|
-| `devices.jsonl` | one line per sighting when a device enters a new cell: `{"mac","name","rssi","type","channel","lat","lon","cell","sig","ts","utc"}` |
+| `devices.jsonl` | one line per sighting when a device enters a new cell: `{"mac","name","rssi","type","channel","lat","lon","cell","sig","ts","utc"}`, plus `co` (Bluetooth company ID) and `svc` (first 16-bit service UUID) for Bluetooth devices that send them |
 | `config.txt` | the settings above, plus `followSpreadM` (how far apart places must be for a following alert, default 1500), `cellLevel` (S2 level for the log, default 18 ≈ 35 m) and `maxDevices` |
 | `whitelist.txt` | ignored MACs |
 | `flagged.txt` | MAC and name prefixes that always alert (created with camera vendor defaults) |
@@ -199,7 +199,10 @@ It shows:
 - totals: sightings, devices, trackers, flagged devices, devices that would raise a following alert
 - a sortable device table scored the same way as on the scanner (places, time near you, tracker signature), with filters
 - a map of your route, your safe places, and where the selected device was seen, with its places circled
+- the **maker** of each device where it can be told: from the Bluetooth company ID or service UUID (works even for random addresses, so an unnamed Garmin watch shows as Garmin), or from the MAC prefix for fixed addresses
 - downloads: the log itself, the table as CSV, and sightings as GeoJSON or KML for Google Earth, QGIS or geojson.io
+
+Maker names come from `docs/vendors.js`, which you build once with `python3 docs/tools/make_vendors.py`. It downloads the Bluetooth SIG company and service lists. For MAC prefixes, also download `oui.csv` from the IEEE in a browser (https://standards-oui.ieee.org/oui/oui.csv; the server refuses scripts) and pass its path to the script. The file isn't committed: the SIG list has no license file. Without it the viewer shows company IDs as numbers.
 
 Your files are never uploaded. The map has an optional **Street map** switch (off by default) that loads OpenStreetMap tiles; turning it on lets OpenStreetMap see the area you are viewing.
 

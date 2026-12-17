@@ -137,8 +137,12 @@ static void processBleResults() {
         }
         std::string mfr = dev.haveManufacturerData() ? dev.getManufacturerData() : std::string();
         int sig = matchBleSignature(mfr, uuids, nUuids);
+        // Bluetooth SIG company ID (first two bytes of manufacturer data, little-endian) and the
+        // first 16-bit service UUID: logged so the viewer can name the maker even for random addresses
+        int company = mfr.size() >= 2 ? ((uint8_t)mfr[0] | ((uint8_t)mfr[1] << 8)) : -1;
+        int service = nUuids > 0 ? uuids[0] : -1;
 
-        processDevice(mac, name, rssi, true, 0, sig);
+        processDevice(mac, name, rssi, true, 0, sig, company, service);
     }
 }
 

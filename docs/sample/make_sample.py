@@ -57,13 +57,14 @@ fixed(CAFE, 9, "wifi", ["CafeGuest", "CafeStaff", "Square-POS", "xfinitywifi", "
 fixed(STORE, 8, "wifi", ["StoreWiFi", "Store-IoT", "HP-Print-3F", ""])
 fixed(PARK, 3, "wifi", ["ParkWiFi", ""])
 fixed(CAFE, 1, "ble", [""], rng=40, sig="tile")          # a Tile left at the cafe
+devices[-1]["svc"] = 0xFEED
 fixed(HOME, 3, "ble", ["", "Galaxy Buds", ""], rng=40)
 # A camera with a vendor prefix that is in flagged.txt by default
 devices.append(dict(mac=mac("c0:56:e3"), name="HIK-CAM-0291", type="wifi", pos=offset(STORE, 30, -40), range=70, sig="", ch=6))
-# Your own phone and watch: with you everywhere (the kind of thing to Ignore)
-devices.append(dict(mac=mac(random_ble=True), name="My Watch", type="ble", pos=None, range=0, sig="", ch=0, own=True))
+# Your own watch (a Garmin, by its Bluetooth company ID): with you everywhere, the kind of thing to Ignore
+devices.append(dict(mac=mac(random_ble=True), name="", type="ble", pos=None, range=0, sig="", ch=0, own=True, co=0x0087))
 # An AirTag-style tracker that follows you from home to the cafe and store
-tracker = dict(mac=mac(random_ble=True), name="", type="ble", pos=None, range=0, sig="findmy", ch=0, follow=True)
+tracker = dict(mac=mac(random_ble=True), name="", type="ble", pos=None, range=0, sig="findmy", ch=0, follow=True, co=0x004C)
 devices.append(tracker)
 
 
@@ -105,10 +106,13 @@ for start, stops, with_tracker in sessions:
                 continue
             last_cell[d["mac"]] = cell
             rssi = -45 - random.randint(0, 40) if d["pos"] is None else int(-40 - dist(p, d["pos"]) * 0.6 - random.randint(0, 8))
-            lines.append(json.dumps({
+            rec = {
                 "mac": d["mac"], "name": d["name"], "rssi": rssi, "type": d["type"],
                 "channel": d["ch"], "lat": round(p[0], 6), "lon": round(p[1], 6),
-                "cell": cell, "sig": d["sig"], "ts": ts, "utc": start + ts}, separators=(",", ":")))
+                "cell": cell, "sig": d["sig"], "ts": ts, "utc": start + ts}
+            if "co" in d: rec["co"] = d["co"]
+            if "svc" in d: rec["svc"] = d["svc"]
+            lines.append(json.dumps(rec, separators=(",", ":")))
 
 with open(os.path.join(OUT, "devices.jsonl"), "w") as f:
     f.write("\n".join(lines) + "\n")

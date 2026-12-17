@@ -89,7 +89,8 @@ static void countPlace(DeviceInfo& d, uint16_t place) {
     if ((int)d.placeIds.size() > cfg.followGrids * 3) d.placeIds.erase(d.placeIds.begin());
 }
 
-void processDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel, int sig) {
+void processDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel, int sig,
+                   int company, int service) {
     unsigned long now = millis();
     auto it = latestDevices.find(mac);
     if (it == latestDevices.end()) {
@@ -131,7 +132,7 @@ void processDevice(const String& mac, const String& name, int rssi, bool isBLE, 
     if (logIt == loggedCells.end() || logIt->second != cell) {
         loggedCells[mac] = cell;
         const Signature* s = signatureById(d.sig);
-        logDevice(mac, name, rssi, isBLE, channel, curLat(), curLon(), cell, s ? s->key : "");
+        logDevice(mac, name, rssi, isBLE, channel, curLat(), curLon(), cell, s ? s->key : "", company, service);
     }
 
     checkAlerts(d);

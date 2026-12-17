@@ -6,7 +6,7 @@
 <title>Protection Scanner – Log Viewer</title>
 <!-- Everything runs in this page; your files are never uploaded. The only thing it can load from the
      internet is OpenStreetMap street tiles, and only after you turn on "Street map". -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self'">
 <style>
   :root {
     color-scheme: dark;
@@ -16,159 +16,188 @@
     --watch: #e0a526; --high: #e5484d;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  header { padding: 20px 24px 8px; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  h2 { font-size: 15px; margin: 0 0 10px; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+         display: flex; flex-direction: column; overflow: hidden; }
+  h1 { font-size: 17px; margin: 0; white-space: nowrap; }
+  h2 { font-size: 14px; margin: 0; }
   .muted { color: var(--muted); }
-  main { padding: 8px 24px 40px; display: grid; gap: 16px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
-  #drop { border: 2px dashed var(--line); border-radius: 10px; padding: 22px; text-align: center; cursor: pointer; }
-  #drop.over { border-color: var(--s1); background: #1b2633; }
-  #drop strong { display: block; font-size: 16px; margin-bottom: 4px; }
-  button, select, input { font: inherit; color: var(--text); background: var(--surface2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; }
-  button { cursor: pointer; }
-  button:hover { border-color: var(--muted); }
+  button, select, input { font: inherit; color: var(--text); background: var(--surface2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; }
+  button { cursor: pointer; white-space: nowrap; }
+  button:hover:not(:disabled) { border-color: var(--muted); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: #1d3a5c; border-color: #2c5785; }
   button:focus-visible, select:focus-visible, input:focus-visible, tr:focus-visible { outline: 2px solid var(--s1); outline-offset: 1px; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
-  #files { margin-top: 10px; }
-  .chip { background: var(--surface2); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
-  #tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-  .tile .v { font-size: 26px; font-weight: 650; }
-  .tile .l { color: var(--muted); font-size: 12px; }
-  #work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  #mapgrid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 16px; align-items: start; }
-  @media (max-width: 900px) { #mapgrid { grid-template-columns: 1fr; } }
-  .tablewrap { max-height: 440px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+
+  /* Top bar */
+  #top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  #top .status { flex: 1 1 260px; min-width: 0; font-size: 12px; color: var(--muted); }
+  #top .status div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #files { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { background: var(--surface2); border-radius: 999px; padding: 1px 8px; font-size: 11px; color: var(--muted); }
+
+  /* Summary strip */
+  #tiles { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 8px 16px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  #tiles .tile b { color: var(--text); font-size: 16px; margin-right: 5px; font-weight: 650; }
+
+  /* Work area fills the window */
+  #work { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; padding: 12px 16px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-height: 0; }
+  #devices { display: flex; flex-direction: column; gap: 8px; }
+  #right { display: grid; grid-template-rows: minmax(0, 1fr) minmax(120px, 34%); gap: 12px; min-height: 0; }
+  #mapcard { display: flex; flex-direction: column; gap: 6px; }
+  #detail { overflow: auto; }
+  .tablewrap { flex: 1; min-height: 0; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-  th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid #262626; white-space: nowrap; }
-  th { position: sticky; top: 0; background: var(--surface2); font-weight: 600; cursor: pointer; user-select: none; font-size: 12px; }
+  th, td { padding: 5px 6px; text-align: left; border-bottom: 1px solid #262626; white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--surface2); font-weight: 600; cursor: pointer; user-select: none; font-size: 12px; z-index: 1; }
   th.num, td.num { text-align: right; }
   tbody tr { cursor: pointer; }
   tbody tr:hover { background: #202020; }
   tbody tr.sel { background: #1b2633; }
-  td.name { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+  td.name { max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
   .badge { display: inline-block; min-width: 54px; padding: 1px 7px; border-radius: 4px; font-size: 12px; font-weight: 600; }
   .b-high { background: var(--high); color: #fff; }
   .b-watch { background: var(--watch); color: #111; }
   .b-low { background: var(--surface2); color: var(--muted); }
   .tag { font-size: 11px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); margin-left: 4px; }
-  #mapwrap { position: relative; }
-  canvas#map { width: 100%; height: 520px; display: block; background: #141414; border-radius: 8px; border: 1px solid var(--line); cursor: grab; touch-action: none; }
-  #tip { position: absolute; pointer-events: none; background: #000d; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; display: none; white-space: nowrap; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  #mapwrap { position: relative; flex: 1; min-height: 0; }
+  canvas#map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #141414; border-radius: 8px; border: 1px solid var(--line); cursor: grab; touch-action: none; }
+  #tip { position: absolute; pointer-events: none; background: #000d; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; display: none; white-space: nowrap; z-index: 2; }
+  #attr { position: absolute; right: 6px; bottom: 4px; font-size: 11px; background: #000a; padding: 1px 6px; border-radius: 4px; z-index: 2; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
   .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--c); }
   .legend .line::before { width: 16px; height: 3px; border-radius: 2px; vertical-align: 3px; }
   .legend .ring::before { background: none; border: 2px solid var(--c); width: 8px; height: 8px; }
   .legend .dash::before { background: none; border: 2px dashed var(--c); width: 8px; height: 8px; }
-  #detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 10px 0; }
+  #detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 8px 0; }
   #detail dt { color: var(--muted); }
   #detail dd { margin: 0; }
   .hidden { display: none !important; }
-  details summary { cursor: pointer; color: var(--muted); }
-  label.inline { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
-  input[type=number] { width: 72px; }
-  input[type=search] { width: 200px; }
-  .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  label.inline { display: inline-flex; gap: 5px; align-items: center; color: var(--muted); white-space: nowrap; }
+  input[type=number] { width: 66px; }
+  input[type=search] { width: 190px; }
+  .note { font-size: 12px; color: var(--muted); }
+
+  /* Before a log is loaded */
+  #welcome { flex: 1; display: grid; place-items: center; padding: 24px; overflow: auto; }
+  #drop { max-width: 640px; width: 100%; border: 2px dashed var(--line); border-radius: 12px; padding: 36px 28px; text-align: center; cursor: pointer; background: var(--surface); }
+  #drop strong { display: block; font-size: 18px; margin-bottom: 6px; }
+  #drop p { margin: 10px 0 0; }
+  body.dragging #drop, body.dragging #work { outline: 2px dashed var(--s1); outline-offset: -6px; }
+
+  /* Narrow screens: stack and scroll the page */
+  @media (max-width: 980px) {
+    body { overflow: auto; display: block; }
+    #work { grid-template-columns: 1fr; }
+    .tablewrap { max-height: 60vh; }
+    #right { grid-template-rows: auto auto; }
+    #mapwrap { height: 60vh; flex: none; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>Protection Scanner – Log Viewer</h1>
-  <div class="muted">Open the files from the scanner's microSD card to see which devices showed up in more than one place.
-  Everything happens in this page: your files are never uploaded. The street map is off until you turn it on.</div>
+<header id="top">
+  <h1>Protection Scanner · Log Viewer</h1>
+  <div class="row">
+    <button id="openFiles" type="button" class="primary">Open files…</button>
+    <button id="usbCopy" type="button" title="Copy devices.jsonl, zones, ignore and flag lists from the scanner over its USB cable (Chrome or Edge)">Copy from scanner (USB)</button>
+    <button id="usbClear" type="button" disabled title="Delete devices.jsonl on the scanner. Settings, lists and safe places are kept.">Clear log on scanner</button>
+    <button id="sample" type="button">Sample</button>
+  </div>
+  <div class="status">
+    <div id="usbStatus">Files never leave this page. Copy from scanner needs Chrome or Edge.</div>
+    <div id="status"></div>
+  </div>
+  <div id="files"></div>
+  <input id="picker" type="file" multiple accept=".jsonl,.json,.txt,.log" class="hidden">
 </header>
-<main>
-  <section class="card">
-    <div id="drop" tabindex="0" role="button" aria-label="Open log files">
-      <strong>Drop files here, or click to choose</strong>
-      <span class="muted"><span class="mono">devices.jsonl</span> (required), plus <span class="mono">zones.txt</span>, <span class="mono">whitelist.txt</span> and <span class="mono">flagged.txt</span> if you have them</span>
-    </div>
-    <input id="picker" type="file" multiple accept=".jsonl,.json,.txt,.log" class="hidden">
-    <div class="row" id="usbrow" style="margin-top:12px">
-      <button id="usbCopy" type="button">Copy from scanner (USB)</button>
-      <button id="usbClear" type="button" disabled>Clear log on scanner</button>
-      <span class="muted" id="usbStatus">Plug the scanner into this computer, then copy its files without taking out the SD card (Chrome or Edge).</span>
-    </div>
-    <div class="row" id="files"><button id="sample" type="button">Try the sample log</button><span class="muted" id="status"></span></div>
-  </section>
 
-  <section id="results" class="hidden">
-    <div id="tiles"></div>
-  </section>
+<div id="welcome">
+  <div id="drop" tabindex="0" role="button" aria-label="Open log files">
+    <strong>Drop the scanner's files here, or click to choose</strong>
+    <span class="muted"><span class="mono">devices.jsonl</span> (required), plus <span class="mono">zones.txt</span>, <span class="mono">whitelist.txt</span> and <span class="mono">flagged.txt</span> if you have them</span>
+    <p class="muted">Or plug the scanner in and use <b>Copy from scanner (USB)</b> above, so the SD card can stay in the case.<br>
+    Everything happens in this page: your files are never uploaded. The street map is off until you turn it on.</p>
+  </div>
+</div>
 
-  <section id="work" class="hidden">
-    <div class="card">
+<div id="results" class="hidden"><div id="tiles"></div></div>
+
+<main id="work" class="hidden">
+  <section id="devices" class="card">
+    <div class="row">
       <h2>Devices</h2>
-      <div class="row">
-        <input id="q" type="search" placeholder="Search MAC or name" aria-label="Search MAC or name">
-        <select id="ftype" aria-label="Type"><option value="">WiFi + BLE</option><option value="wifi">WiFi</option><option value="ble">BLE</option></select>
-        <label class="inline"><input id="ftrack" type="checkbox"> Trackers only</label>
-        <label class="inline"><input id="fmulti" type="checkbox" checked> Score 40+</label>
-        <label class="inline"><input id="fign" type="checkbox" checked> Hide ignored</label>
-        <span class="muted" id="count"></span>
-      </div>
-      <details style="margin-top:10px">
-        <summary>Scoring settings (same meaning as on the device)</summary>
-        <div class="row" style="margin-top:8px">
-          <label class="inline">Place every <input id="spacing" type="number" min="50" max="2000" step="50" value="200"> m</label>
-          <label class="inline">Alert places <input id="alertPlaces" type="number" min="2" max="20" value="3"></label>
-          <label class="inline">Tracker min <input id="dwellMin" type="number" min="1" max="120" value="10"></label>
-          <label class="inline">Follow spread <input id="spreadKm" type="number" min="0.3" max="50" step="0.1" value="1.5"> km</label>
-        </div>
-        <div class="note">A device counts as <b>following</b> when it was seen in at least <i>Alert places</i> places, those places are at least <i>Follow spread</i> apart (so a router you drive past on one street doesn't count), and it was near you for at least <i>Tracker min</i> minutes (so a car beside you at a light doesn't count). The places part of the score scales with the spread. Sightings inside a safe place from <span class="mono">zones.txt</span> don't count as places. Time near you comes from the first and last sighting in each power-up, so it is an estimate: the scanner only logs a device again when you move to a new cell.</div>
-      </details>
-      <div class="tablewrap">
-        <table>
-          <thead><tr>
-            <th data-k="score" class="num">Score</th>
-            <th data-k="mac">MAC</th>
-            <th data-k="name">Name</th>
-            <th data-k="type">Type</th>
-            <th data-k="places" class="num">Places</th>
-            <th data-k="spanKm" class="num">Spread</th>
-            <th data-k="nearMin" class="num">Near you</th>
-            <th data-k="sessions" class="num">Days</th>
-            <th data-k="count" class="num">Sightings</th>
-            <th data-k="maxRssi" class="num">Best RSSI</th>
-          </tr></thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
-      <div class="row" style="margin-top:10px">
-        <button id="csv" type="button">Download table (CSV)</button>
-        <button id="geojson" type="button">Download shown devices (GeoJSON)</button>
-        <button id="kml" type="button">Download shown devices (KML)</button>
-        <button id="rawlog" type="button">Download the log (devices.jsonl)</button>
-      </div>
+      <input id="q" type="search" placeholder="Search" aria-label="Search MAC, name or maker">
+      <select id="ftype" aria-label="Type"><option value="">WiFi + BLE</option><option value="wifi">WiFi</option><option value="ble">BLE</option></select>
+      <label class="inline"><input id="ftrack" type="checkbox"> Trackers</label>
+      <label class="inline"><input id="fmulti" type="checkbox" checked> Score 40+</label>
+      <label class="inline"><input id="fign" type="checkbox" checked> Hide ignored</label>
+      <span class="muted" id="count"></span>
     </div>
+    <details>
+      <summary>Scoring settings (same meaning as on the scanner)</summary>
+      <div class="row" style="margin-top:6px">
+        <label class="inline">Place every <input id="spacing" type="number" min="50" max="2000" step="50" value="200"> m</label>
+        <label class="inline">Alert places <input id="alertPlaces" type="number" min="2" max="20" value="3"></label>
+        <label class="inline">Tracker min <input id="dwellMin" type="number" min="1" max="120" value="10"></label>
+        <label class="inline">Follow spread <input id="spreadKm" type="number" min="0.3" max="50" step="0.1" value="1.5"> km</label>
+      </div>
+      <div class="note" style="margin-top:6px">A device counts as <b>following</b> when it was seen in at least <i>Alert places</i> places, those places are at least <i>Follow spread</i> apart (so a router you drive past on one street doesn't count), and it was near you for at least <i>Tracker min</i> minutes (so a car beside you at a light doesn't count). The places part of the score scales with the spread. Sightings inside a safe place from <span class="mono">zones.txt</span> don't count as places. Time near you comes from the first and last sighting in each power-up, so it is an estimate.</div>
+    </details>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th data-k="score" class="num">Score</th>
+          <th data-k="mac">MAC</th>
+          <th data-k="name">Name</th>
+          <th data-k="type">Type</th>
+          <th data-k="places" class="num">Places</th>
+          <th data-k="spanKm" class="num">Spread</th>
+          <th data-k="nearMin" class="num" title="Time near you">Near</th>
+          <th data-k="count" class="num" title="Sightings">Seen</th>
+          <th data-k="maxRssi" class="num" title="Best signal strength, dBm">RSSI</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="row">
+      <span class="muted" style="font-size:12px">Download:</span>
+      <button id="rawlog" type="button" title="The log itself, devices.jsonl">Log</button>
+      <button id="csv" type="button" title="This table as CSV">Table (CSV)</button>
+      <button id="geojson" type="button" title="Sightings of the shown or selected devices, for geojson.io or QGIS">GeoJSON</button>
+      <button id="kml" type="button" title="Sightings of the shown or selected devices, for Google Earth">KML</button>
+    </div>
+  </section>
 
-    <div class="card">
-      <div class="row" style="justify-content:space-between"><h2 id="mapTitle" style="margin:0">Map</h2>
-        <label class="inline"><input id="streets" type="checkbox"> Street map</label></div>
-      <div class="note" id="streetNote" style="margin:4px 0 8px">Off: only your track and sightings are drawn, and nothing is loaded from the internet. On: street tiles come from OpenStreetMap, which then sees the area you're viewing and your IP address.</div>
-      <div id="mapgrid"><div>
+  <div id="right">
+    <section id="mapcard" class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2 id="mapTitle">Map</h2>
+        <label class="inline" title="Loads street tiles from OpenStreetMap, which then sees the area you're viewing and your IP address. Off: nothing is loaded from the internet."><input id="streets" type="checkbox"> Street map (OpenStreetMap)</label>
+      </div>
       <div id="mapwrap">
         <canvas id="map" aria-label="Map of your track and the selected device's sightings"></canvas>
         <div id="tip"></div>
-        <div id="attr" class="hidden" style="position:absolute;right:6px;bottom:4px;font-size:11px;background:#000a;padding:1px 6px;border-radius:4px">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--text)">OpenStreetMap</a> contributors</div>
+        <div id="attr" class="hidden">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--text)">OpenStreetMap</a> contributors</div>
       </div>
       <div class="legend">
         <span class="line" style="--c:var(--track)">Your track</span>
         <span style="--c:var(--s2)">Selected device</span>
         <span class="ring" style="--c:var(--s1)">Its places</span>
         <span class="dash" style="--c:var(--s3)">Safe places</span>
+        <span style="--c:transparent;margin-left:auto">Scroll to zoom · drag to pan · double-click to fit</span>
       </div>
-      <div class="note">Scroll to zoom, drag to pan, double-click to fit. Click a device in the table to show where it was seen. The GeoJSON and KML downloads open in Google Earth, QGIS or geojson.io.</div>
-      </div>
-      <div id="detail"><p class="muted" style="margin-top:0">Click a device in the table to see where it was seen.</p></div>
-      </div>
-    </div>
-  </section>
+    </section>
+    <section id="detail" class="card"><p class="muted" style="margin:0">Click a device in the table to see where it was seen.</p></section>
+  </div>
 </main>
 
+<!-- Maker names; generated locally by docs/tools/make_vendors.py (optional) -->
+<script src="vendors.js"></script>
 <script>
 "use strict";
 // ---- Signatures (keys match src/signatures.cpp) ----
@@ -187,9 +216,16 @@ const state = { rows: [], devices: [], zones: [], ignored: new Set(), flagged: [
 const drop = $("drop"), picker = $("picker");
 drop.addEventListener("click", () => picker.click());
 drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); picker.click(); } });
-drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
-drop.addEventListener("dragleave", () => drop.classList.remove("over"));
-drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); readFiles(e.dataTransfer.files); });
+$("openFiles").addEventListener("click", () => picker.click());
+// Files can be dropped anywhere on the page
+let dragDepth = 0;
+window.addEventListener("dragenter", (e) => { e.preventDefault(); dragDepth++; document.body.classList.add("dragging"); });
+window.addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; document.body.classList.remove("dragging"); } });
+window.addEventListener("dragover", (e) => e.preventDefault());
+window.addEventListener("drop", (e) => {
+  e.preventDefault(); dragDepth = 0; document.body.classList.remove("dragging");
+  if (e.dataTransfer?.files?.length) readFiles(e.dataTransfer.files);
+});
 picker.addEventListener("change", () => readFiles(picker.files));
 
 async function readFiles(list) {
@@ -349,6 +385,7 @@ function parseLog(text) {
       type: r.type === "ble" ? "ble" : "wifi", channel: Number(r.channel) || 0,
       lat, lon, hasPos: Number.isFinite(lat) && Number.isFinite(lon) && !(lat === 0 && lon === 0),
       cell: String(r.cell ?? ""), sig: String(r.sig ?? ""), ts, utc: Number(r.utc) || 0, session,
+      co: Number.isInteger(r.co) ? r.co : -1, svc: Number.isInteger(r.svc) ? r.svc : -1,
     });
   }
   return { rows, bad, sessions: rows.length ? session + 1 : 0 };
@@ -393,13 +430,15 @@ function analyze() {
     let d = byMac.get(r.mac);
     if (!d) {
       d = { mac: r.mac, name: "", names: new Set(), type: r.type, sig: "", rows: [], places: 0, placeList: [],
-            sessions: 0, nearMin: 0, count: 0, maxRssi: -999, first: 0, last: 0, inZone: 0 };
+            sessions: 0, nearMin: 0, count: 0, maxRssi: -999, first: 0, last: 0, inZone: 0, co: -1, svc: -1 };
       byMac.set(r.mac, d);
     }
     d.rows.push(r);
     d.count++;
     if (r.name) { d.name = r.name; d.names.add(r.name); }
     if (r.sig) d.sig = r.sig;
+    if (r.co >= 0) d.co = r.co;
+    if (r.svc >= 0) d.svc = r.svc;
     d.maxRssi = Math.max(d.maxRssi, r.rssi);
     if (r.utc) { d.first = d.first ? Math.min(d.first, r.utc) : r.utc; d.last = Math.max(d.last, r.utc); }
   }
@@ -429,10 +468,31 @@ function analyze() {
                          + 25 * Math.min(d.nearMin, dwellMin) / dwellMin
                          + (sig ? sig.points : 0));
     d.ignored = state.ignored.has(d.mac);
+    d.maker = makerOf(d);
     d.flagged = flagged.some((f) => d.mac.startsWith(f) || [...d.names].some((n) => n.toLowerCase().startsWith(f)));
     if (d.flagged) d.score = Math.max(d.score, SCORE_HIGH);
   }
   state.devices = [...byMac.values()];
+}
+
+// ---- Maker lookup ----
+// Bluetooth company ID and service UUID name the maker even for random addresses. The MAC
+// prefix (OUI) only means something for fixed addresses: not locally administered ones, and for
+// Bluetooth only when the top two bits are 00 (random addresses set them).
+const VEND = window.VENDORS || { co: {}, svc: {}, oui: {} };
+const hex4 = (n) => "0x" + n.toString(16).toUpperCase().padStart(4, "0");
+function makerOf(d) {
+  if (d.co >= 0) return { name: VEND.co[d.co] || `company ${hex4(d.co)}`, how: `Bluetooth company ID ${hex4(d.co)}` };
+  if (d.svc >= 0 && VEND.svc[d.svc]) return { name: VEND.svc[d.svc], how: `Bluetooth service ${hex4(d.svc)}` };
+  const first = parseInt(d.mac.slice(0, 2), 16);
+  const local = (first & 0x02) !== 0;
+  const randomBle = d.type === "ble" && (first & 0xC0) !== 0;
+  if (!local && !randomBle) {
+    const o = VEND.oui[d.mac.replace(/:/g, "").slice(0, 6)];
+    if (o) return { name: o, how: "MAC prefix (IEEE)" };
+  }
+  if (local || randomBle) return { name: "", how: "random address: no maker in the MAC" };
+  return { name: "", how: Object.keys(VEND.oui).length ? "prefix not in the IEEE list" : "MAC prefix list not loaded (see docs/tools/make_vendors.py)" };
 }
 
 // ---- Load everything ----
@@ -469,6 +529,7 @@ function load() {
   }
   setStatus(parsed.bad ? `${parsed.bad} line(s) could not be read and were skipped.` : "");
   analyze();
+  $("welcome").classList.add("hidden");
   $("results").classList.remove("hidden");
   $("work").classList.remove("hidden");
   renderTiles();
@@ -487,30 +548,24 @@ function renderTiles() {
   const utcs = state.rows.map((r) => r.utc).filter(Boolean);
   const range = utcs.length ? `${fmtTime(Math.min(...utcs))} – ${fmtTime(Math.max(...utcs))}` : "No GPS time in this log";
   const tiles = [
-    [state.rows.length.toLocaleString(), "Sightings"],
-    [ds.length.toLocaleString(), `Devices (${ds.filter((d) => d.type === "wifi").length} WiFi, ${ds.filter((d) => d.type === "ble").length} BLE)`],
-    [ds.filter((d) => !d.ignored && d.following).length, "Following you (would alert)"],
-    [ds.filter((d) => SIGS[d.sig]?.strong).length, "Tracker signatures (Find My, Tile)"],
-    [ds.filter((d) => d.flagged).length, "Flagged devices seen"],
-    [state.sessionCount, "Power-ups in the log"],
+    [state.rows.length.toLocaleString(), "sightings"],
+    [ds.length.toLocaleString(), `devices (${ds.filter((d) => d.type === "wifi").length} WiFi, ${ds.filter((d) => d.type === "ble").length} BLE)`],
+    [ds.filter((d) => !d.ignored && d.following).length, "following you"],
+    [ds.filter((d) => SIGS[d.sig]?.strong).length, "trackers (Find My, Tile)"],
+    [ds.filter((d) => d.flagged).length, "flagged"],
+    [state.sessionCount, "power-ups"],
   ];
+  tiles.push([range, "", true]);
   const box = $("tiles");
   box.replaceChildren();
   for (const [v, l] of tiles) {
-    const t = document.createElement("div");
+    const t = document.createElement("span");
     t.className = "tile";
-    const a = document.createElement("div"); a.className = "v"; a.textContent = v;
-    const b = document.createElement("div"); b.className = "l"; b.textContent = l;
-    t.append(a, b);
+    const b = document.createElement("b");
+    b.textContent = v;
+    t.append(b, l);
     box.appendChild(t);
   }
-  const t = document.createElement("div");
-  t.className = "tile";
-  t.style.gridColumn = "1 / -1";
-  const l = document.createElement("div"); l.className = "l"; l.textContent = "Time covered";
-  const v = document.createElement("div"); v.textContent = range;
-  t.append(l, v);
-  box.appendChild(t);
 }
 
 // ---- Table ----
@@ -522,7 +577,7 @@ function shown() {
     (!$("ftrack").checked || SIGS[d.sig]) &&
     (!$("fmulti").checked || d.score >= SCORE_WATCH || d.flagged) &&
     (!$("fign").checked || !d.ignored) &&
-    (!q || d.mac.includes(q) || [...d.names].some((n) => n.toLowerCase().includes(q))));
+    (!q || d.mac.includes(q) || d.maker.name.toLowerCase().includes(q) || [...d.names].some((n) => n.toLowerCase().includes(q))));
 }
 function badge(score) {
   const s = document.createElement("span");
@@ -552,15 +607,20 @@ function renderTable() {
     tr.tabIndex = 0;
     if (d === state.selected) tr.className = "sel";
     const sc = document.createElement("td"); sc.className = "num"; sc.appendChild(badge(d.score));
-    const name = td(d.name || "—", "name");
-    if (d.name) name.title = d.name;
+    const name = td(d.name || "", "name");
+    if (!d.name) {  // no name: show the maker instead, dimmed
+      const m = document.createElement("span");
+      m.className = "muted";
+      m.textContent = d.maker.name ? `(${d.maker.name})` : "—";
+      name.appendChild(m);
+    } else if (d.maker.name) name.title = `${d.name} · ${d.maker.name}`;
     if (SIGS[d.sig]) { const t = document.createElement("span"); t.className = "tag"; t.textContent = d.sig; name.appendChild(t); }
     if (d.flagged) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "flagged"; name.appendChild(t); }
     if (d.following) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "following"; name.appendChild(t); }
     if (d.ignored) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "ignored"; name.appendChild(t); }
     tr.append(sc, td(d.mac, "mono"), name, td(d.type === "ble" ? "BLE" : "WiFi"),
               td(d.places, "num"), td(d.spanKm ? `${d.spanKm.toFixed(2)} km` : "—", "num"),
-              td(fmtMin(d.nearMin), "num"), td(d.sessions, "num"), td(d.count, "num"), td(d.maxRssi, "num"));
+              td(fmtMin(d.nearMin), "num"), td(d.count, "num"), td(d.maxRssi, "num"));
     const pick = () => select(d);
     tr.addEventListener("click", pick);
     tr.addEventListener("keydown", (e) => { if (e.key === "Enter") pick(); });
@@ -596,19 +656,20 @@ function renderDetail() {
   $("mapTitle").textContent = d ? `Map: ${d.name || d.mac}` : "Map";
   box.replaceChildren();
   if (!d) {
-    const p = document.createElement("p"); p.className = "muted"; p.style.marginTop = "0";
+    const p = document.createElement("p"); p.className = "muted"; p.style.margin = "0";
     p.textContent = "Click a device in the table to see where it was seen.";
     box.appendChild(p);
     return;
   }
   const h = document.createElement("h2");
   h.textContent = d.name || d.mac;
-  h.style.marginTop = "0";
+  h.style.margin = "0";
   const dl = document.createElement("dl");
   const add = (k, v) => { const a = document.createElement("dt"); a.textContent = k; const b = document.createElement("dd"); b.textContent = v; dl.append(a, b); };
   add("MAC", d.mac);
   if (d.names.size > 1) add("Names", [...d.names].join(", "));
   add("Type", d.type === "ble" ? "Bluetooth LE" : "WiFi access point");
+  add("Maker", d.maker.name ? `${d.maker.name} (from ${d.maker.how})` : `unknown: ${d.maker.how}`);
   add("Signature", SIGS[d.sig]?.label || "none");
   add("Score", `${d.score}${d.flagged ? " (flagged)" : ""}${d.following ? " (following: would alert)" : ""}`);
   add("Places", `${d.places} outside safe places, ${d.spanKm.toFixed(2)} km apart at most`);

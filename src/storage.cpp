@@ -24,7 +24,8 @@ bool storageLogOpen() {
 }
 
 void logDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel,
-               double lat, double lon, sixcell_id_t cell, const char* sigKey) {
+               double lat, double lon, sixcell_id_t cell, const char* sigKey,
+               int company, int service) {
     if (!sdReady || !logFile) return;
     char cellText[SIXCELL_TEXT_SIZE] = "";
     if (cell != 0) sixcell_to_text(cell, cellText, sizeof(cellText));
@@ -32,12 +33,19 @@ void logDevice(const String& mac, const String& name, int rssi, bool isBLE, int 
     safeName.replace("\\", "\\\\");
     safeName.replace("\"", "\\\"");
 
-    char buf[300];
-    snprintf(buf, sizeof(buf),
+    char buf[340];
+    int n = snprintf(buf, sizeof(buf),
         "{\"mac\":\"%s\",\"name\":\"%s\",\"rssi\":%d,\"type\":\"%s\",\"channel\":%d,\"lat\":%.6f,\"lon\":%.6f,\"cell\":\"%s\",\"sig\":\"%s\",\"ts\":%lu,\"utc\":%lu}",
         mac.c_str(), safeName.c_str(), rssi,
         isBLE ? "ble" : "wifi", channel,
         lat, lon, cellText, sigKey, millis() / 1000, (unsigned long)gpsUnixTime());
+    // BLE only: company ID and first service UUID, when present
+    if (n > 1 && n < (int)sizeof(buf) - 40 && (company >= 0 || service >= 0)) {
+        n--;  // overwrite the closing brace
+        if (company >= 0) n += snprintf(buf + n, sizeof(buf) - n, ",\"co\":%d", company);
+        if (service >= 0) n += snprintf(buf + n, sizeof(buf) - n, ",\"svc\":%d", service);
+        snprintf(buf + n, sizeof(buf) - n, "}");
+    }
     logFile.println(buf);
     logFile.flush();
 }
