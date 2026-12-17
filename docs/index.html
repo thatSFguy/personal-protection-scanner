@@ -6,7 +6,7 @@
 <title>Protection Scanner – Log Viewer</title>
 <!-- Everything runs in this page; your files are never uploaded. The only thing it can load from the
      internet is OpenStreetMap street tiles, and only after you turn on "Street map". -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' ipc: http://ipc.localhost">
 <style>
   :root {
     color-scheme: dark;
@@ -107,6 +107,8 @@
     <button id="usbCopy" type="button" title="Copy devices.jsonl, zones, ignore and flag lists from the scanner over its USB cable (Chrome or Edge)">Copy from scanner (USB)</button>
     <button id="usbClear" type="button" disabled title="Delete devices.jsonl on the scanner. Settings, lists and safe places are kept.">Clear log on scanner</button>
     <button id="sample" type="button">Sample</button>
+    <select id="portSel" class="hidden" aria-label="Scanner port" title="The scanner's USB serial port"></select>
+    <select id="library" class="hidden" aria-label="Your record" title="Your personal record: everything imported so far, or one day"></select>
   </div>
   <div class="status">
     <div id="usbStatus">Files never leave this page. Copy from scanner needs Chrome or Edge.</div>
@@ -230,6 +232,7 @@ picker.addEventListener("change", () => readFiles(picker.files));
 
 async function readFiles(list) {
   for (const f of list) state.files[kindOf(f.name)] = { name: f.name, text: await f.text() };
+  if (APP && state.files.log) await appImport("file " + state.files.log.name);
   // A file without a known name that looks like JSON lines is the log
   load();
 }
@@ -263,7 +266,7 @@ function setStatus(msg) { $("status").textContent = msg; }
 // The firmware answers "ls", "cat <path>" and "clearlog" on its USB serial port (115200 baud).
 const usb = { port: null, reader: null, buf: "", writer: null };
 function usbSay(msg) { $("usbStatus").textContent = msg; }
-if (!("serial" in navigator)) {
+if (!("serial" in navigator) && !window.__TAURI__) {
   $("usbCopy").disabled = true;
   usbSay("Copying over USB needs Chrome or Edge on a computer. You can still drop in files copied from the SD card.");
 }
@@ -333,6 +336,7 @@ async function usbCat(path, size) {
   return text;
 }
 $("usbCopy").addEventListener("click", async () => {
+  if (APP) return appCopy();
   $("usbCopy").disabled = true;
   try {
     await usbOpen();
@@ -356,6 +360,7 @@ $("usbCopy").addEventListener("click", async () => {
   }
 });
 $("usbClear").addEventListener("click", async () => {
+  if (APP) return appClear();
   if (!usb.port) { usbSay("Copy from the scanner first."); return; }
   if (!confirm("Delete devices.jsonl on the scanner? Settings, safe places and lists are kept. The copy in this page is not saved anywhere: use Download the log first if you want to keep it.")) return;
   try {
@@ -365,6 +370,99 @@ $("usbClear").addEventListener("click", async () => {
     usbSay(i >= 0 ? "The log on the scanner was cleared. It starts a new one right away." : "The scanner didn't confirm. Copy again to check.");
   } catch (e) { usbSay(e.message); }
 });
+
+// ---- Desktop app mode (Tauri): native serial and the personal record ----
+const APP = window.__TAURI__ ? { invoke: window.__TAURI__.core.invoke, listen: window.__TAURI__.event.listen } : null;
+async function appPort() {
+  const sel = $("portSel");
+  if (sel.value) return sel.value;
+  const ports = await APP.invoke("list_ports");
+  sel.replaceChildren();
+  for (const p of ports) {
+    const o = document.createElement("option");
+    o.value = p.name; o.textContent = `${p.name}: ${p.label}`;
+    sel.appendChild(o);
+  }
+  sel.classList.toggle("hidden", ports.length < 2);
+  const likely = ports.filter((p) => p.likely);
+  if (likely.length === 1 || ports.length === 1) { sel.value = (likely[0] || ports[0]).name; return sel.value; }
+  if (!ports.length) throw new Error("No serial ports found. Is the scanner plugged in?");
+  throw new Error("Pick the scanner's port in the list, then click Copy again.");
+}
+async function appImport(source) {
+  const f = state.files;
+  const r = await APP.invoke("import_log", {
+    text: f.log.text, source, offsetMin: -new Date().getTimezoneOffset(),
+    zones: f.zones?.text ?? null, ignored: f.ignored?.text ?? null, flagged: f.flagged?.text ?? null,
+  });
+  usbSay(`Added ${r.added.toLocaleString()} new sightings to your record` +
+         (r.duplicates ? ` (${r.duplicates.toLocaleString()} were already there)` : "") +
+         (r.unreadable ? `, ${r.unreadable} unreadable line(s) skipped` : "") + ".");
+  await appLibrary("");
+}
+async function appCopy() {
+  $("usbCopy").disabled = true;
+  try {
+    const port = await appPort();
+    usbSay("Connecting to " + port + "...");
+    const unlisten = await APP.listen("scanner-progress", (e) => {
+      const { path, got, size } = e.payload;
+      usbSay(`Copying ${path}: ${Math.min(100, Math.round(100 * got / Math.max(size, 1)))}% (about ${Math.ceil(size / 11000)} s in all)`);
+    });
+    let copied;
+    try { copied = await APP.invoke("scanner_copy", { port }); } finally { unlisten(); }
+    const names = { "/devices.jsonl": "log", "/zones.txt": "zones", "/whitelist.txt": "ignored", "/flagged.txt": "flagged" };
+    state.files = {};
+    for (const [path, text] of Object.entries(copied.files)) state.files[names[path]] = { name: "scanner " + path.slice(1), text };
+    await appImport("scanner " + port);
+    $("usbClear").disabled = false;
+    load();
+  } catch (e) {
+    usbSay(String(e));
+  } finally {
+    $("usbCopy").disabled = false;
+  }
+}
+async function appClear() {
+  try {
+    const port = await appPort();
+    if (!confirm("Delete devices.jsonl on the scanner? It is already saved in your record. Settings, safe places and lists on the scanner are kept.")) return;
+    usbSay((await APP.invoke("scanner_clear", { port })) ? "The log on the scanner was cleared. It starts a new one right away." : "The scanner didn't confirm. Copy again to check.");
+  } catch (e) { usbSay(String(e)); }
+}
+// Library picker: everything in the record, or one day
+async function appLibrary(keep) {
+  const sum = await APP.invoke("record_summary");
+  const sel = $("library");
+  const current = keep ?? sel.value;
+  sel.replaceChildren();
+  const add = (value, text) => { const o = document.createElement("option"); o.value = value; o.textContent = text; sel.appendChild(o); };
+  add("", "Show: this copy or file");
+  add("*", `Your record: all ${sum.sightings.toLocaleString()} sightings, ${sum.devices.toLocaleString()} devices`);
+  for (const d of sum.days) add("day:" + d.day, `${d.day || "No GPS date"}: ${d.sightings.toLocaleString()} sightings, ${d.devices.toLocaleString()} devices`);
+  sel.value = [...sel.options].some((o) => o.value === current) ? current : "";
+  sel.classList.toggle("hidden", sum.sightings === 0);
+  return sum;
+}
+async function appShow(value) {
+  if (!value) return;
+  const day = value === "*" ? null : value.slice(4);
+  const r = await APP.invoke("record_get", { day });
+  const label = value === "*" ? "your record (all)" : `your record, ${day || "no GPS date"}`;
+  state.files = { log: { name: label, text: r.log } };
+  if (r.zones) state.files.zones = { name: "saved zones.txt", text: r.zones };
+  if (r.ignored) state.files.ignored = { name: "saved whitelist.txt", text: r.ignored };
+  if (r.flagged) state.files.flagged = { name: "saved flagged.txt", text: r.flagged };
+  load();
+}
+if (APP) {
+  document.title = "Protection Scanner";
+  usbSay("Your record is kept on this computer only. Plug in the scanner and click Copy from scanner.");
+  $("library").addEventListener("change", () => appShow($("library").value));
+  $("portSel").addEventListener("change", () => usbSay("Port " + $("portSel").value + " selected."));
+  // Open with the whole record when there is one
+  appLibrary("*").then((sum) => { if (sum.sightings) appShow("*"); }).catch((e) => usbSay(String(e)));
+}
 
 // ---- Parsing ----
 function parseLog(text) {
