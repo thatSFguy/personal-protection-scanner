@@ -13,8 +13,6 @@
 # Original board photos (annotated copies are in docs/images/hardware)
 IMG_*.jpg
 
-# Maker lookup tables, generated locally by docs/tools/make_vendors.py
-docs/vendors.js
 
 # Desktop app build output
 app/src-tauri/target/

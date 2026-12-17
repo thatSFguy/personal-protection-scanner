@@ -210,7 +210,7 @@ The scanner shows what's around you right now. The **Protection Scanner** deskto
 - **Track**: your route, safe places, and where the selected device was heard, with its places circled.
 - **Busy places**: how many different devices were heard in each spot.
 - **Replay**: play a trip back at 30, 120 or 600 times real speed; devices light up as you pass them.
-- **Makers**: which brands you passed, from Bluetooth company IDs and MAC prefixes. Maker names come from lists you build once ([see below](#viewing-your-logs)); the installers on the Releases page don't include them yet, so there makers show as numbers.
+- **Makers**: which brands you passed, from Bluetooth company IDs and MAC prefixes.
 - **Offline maps**: street tiles are cached for 30 days, and an **Offline** switch uses only saved tiles.
 
 ![Busy places: a blue grid over the route, darker for fewer devices and lighter for more, next to the Makers breakdown](docs/images/app/busy-places.png)
@@ -257,7 +257,7 @@ It shows:
 - **Busy places** (how many different devices were heard in each spot), **Replay** of a trip, and a **Makers** breakdown
 - downloads: the log itself, the table as CSV, and sightings as GeoJSON or KML for Google Earth, QGIS or geojson.io
 
-Maker names come from `docs/vendors.js`, which you build once with `python3 docs/tools/make_vendors.py`. It downloads the Bluetooth SIG company and service lists. For MAC prefixes, also download `oui.csv` from the IEEE in a browser (https://standards-oui.ieee.org/oui/oui.csv; the server refuses scripts) and pass its path to the script. The file isn't committed: the SIG list has no license file. Without it the viewer shows company IDs as numbers.
+Maker names come from `docs/vendors.js`, which is in the repository: Bluetooth SIG company IDs and service UUIDs, and the IEEE MAC prefix list. To refresh it, download `oui.csv` from the IEEE in a browser (https://standards-oui.ieee.org/oui/oui.csv; the server refuses scripts) and run `python3 docs/tools/make_vendors.py path/to/oui.csv`, which also downloads the current Bluetooth SIG lists.
 
 Your files are never uploaded. The map has an optional **Street map** switch (off by default) that loads OpenStreetMap tiles; turning it on lets OpenStreetMap see the area you are viewing.
 

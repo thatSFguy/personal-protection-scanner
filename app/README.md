@@ -49,7 +49,7 @@ cargo tauri build    # installers in src-tauri/target/release/bundle/
 ```
 
 Optional, before building:
-- `python3 docs/tools/make_vendors.py` for maker names (see the main README).
+- Refresh maker names with `python3 docs/tools/make_vendors.py path/to/oui.csv` (see the main README); the committed `docs/vendors.js` works as is.
 - `python3 tools/bundle_firmware.py` (needs PlatformIO) to bundle the scanner firmware, so the app can install it.
 
 Tests: `cargo test --manifest-path src-tauri/Cargo.toml`. To try the flasher without the UI: `cargo run --manifest-path src-tauri/Cargo.toml --example flash -- <port> src-tauri/firmware/<image>.bin`.
@@ -64,7 +64,6 @@ Pushing a tag like `app-v0.1.0` runs [`.github/workflows/app.yml`](../.github/wo
 
 ## Not done yet
 
-- **Maker names in release builds.** `docs/vendors.js` isn't committed (the Bluetooth SIG list has no license file), so CI builds don't have it. Build it locally before `cargo tauri build` to get maker names.
 - **Auto-update.** Tauri's updater downloads new versions from the releases page, which a private repository doesn't allow; it also needs an update-signing key kept as a repository secret. Worth adding once the repository is public.
 - **Code signing.** Without it, macOS blocks the app until you right-click it and choose Open, and Windows shows a SmartScreen warning. Signing needs an Apple Developer account ($99 a year) and a Windows code-signing certificate.
 - **Very large records** are analyzed in the page, so "all" gets slow past about 1.5 million sightings; the app then opens with the last 30 days. Record-wide facts (days seen, first seen, history) already come from SQL.
