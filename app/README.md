@@ -2,6 +2,10 @@
 
 A desktop companion for the scanner, for Windows, macOS and Linux, built with [Tauri 2](https://tauri.app).
 
+![The desktop app with the sample data](../docs/images/app/main.png)
+
+How to install it and what it does, with more screenshots: [Desktop app in the main README](../README.md#desktop-app). This page covers building it.
+
 - **Copy from scanner** over the USB cable, without taking out the SD card (native serial: works on every OS, no Chrome needed). When you plug the scanner in, the app offers to copy.
 - **Your personal record:** every copy is added to a local SQLite database. Copying the same log again adds nothing, so you can copy whenever you like and clear the scanner afterwards.
 - **Browse the record:** everything, the last 7 or 30 days, or one day, with the same table, map, scoring and maker names as the web viewer.
@@ -60,6 +64,7 @@ Pushing a tag like `app-v0.1.0` runs [`.github/workflows/app.yml`](../.github/wo
 
 ## Not done yet
 
+- **Maker names in release builds.** `docs/vendors.js` isn't committed (the Bluetooth SIG list has no license file), so CI builds don't have it. Build it locally before `cargo tauri build` to get maker names.
 - **Auto-update.** Tauri's updater downloads new versions from the releases page, which a private repository doesn't allow; it also needs an update-signing key kept as a repository secret. Worth adding once the repository is public.
 - **Code signing.** Without it, macOS blocks the app until you right-click it and choose Open, and Windows shows a SmartScreen warning. Signing needs an Apple Developer account ($99 a year) and a Windows code-signing certificate.
 - **Very large records** are analyzed in the page, so "all" gets slow past about 1.5 million sightings; the app then opens with the last 30 days. Record-wide facts (days seen, first seen, history) already come from SQL.

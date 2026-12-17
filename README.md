@@ -23,6 +23,7 @@ That comes with trade-offs. The ESP32 is not a monitor-mode WiFi card running Ki
 - **Alerts with one decision to make:** Dismiss, Watch or Ignore, right on the full-screen alert.
 - **Knows your safe places.** Home, work and so on, recognized by GPS or by the WiFi access points around them, so the neighbors' devices never alert.
 - **Logs everything to the SD card** as JSON lines with GPS position and an S2 cell ID ([SixCell](https://github.com/thatSFguy/SixCell)) for mapping later.
+- **Keeps a personal record on your computer** with the [desktop app](#desktop-app): every copied log in one place, the history of each device, labels and notes, maps and replay, and firmware updates over USB.
 
 ## How it works
 
@@ -189,17 +190,56 @@ The screen turns off after a minute without a touch (**Sleep after** in Settings
 
 ## Desktop app
 
-The [desktop app](app/README.md) for Windows, macOS and Linux keeps a **personal record**: every log you copy from the scanner is added to a database on your computer, so you can look back across months, not just one log. It uses the same table, map and scoring as the web viewer below, and adds:
+The scanner shows what's around you right now. The **Protection Scanner** desktop app, for Windows, macOS and Linux, keeps a **personal record**: every log you copy from the scanner goes into a database on your computer, so you can look back across weeks and months, not just one trip.
 
-- **Copy on plug-in**: connect the scanner and the app offers to copy its log (no browser needed, any OS). Copying again adds only new sightings, so clearing the scanner afterwards is safe.
-- **History**: for any device, every day it was ever seen, and in the table how many days. **New to you** shows devices never seen before what you're viewing; **Regulars** shows those seen on 3 or more days.
-- **Labels and notes**: mark devices Mine, Household or Neighbor (hidden and never scored, like the ignore list) or Suspicious (always scored High), and add notes such as "Garmin watch".
-- **Scanner lists**: edit the ignore list, flag list and safe places and send them to the scanner, including all devices you labeled.
-- **Firmware updates**: the app comes with the matching firmware and installs it over USB, including on a board that ran something else before. No PlatformIO needed.
-- **Replay** a trip: devices light up on the map as you pass them. **Busy places** shows how many different devices were heard in each spot. **Makers** shows which brands you passed.
-- **Offline maps**: street tiles you've viewed are kept for 30 days.
+![The desktop app: device table scored like the scanner, your track on a street map, the selected device's places circled, and a banner offering to copy the log from the scanner that was just plugged in](docs/images/app/main.png)
 
-Installers are built by GitHub Actions; see [app/README.md](app/README.md).
+*Screenshots use the made-up sample data from `docs/sample`.*
+
+### What it does
+
+**Your record**
+- **Copy on plug-in.** Plug in the scanner and the app offers to copy its log over the USB cable: no SD card to pull out, no browser needed. Copying the same log again adds nothing, so you can copy whenever you like and then clear the scanner.
+- **Look back at any time span.** Everything you've recorded, the last 7 or 30 days, or a single day.
+- **History of each device.** Every day it was seen, when, and how strong. The table gets a **Days** column. **New to you** shows devices never seen before what you're viewing; **Regulars** shows the ones seen on 3 or more days.
+- **Labels and notes.** Mark a device **Mine**, **Household** or **Neighbor** to hide it and stop scoring it, or **Suspicious** to always score it High. Add a note such as "Garmin watch" or "the blue car at the gym".
+
+<p align="center"><img src="docs/images/app/device.png" width="560" alt="Device details: maker from the Bluetooth company ID, Find My signature, score, places, days in your record, label buttons with Suspicious selected, a note, and history per day with Show day buttons"></p>
+
+**Maps**
+- **Track**: your route, safe places, and where the selected device was heard, with its places circled.
+- **Busy places**: how many different devices were heard in each spot.
+- **Replay**: play a trip back at 30, 120 or 600 times real speed; devices light up as you pass them.
+- **Makers**: which brands you passed, from Bluetooth company IDs and MAC prefixes. Maker names come from lists you build once ([see below](#viewing-your-logs)); the installers on the Releases page don't include them yet, so there makers show as numbers.
+- **Offline maps**: street tiles are cached for 30 days, and an **Offline** switch uses only saved tiles.
+
+![Busy places: a blue grid over the route, darker for fewer devices and lighter for more, next to the Makers breakdown](docs/images/app/busy-places.png)
+
+**Scanner management** (the **Scanner…** button)
+- **Lists**: edit the ignore list, flag list and safe places, add every device you labeled with one click, and send them to the scanner. The scanner uses them immediately. The app first checks that the lists on the scanner haven't changed since it read them, so anything you tapped on the scanner is never overwritten.
+- **Firmware**: shows the scanner's version and installs the firmware that comes with the app (or a `.bin` file) over USB. It works on a board that has never run this project, for example a fresh CYD or one that ran Marauder. The SD card, settings and lists are kept. No PlatformIO needed.
+
+<p align="center"><img src="docs/images/app/scanner-lists.png" width="49%" alt="Scanner dialog, Lists tab: ignore list, flag list and safe places text boxes with a Send to scanner button"> <img src="docs/images/app/scanner-firmware.png" width="49%" alt="Scanner dialog, Firmware tab: firmware on the scanner v0.6-dev, Install v0.6-dev (comes with the app), Install from a file"></p>
+
+### Install
+
+Download the installer for your system from the [Releases](../../releases) page:
+
+| System | File | First launch |
+|---|---|---|
+| Windows | `Protection.Scanner_<version>_x64-setup.exe` (or `.msi`) | SmartScreen warns about an unknown publisher: **More info**, then **Run anyway** |
+| macOS | `.dmg` | right-click the app, **Open**, then **Open** again |
+| Linux | `.deb` (Debian, Ubuntu), `.rpm` or `.AppImage` | `sudo apt install ./Protection.Scanner_<version>_amd64.deb` |
+
+The installers aren't code-signed yet, which is why the warnings appear. On Linux, if the scanner's port can't be opened, add yourself to the `dialout` group (`sudo usermod -aG dialout $USER`) and log in again. On Windows, the CH340 USB driver installs by itself on most machines; if no port shows up, install it from the chip maker, WCH.
+
+### Privacy
+
+Everything stays on your computer, in `record.sqlite` in the app's data folder ([where that is](app/README.md#where-your-data-lives)). The app has no account, no telemetry and no cloud. The only time it goes online is to fetch street-map tiles from OpenStreetMap, and only while **Street map** is on. Back up your record by copying that one file.
+
+### How it's built
+
+It's a [Tauri 2](https://tauri.app) app: a small Rust backend (native serial, SQLite, the flasher, the tile cache) around the same page as the web viewer below, [`docs/index.html`](docs/index.html). That page turns on the app features when it runs inside the app, so the app and the website never drift apart. The Windows installer is about 5 MB. Building it yourself, tests and releases: [app/README.md](app/README.md).
 
 ## Viewing your logs
 
