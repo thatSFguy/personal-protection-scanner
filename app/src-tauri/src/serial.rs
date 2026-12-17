@@ -4,6 +4,9 @@
 //!   ls           -> "FILE <name> <size>" lines, then "-----LS END-----"
 //!   cat <path>   -> "-----BEGIN <path> <size>-----\n" <bytes> "\n-----END <path>-----"
 //!   clearlog     -> "-----CLEARED-----"
+//!   version      -> "-----VERSION v0.6-----"            (newer firmware only)
+//!   put <path> <size> -> "-----PUT READY-----", then the app sends <size> raw bytes,
+//!                   -> "-----PUT OK <path>-----" or "-----PUT FAIL <reason>-----"
 //! Debug output (GPS sentences, alerts) is mixed in between answers, so replies are found by
 //! their markers.
 
@@ -50,6 +53,8 @@ struct Progress<'a> {
 #[derive(Serialize)]
 pub struct Copied {
     pub files: BTreeMap<String, String>,
+    /// Firmware version, when the firmware answers `version`
+    pub version: Option<String>,
 }
 
 struct Scanner {
@@ -126,7 +131,57 @@ impl Scanner {
         Err("The scanner didn't answer. Check that it runs firmware v0.6 or later.".to_string())
     }
 
+    /// Wait for a reply line "-----<prefix>...-----" and return what follows the prefix
+    fn answer(&mut self, prefix: &str, timeout: Duration) -> Result<Option<String>, String> {
+        let Some(i) = self.wait(prefix.as_bytes(), 0, timeout, |_| {})? else {
+            return Ok(None);
+        };
+        let Some(nl) = self.wait(b"\n", i, Duration::from_millis(500), |_| {})? else {
+            return Ok(None);
+        };
+        let text = String::from_utf8_lossy(&self.buf[i + prefix.len()..nl]).to_string();
+        Ok(Some(text.trim().trim_end_matches('-').trim().to_string()))
+    }
+
+    fn version(&mut self) -> Result<Option<String>, String> {
+        self.buf.clear();
+        self.send("version")?;
+        let v = self.answer("-----VERSION ", Duration::from_millis(1500))?;
+        self.buf.clear();
+        Ok(v)
+    }
+
+    fn put(&mut self, path: &str, data: &[u8]) -> Result<(), String> {
+        self.buf.clear();
+        self.send(&format!("put {path} {}", data.len()))?;
+        match self.answer("-----PUT ", Duration::from_secs(5))? {
+            None => return Err("The scanner didn't answer. Update its firmware to send lists.".to_string()),
+            Some(a) if a == "READY" => {}
+            Some(a) => return Err(format!("The scanner refused {path}: {a}")),
+        }
+        self.buf.clear();
+        self.port.write_all(data).map_err(|e| e.to_string())?;
+        self.port.flush().map_err(|e| e.to_string())?;
+        let reply = self.answer("-----PUT ", Duration::from_secs(8 + (data.len() / 8000) as u64))?;
+        self.buf.clear();
+        match reply {
+            Some(a) if a.starts_with("OK") => Ok(()),
+            Some(a) => Err(format!("Sending {path} failed: {a}")),
+            None => Err(format!("Sending {path} timed out")),
+        }
+    }
+
+    fn cat_quiet(&mut self, path: &str, size: usize) -> Result<String, String> {
+        self.cat_with(path, size, &mut |_, _| {})
+    }
+
     fn cat(&mut self, path: &str, size: usize, app: &AppHandle) -> Result<String, String> {
+        self.cat_with(path, size, &mut |got, size| {
+            let _ = app.emit("scanner-progress", Progress { path, got, size });
+        })
+    }
+
+    fn cat_with(&mut self, path: &str, size: usize, report: &mut dyn FnMut(usize, usize)) -> Result<String, String> {
         self.buf.clear();
         self.send(&format!("cat {path}"))?;
         let begin = format!("-----BEGIN {path}");
@@ -147,7 +202,7 @@ impl Scanner {
             .wait(end_marker.as_bytes(), start, timeout, |len| {
                 if last.elapsed() > Duration::from_millis(250) {
                     last = Instant::now();
-                    let _ = app.emit("scanner-progress", Progress { path, got: len.saturating_sub(start), size });
+                    report(len.saturating_sub(start), size);
                 }
             })?
             .ok_or_else(|| format!("Copying {path} timed out"))?;
@@ -163,6 +218,7 @@ pub const WANTED: [&str; 4] = ["/devices.jsonl", "/zones.txt", "/whitelist.txt",
 pub fn copy_all(app: &AppHandle, port: &str) -> Result<Copied, String> {
     let mut s = Scanner::open(port)?;
     let listing = s.list()?;
+    let version = s.version()?;
     let mut files = BTreeMap::new();
     for path in WANTED {
         if let Some(&size) = listing.get(path) {
@@ -172,7 +228,7 @@ pub fn copy_all(app: &AppHandle, port: &str) -> Result<Copied, String> {
     if !files.contains_key("/devices.jsonl") {
         return Err("The scanner has no devices.jsonl yet.".to_string());
     }
-    Ok(Copied { files })
+    Ok(Copied { files, version })
 }
 
 pub fn clear_log(port: &str) -> Result<bool, String> {
@@ -180,4 +236,43 @@ pub fn clear_log(port: &str) -> Result<bool, String> {
     s.list()?; // make sure it's awake and answering
     s.send("clearlog")?;
     Ok(s.wait(b"-----CLEARED-----", 0, Duration::from_secs(8), |_| {})?.is_some())
+}
+
+/// Files the app may replace on the scanner (the firmware accepts only these)
+pub const SENDABLE: [&str; 3] = ["/whitelist.txt", "/flagged.txt", "/zones.txt"];
+
+pub fn send_files(port: &str, files: &BTreeMap<String, String>) -> Result<Option<String>, String> {
+    let mut s = Scanner::open(port)?;
+    s.list()?;
+    let version = s.version()?;
+    for (path, text) in files {
+        if !SENDABLE.contains(&path.as_str()) {
+            return Err(format!("{path} can't be sent"));
+        }
+        if text.len() > 32768 {
+            return Err(format!("{path} is too big for the scanner (32 KB at most)"));
+        }
+        s.put(path, text.as_bytes())?;
+    }
+    Ok(version)
+}
+
+pub fn version(port: &str) -> Result<Option<String>, String> {
+    let mut s = Scanner::open(port)?;
+    s.list()?;
+    s.version()
+}
+
+/// Just the list files, for editing (quick: they are small)
+pub fn read_lists(port: &str) -> Result<Copied, String> {
+    let mut s = Scanner::open(port)?;
+    let listing = s.list()?;
+    let version = s.version()?;
+    let mut files = BTreeMap::new();
+    for path in SENDABLE {
+        if let Some(&size) = listing.get(path) {
+            files.insert(path.to_string(), s.cat_quiet(path, size)?);
+        }
+    }
+    Ok(Copied { files, version })
 }

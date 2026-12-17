@@ -62,6 +62,8 @@ double distanceM(double lat1, double lon1, double lat2, double lon2) {
 }
 
 void zonesBegin() {
+    zones.clear();
+    currentZone = -1;   // checked again within 2 s
     if (!sdReady || !SD.exists(ZONES_PATH)) return;
     File f = SD.open(ZONES_PATH, FILE_READ);
     if (!f) return;

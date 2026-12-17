@@ -6,7 +6,7 @@
 <title>Protection Scanner – Log Viewer</title>
 <!-- Everything runs in this page; your files are never uploaded. The only thing it can load from the
      internet is OpenStreetMap street tiles, and only after you turn on "Street map". -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' ipc: http://ipc.localhost">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org tiles: http://tiles.localhost; connect-src 'self' ipc: http://ipc.localhost">
 <style>
   :root {
     color-scheme: dark;
@@ -76,6 +76,27 @@
   #detail dt { color: var(--muted); }
   #detail dd { margin: 0; }
   .hidden { display: none !important; }
+  body:not(.app) .appOnly { display: none !important; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+  .tabs button[aria-selected=true] { background: #1d3a5c; border-color: #2c5785; }
+  .tags button[aria-pressed=true] { background: #1d3a5c; border-color: #2c5785; }
+  #banner { flex-basis: 100%; display: flex; gap: 10px; align-items: center; background: #1b2633; border: 1px solid #2c5785; border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+  #detail h3 { font-size: 13px; margin: 12px 0 4px; }
+  #detail table td, #detail table th { padding: 3px 6px; font-size: 12px; }
+  .bars { display: grid; grid-template-columns: minmax(120px, max-content) 1fr 54px; gap: 4px 10px; align-items: center; font-size: 12px; }
+  .bars .bar { height: 12px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .bars button { all: unset; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+  .bars button:hover, .bars button:focus-visible { text-decoration: underline; }
+  .bars .n { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  #replayBar input[type=range] { flex: 1; min-width: 120px; }
+  .ramp { display: inline-flex; gap: 2px; vertical-align: -2px; }
+  .ramp i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+  dialog { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 12px; width: min(760px, 94vw); max-height: 90vh; padding: 16px; }
+  dialog::backdrop { background: #000a; }
+  dialog textarea { width: 100%; min-height: 90px; font: 12px ui-monospace, Menlo, Consolas, monospace; color: var(--text); background: var(--surface2); border: 1px solid var(--line); border-radius: 6px; padding: 6px; }
+  dialog label.block { display: block; margin: 10px 0 4px; color: var(--muted); font-size: 12px; }
+  .dlghead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  progress { width: 100%; }
   details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
   label.inline { display: inline-flex; gap: 5px; align-items: center; color: var(--muted); white-space: nowrap; }
   input[type=number] { width: 66px; }
@@ -107,6 +128,7 @@
     <button id="usbCopy" type="button" title="Copy devices.jsonl, zones, ignore and flag lists from the scanner over its USB cable (Chrome or Edge)">Copy from scanner (USB)</button>
     <button id="usbClear" type="button" disabled title="Delete devices.jsonl on the scanner. Settings, lists and safe places are kept.">Clear log on scanner</button>
     <button id="sample" type="button">Sample</button>
+    <button id="scannerBtn" type="button" class="appOnly" title="Edit the scanner's lists, update its firmware, map cache">Scanner…</button>
     <select id="portSel" class="hidden" aria-label="Scanner port" title="The scanner's USB serial port"></select>
     <select id="library" class="hidden" aria-label="Your record" title="Your personal record: everything imported so far, or one day"></select>
   </div>
@@ -116,6 +138,7 @@
   </div>
   <div id="files"></div>
   <input id="picker" type="file" multiple accept=".jsonl,.json,.txt,.log" class="hidden">
+  <div id="banner" class="hidden" role="status"><span id="bannerText"></span><button id="bannerCopy" type="button" class="primary">Copy now</button><button id="bannerClose" type="button">Not now</button></div>
 </header>
 
 <div id="welcome">
@@ -138,6 +161,8 @@
       <label class="inline"><input id="ftrack" type="checkbox"> Trackers</label>
       <label class="inline"><input id="fmulti" type="checkbox" checked> Score 40+</label>
       <label class="inline"><input id="fign" type="checkbox" checked> Hide ignored</label>
+      <label class="inline appOnly" title="First seen in what you're viewing: never seen earlier in your record"><input id="fnew" type="checkbox"> New to you</label>
+      <label class="inline appOnly" title="Seen on 3 or more different days in your whole record"><input id="freg" type="checkbox"> Regulars</label>
       <span class="muted" id="count"></span>
     </div>
     <details>
@@ -161,6 +186,7 @@
           <th data-k="spanKm" class="num">Spread</th>
           <th data-k="nearMin" class="num" title="Time near you">Near</th>
           <th data-k="count" class="num" title="Sightings">Seen</th>
+          <th data-k="days" class="num appOnly" title="Days seen in your whole record">Days</th>
           <th data-k="maxRssi" class="num" title="Best signal strength, dBm">RSSI</th>
         </tr></thead>
         <tbody id="tbody"></tbody>
@@ -177,16 +203,26 @@
 
   <div id="right">
     <section id="mapcard" class="card">
-      <div class="row" style="justify-content:space-between">
+      <div class="row">
         <h2 id="mapTitle">Map</h2>
-        <label class="inline" title="Loads street tiles from OpenStreetMap, which then sees the area you're viewing and your IP address. Off: nothing is loaded from the internet."><input id="streets" type="checkbox"> Street map (OpenStreetMap)</label>
+        <select id="mapMode" aria-label="Map view"><option value="track">Track</option><option value="density">Busy places</option></select>
+        <button id="replayBtn" type="button" title="Play the trip back: devices appear as you pass them">Replay</button>
+        <label class="inline" style="margin-left:auto" title="Loads street tiles from OpenStreetMap, which then sees the area you're viewing and your IP address. Off: nothing is loaded from the internet."><input id="streets" type="checkbox"> Street map (OpenStreetMap)</label>
       </div>
       <div id="mapwrap">
         <canvas id="map" aria-label="Map of your track and the selected device's sightings"></canvas>
         <div id="tip"></div>
         <div id="attr" class="hidden">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--text)">OpenStreetMap</a> contributors</div>
       </div>
-      <div class="legend">
+      <div id="replayBar" class="row hidden">
+        <button id="playBtn" type="button">Play</button>
+        <input id="replayT" type="range" min="0" max="1000" value="0" aria-label="Replay time">
+        <select id="replaySpeed" aria-label="Replay speed"><option value="30">30×</option><option value="120" selected>120×</option><option value="600">600×</option></select>
+        <span id="replayLabel" class="muted" style="font-size:12px"></span>
+        <span class="legend"><span style="--c:var(--text)">You</span><span style="--c:var(--s1)">Device heard</span><span style="--c:var(--watch)">Score 40+</span><span style="--c:var(--s2)">Selected</span></span>
+      </div>
+      <div id="densityLegend" class="legend hidden"></div>
+      <div id="trackLegend" class="legend">
         <span class="line" style="--c:var(--track)">Your track</span>
         <span style="--c:var(--s2)">Selected device</span>
         <span class="ring" style="--c:var(--s1)">Its places</span>
@@ -194,9 +230,51 @@
         <span style="--c:transparent;margin-left:auto">Scroll to zoom · drag to pan · double-click to fit</span>
       </div>
     </section>
-    <section id="detail" class="card"><p class="muted" style="margin:0">Click a device in the table to see where it was seen.</p></section>
+    <section id="detail" class="card">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="device" aria-selected="true">Device</button>
+        <button type="button" role="tab" data-tab="makers" aria-selected="false">Makers</button>
+      </div>
+      <div id="detailBody"></div>
+    </section>
   </div>
 </main>
+
+<dialog id="scannerDlg" aria-label="Scanner">
+  <form method="dialog" class="dlghead"><h2>Scanner</h2><button>Close</button></form>
+  <div class="tabs" role="tablist" id="dlgTabs">
+    <button type="button" role="tab" data-pane="lists" aria-selected="true">Lists</button>
+    <button type="button" role="tab" data-pane="firmware" aria-selected="false">Firmware</button>
+    <button type="button" role="tab" data-pane="maps" aria-selected="false">Map cache</button>
+  </div>
+  <section data-pane="lists">
+    <div class="row"><button id="listsLoad" type="button">Load from scanner</button><span id="listsStatus" class="note"></span></div>
+    <label class="block" for="tIgnored">Ignore list (whitelist.txt): one MAC per line. These never alert.</label>
+    <textarea id="tIgnored" spellcheck="false"></textarea>
+    <button id="addTagged" type="button">Add devices labeled Mine, Household or Neighbor</button>
+    <label class="block" for="tFlagged">Flag list (flagged.txt): MAC or name prefixes that alert at once. Lines starting with # are notes.</label>
+    <textarea id="tFlagged" spellcheck="false"></textarea>
+    <label class="block" for="tZones">Safe places (zones.txt): name,lat,lon,radius in m, then the WiFi fingerprint. Easiest to add on the scanner itself.</label>
+    <textarea id="tZones" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:10px"><button id="listsSend" type="button" class="primary">Send to scanner</button>
+      <span class="note">Only lists you changed are sent. The scanner uses them right away.</span></div>
+  </section>
+  <section data-pane="firmware" class="hidden">
+    <p>Firmware on the scanner: <b id="fwScanner">checking…</b></p>
+    <div id="fwBundled" class="row"></div>
+    <div class="row" style="margin-top:8px"><button id="fwPick" type="button">Install from a file…</button>
+      <input id="fwFile" type="file" accept=".bin" class="hidden"><span class="note">A merged image, or PlatformIO's firmware.bin</span></div>
+    <progress id="fwProg" max="100" value="0" class="hidden"></progress>
+    <p id="fwStatus" class="note"></p>
+    <p class="note">Takes about a minute. Keep the scanner plugged in until it restarts. The SD card, settings, lists and safe places are kept. If it fails, nothing is lost: try again, holding BOOT while plugging in if it can't connect.</p>
+  </section>
+  <section data-pane="maps" class="hidden">
+    <label class="inline"><input id="offline" type="checkbox"> Offline: show only map tiles already saved (nothing is downloaded)</label>
+    <p id="cacheStats" class="note"></p>
+    <button id="cacheClear" type="button">Delete saved tiles</button>
+    <p class="note">With Street map on, each tile you look at is saved on this computer for 30 days, so places you've viewed work without internet. Tiles are never downloaded in bulk, as OpenStreetMap asks.</p>
+  </section>
+</dialog>
 
 <!-- Maker names; generated locally by docs/tools/make_vendors.py (optional) -->
 <script src="vendors.js"></script>
@@ -212,7 +290,11 @@ const SCORE_WATCH = 40, SCORE_HIGH = 75;
 
 const $ = (id) => document.getElementById(id);
 const state = { rows: [], devices: [], zones: [], ignored: new Set(), flagged: [], track: [], selected: null,
-                sortKey: "score", sortDir: -1, files: {} };
+                sortKey: "score", sortDir: -1, files: {},
+                // App only: your labels, and what the whole record knows about each device
+                meta: new Map(), stats: new Map(), recordFirst: 0, viewStart: 0, tab: "device" };
+const QUIET_TAGS = ["mine", "household", "neighbor"];
+const TAG_LABELS = { "": "None", mine: "Mine", household: "Household", neighbor: "Neighbor", suspicious: "Suspicious" };
 
 // ---- Files ----
 const drop = $("drop"), picker = $("picker");
@@ -371,7 +453,7 @@ $("usbClear").addEventListener("click", async () => {
   } catch (e) { usbSay(e.message); }
 });
 
-// ---- Desktop app mode (Tauri): native serial and the personal record ----
+// ---- Desktop app mode (Tauri): native serial, the personal record, scanner management ----
 const APP = window.__TAURI__ ? { invoke: window.__TAURI__.core.invoke, listen: window.__TAURI__.event.listen } : null;
 async function appPort() {
   const sel = $("portSel");
@@ -387,7 +469,7 @@ async function appPort() {
   const likely = ports.filter((p) => p.likely);
   if (likely.length === 1 || ports.length === 1) { sel.value = (likely[0] || ports[0]).name; return sel.value; }
   if (!ports.length) throw new Error("No serial ports found. Is the scanner plugged in?");
-  throw new Error("Pick the scanner's port in the list, then click Copy again.");
+  throw new Error("Pick the scanner's port in the list, then try again.");
 }
 async function appImport(source) {
   const f = state.files;
@@ -399,9 +481,11 @@ async function appImport(source) {
          (r.duplicates ? ` (${r.duplicates.toLocaleString()} were already there)` : "") +
          (r.unreadable ? `, ${r.unreadable} unreadable line(s) skipped` : "") + ".");
   await appLibrary("");
+  await appStats();
 }
 async function appCopy() {
   $("usbCopy").disabled = true;
+  $("banner").classList.add("hidden");
   try {
     const port = await appPort();
     usbSay("Connecting to " + port + "...");
@@ -411,6 +495,7 @@ async function appCopy() {
     });
     let copied;
     try { copied = await APP.invoke("scanner_copy", { port }); } finally { unlisten(); }
+    if (copied.version) state.fwVersion = copied.version;
     const names = { "/devices.jsonl": "log", "/zones.txt": "zones", "/whitelist.txt": "ignored", "/flagged.txt": "flagged" };
     state.files = {};
     for (const [path, text] of Object.entries(copied.files)) state.files[names[path]] = { name: "scanner " + path.slice(1), text };
@@ -430,7 +515,13 @@ async function appClear() {
     usbSay((await APP.invoke("scanner_clear", { port })) ? "The log on the scanner was cleared. It starts a new one right away." : "The scanner didn't confirm. Copy again to check.");
   } catch (e) { usbSay(String(e)); }
 }
-// Library picker: everything in the record, or one day
+
+// Library: the whole record, recent days, or one day
+const BIG_RECORD = 1500000;
+function localDay(daysAgo) {
+  const d = new Date(Date.now() - daysAgo * 86400000);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
 async function appLibrary(keep) {
   const sum = await APP.invoke("record_summary");
   const sel = $("library");
@@ -438,7 +529,8 @@ async function appLibrary(keep) {
   sel.replaceChildren();
   const add = (value, text) => { const o = document.createElement("option"); o.value = value; o.textContent = text; sel.appendChild(o); };
   add("", "Show: this copy or file");
-  add("*", `Your record: all ${sum.sightings.toLocaleString()} sightings, ${sum.devices.toLocaleString()} devices`);
+  add("*", `Your record: all ${sum.sightings.toLocaleString()} sightings, ${sum.devices.toLocaleString()} devices` + (sum.sightings > BIG_RECORD ? " (slow)" : ""));
+  if (sum.days.length > 1) { add("last:7", "Your record: last 7 days"); add("last:30", "Your record: last 30 days"); }
   for (const d of sum.days) add("day:" + d.day, `${d.day || "No GPS date"}: ${d.sightings.toLocaleString()} sightings, ${d.devices.toLocaleString()} devices`);
   sel.value = [...sel.options].some((o) => o.value === current) ? current : "";
   sel.classList.toggle("hidden", sum.sightings === 0);
@@ -446,22 +538,223 @@ async function appLibrary(keep) {
 }
 async function appShow(value) {
   if (!value) return;
-  const day = value === "*" ? null : value.slice(4);
-  const r = await APP.invoke("record_get", { day });
-  const label = value === "*" ? "your record (all)" : `your record, ${day || "no GPS date"}`;
+  let from = null, to = null, label = "your record (all)";
+  if (value.startsWith("day:")) { from = to = value.slice(4); label = `your record, ${from || "no GPS date"}`; }
+  else if (value.startsWith("last:")) { const n = Number(value.slice(5)); from = localDay(n - 1); label = `your record, last ${n} days`; }
+  setStatus("Loading " + label + "…");
+  const r = await APP.invoke("record_get", { from, to });
   state.files = { log: { name: label, text: r.log } };
   if (r.zones) state.files.zones = { name: "saved zones.txt", text: r.zones };
   if (r.ignored) state.files.ignored = { name: "saved whitelist.txt", text: r.ignored };
   if (r.flagged) state.files.flagged = { name: "saved flagged.txt", text: r.flagged };
   load();
 }
+// Days seen and first-ever time for every device, plus your labels
+async function appStats() {
+  const [stats, meta] = await Promise.all([APP.invoke("device_stats"), APP.invoke("meta_all")]);
+  state.stats = new Map(stats.map((d) => [d.mac, d]));
+  state.recordFirst = stats.reduce((m, d) => (d.first && (!m || d.first < m) ? d.first : m), 0);
+  state.meta = new Map(meta.map((m) => [m.mac, m]));
+  refresh();
+}
+async function appSetMeta(mac, tag, note) {
+  try {
+    await APP.invoke("meta_set", { mac, tag, note });
+    if (tag || note) state.meta.set(mac, { mac, tag, note }); else state.meta.delete(mac);
+    refresh();
+  } catch (e) { setStatus(String(e)); }
+}
+
+// ---- Scanner dialog: lists, firmware, map cache ----
+const dlg = $("scannerDlg");
+const LIST_FILES = [["/whitelist.txt", "tIgnored", "ignored"], ["/flagged.txt", "tFlagged", "flagged"], ["/zones.txt", "tZones", "zones"]];
+const listBase = {};  // what the editor started from, per path: null = unknown
+function dlgPane(name) {
+  document.querySelectorAll("#dlgTabs [data-pane]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.pane === name)));
+  dlg.querySelectorAll("section[data-pane]").forEach((p) => p.classList.toggle("hidden", p.dataset.pane !== name));
+  if (name === "firmware") fwRefresh();
+  if (name === "maps") cacheRefresh();
+}
+document.querySelectorAll("#dlgTabs [data-pane]").forEach((b) => b.addEventListener("click", () => dlgPane(b.dataset.pane)));
+function fillLists(texts, from) {
+  for (const [path, id] of LIST_FILES) {
+    const t = texts[path];
+    listBase[path] = t ?? null;
+    $(id).value = t ?? "";
+    $(id).disabled = t == null;
+    $(id).placeholder = t == null ? "Not known yet: click Load from scanner." : "";
+  }
+  $("listsStatus").textContent = from;
+}
+async function openScanner() {
+  const saved = await APP.invoke("record_lists");
+  fillLists({ "/whitelist.txt": saved.ignored, "/flagged.txt": saved.flagged, "/zones.txt": saved.zones },
+            "Showing the lists saved at your last copy.");
+  updateTaggedButton();
+  dlgPane("lists");
+  dlg.showModal();
+}
+function taggedMissing() {
+  const have = new Set(parseList($("tIgnored").value).map((m) => m.toLowerCase()));
+  return [...state.meta.values()].filter((m) => QUIET_TAGS.includes(m.tag) && !have.has(m.mac)).map((m) => m.mac);
+}
+function updateTaggedButton() {
+  const n = taggedMissing().length;
+  $("addTagged").disabled = !n || $("tIgnored").disabled;
+  $("addTagged").textContent = n ? `Add ${n} device${n === 1 ? "" : "s"} labeled Mine, Household or Neighbor` : "All labeled devices are on the list";
+}
+$("tIgnored").addEventListener("input", updateTaggedButton);
+$("addTagged").addEventListener("click", () => {
+  const t = $("tIgnored").value.replace(/\s*$/, "");
+  $("tIgnored").value = (t ? t + "\n" : "") + taggedMissing().join("\n") + "\n";
+  updateTaggedButton();
+});
+$("listsLoad").addEventListener("click", async () => {
+  try {
+    $("listsStatus").textContent = "Reading the lists on the scanner…";
+    const port = await appPort();
+    const r = await APP.invoke("scanner_lists", { port });
+    if (r.version) state.fwVersion = r.version;
+    fillLists(r.files, "Showing the lists on the scanner now.");
+    updateTaggedButton();
+  } catch (e) { $("listsStatus").textContent = String(e); }
+});
+$("listsSend").addEventListener("click", async () => {
+  const files = {};
+  for (const [path, id] of LIST_FILES) {
+    if (listBase[path] == null) continue;
+    let t = $(id).value;
+    if (t && !t.endsWith("\n")) t += "\n";
+    if (t !== listBase[path]) files[path] = t;
+  }
+  if (!Object.keys(files).length) { $("listsStatus").textContent = "Nothing changed."; return; }
+  try {
+    const port = await appPort();
+    // Don't overwrite changes made on the scanner (Ignore, Flag, Save place) since these were read
+    $("listsStatus").textContent = "Checking the scanner's lists…";
+    const now = await APP.invoke("scanner_lists", { port });
+    const changed = Object.keys(files).filter((p) => (now.files[p] ?? "") !== listBase[p]);
+    if (changed.length) {
+      $("listsStatus").textContent = `${changed.join(", ")} changed on the scanner since these were read. Click Load from scanner, redo your edit, and send again.`;
+      return;
+    }
+    $("listsStatus").textContent = "Sending…";
+    await APP.invoke("scanner_send", { port, files });
+    for (const p of Object.keys(files)) listBase[p] = files[p];
+    $("listsStatus").textContent = `Sent ${Object.keys(files).join(", ")}. The scanner is using them now.`;
+    const saved = await APP.invoke("record_lists");
+    state.files.ignored = saved.ignored != null ? { name: "saved whitelist.txt", text: saved.ignored } : state.files.ignored;
+    state.files.flagged = saved.flagged != null ? { name: "saved flagged.txt", text: saved.flagged } : state.files.flagged;
+    state.files.zones = saved.zones != null ? { name: "saved zones.txt", text: saved.zones } : state.files.zones;
+    if (state.files.log) load();
+  } catch (e) { $("listsStatus").textContent = String(e); }
+});
+
+// Firmware
+async function fwRefresh() {
+  $("fwScanner").textContent = state.fwVersion || "checking…";
+  const box = $("fwBundled");
+  box.replaceChildren();
+  const list = await APP.invoke("firmware_bundled");
+  if (!list.length) box.appendChild(el("span", "No firmware is bundled with this build of the app. Use Install from a file.", "note"));
+  for (const f of list) {
+    const v = f.name.replace(/^protection-scanner-/, "").replace(/\.bin$/, "");
+    const b = el("button", `Install ${v} (comes with the app)`); b.type = "button"; b.className = "primary";
+    b.addEventListener("click", () => fwInstall(`Install firmware ${v}?`, (port) => APP.invoke("flash_bundled", { port, name: f.name })));
+    box.appendChild(b);
+  }
+  try {
+    const port = await appPort();
+    const v = await APP.invoke("scanner_version", { port });
+    state.fwVersion = v || "older than v0.6 (doesn't report its version)";
+  } catch (e) { if (!state.fwVersion) state.fwVersion = "unknown: " + String(e).replace(/^Error: /, ""); }
+  $("fwScanner").textContent = state.fwVersion;
+}
+let flashing = false;
+async function fwInstall(question, run) {
+  if (flashing) return;
+  let port;
+  try { port = await appPort(); } catch (e) { $("fwStatus").textContent = String(e); return; }
+  if (!confirm(`${question}\n\nThe scanner on ${port} restarts when it's done. Keep it plugged in.`)) return;
+  flashing = true;
+  dlg.querySelectorAll("button").forEach((b) => (b.disabled = true));
+  const prog = $("fwProg");
+  prog.classList.remove("hidden"); prog.value = 0;
+  const words = { connecting: "Connecting to the bootloader…", writing: "Writing", verifying: "Checking…", restarting: "Restarting the scanner…" };
+  const unlisten = await APP.listen("flash-progress", (e) => {
+    const { stage, done, total } = e.payload;
+    prog.value = Math.round(100 * done / Math.max(1, total));
+    $("fwStatus").textContent = stage === "writing" ? `Writing ${prog.value}%` : words[stage] || stage;
+  });
+  try {
+    $("fwStatus").textContent = await run(port);
+    state.fwVersion = null;
+    setTimeout(fwRefresh, 6000);
+  } catch (e) {
+    $("fwStatus").textContent = String(e);
+  } finally {
+    unlisten();
+    flashing = false;
+    dlg.querySelectorAll("button").forEach((b) => (b.disabled = false));
+    updateTaggedButton();
+  }
+}
+$("fwPick").addEventListener("click", () => $("fwFile").click());
+$("fwFile").addEventListener("change", async () => {
+  const f = $("fwFile").files[0];
+  $("fwFile").value = "";
+  if (!f) return;
+  const bytes = new Uint8Array(await f.arrayBuffer());
+  fwInstall(`Install ${f.name} (${Math.round(f.size / 1024)} KB)?`,
+            (port) => APP.invoke("flash_file", bytes, { headers: { "x-port": port } }));
+});
+dlg.addEventListener("cancel", (e) => { if (flashing) e.preventDefault(); });
+
+// Map cache
+async function cacheRefresh() {
+  const [n, bytes] = await APP.invoke("tiles_stats");
+  $("cacheStats").textContent = n ? `${n.toLocaleString()} tiles saved, ${(bytes / 1048576).toFixed(1)} MB.` : "No tiles saved yet.";
+}
+$("cacheClear").addEventListener("click", async () => {
+  if (!confirm("Delete all saved map tiles?")) return;
+  await APP.invoke("tiles_clear");
+  tiles.clear();
+  cacheRefresh();
+});
+$("offline").addEventListener("change", () => {
+  localStorage.setItem("ppsOffline", $("offline").checked ? "1" : "0");
+  APP.invoke("tiles_offline", { offline: $("offline").checked });
+  tiles.clear();
+  drawMap();
+});
+
 if (APP) {
+  document.body.classList.add("app");
   document.title = "Protection Scanner";
   usbSay("Your record is kept on this computer only. Plug in the scanner and click Copy from scanner.");
+  $("usbCopy").textContent = "Copy from scanner";
+  $("usbCopy").title = "Copy the log and lists from the scanner over USB and add them to your record";
   $("library").addEventListener("change", () => appShow($("library").value));
   $("portSel").addEventListener("change", () => usbSay("Port " + $("portSel").value + " selected."));
-  // Open with the whole record when there is one
-  appLibrary("*").then((sum) => { if (sum.sightings) appShow("*"); }).catch((e) => usbSay(String(e)));
+  $("scannerBtn").addEventListener("click", () => openScanner().catch((e) => usbSay(String(e))));
+  $("offline").checked = localStorage.getItem("ppsOffline") === "1";
+  APP.invoke("tiles_offline", { offline: $("offline").checked });
+  // Offer to copy when the scanner is plugged in
+  APP.listen("scanner-plugged", (e) => {
+    $("portSel").value = "";
+    $("bannerText").textContent = `Scanner connected (${e.payload.port}). Copy its log into your record?`;
+    $("banner").classList.remove("hidden");
+  });
+  $("bannerCopy").addEventListener("click", appCopy);
+  $("bannerClose").addEventListener("click", () => $("banner").classList.add("hidden"));
+  // Open with the whole record (or the last 30 days when it's very big)
+  appLibrary("*").then(async (sum) => {
+    if (!sum.sightings) return;
+    const start = sum.sightings > BIG_RECORD && sum.days.length > 1 ? "last:30" : "*";
+    $("library").value = start;
+    await appShow(start);
+    await appStats();
+  }).catch((e) => usbSay(String(e)));
 }
 
 // ---- Parsing ----
@@ -565,10 +858,16 @@ function analyze() {
     d.score = Math.round(50 * Math.min(d.places, alertPlaces) / alertPlaces * Math.min(1, far / spreadM)
                          + 25 * Math.min(d.nearMin, dwellMin) / dwellMin
                          + (sig ? sig.points : 0));
-    d.ignored = state.ignored.has(d.mac);
+    const meta = state.meta.get(d.mac);
+    d.tag = meta?.tag || ""; d.note = meta?.note || "";
+    d.ignored = state.ignored.has(d.mac) || QUIET_TAGS.includes(d.tag);
+    const st = state.stats.get(d.mac);
+    d.days = st ? st.days : 0; d.firstEver = st ? st.first : 0; d.lastEver = st ? st.last : 0;
+    // New: the record has earlier data than this view, and none of it has this device
+    d.isNew = !!(st && st.first && state.recordFirst && state.recordFirst < state.viewStart && st.first >= state.viewStart);
     d.maker = makerOf(d);
     d.flagged = flagged.some((f) => d.mac.startsWith(f) || [...d.names].some((n) => n.toLowerCase().startsWith(f)));
-    if (d.flagged) d.score = Math.max(d.score, SCORE_HIGH);
+    if (d.flagged || d.tag === "suspicious") d.score = Math.max(d.score, SCORE_HIGH);
   }
   state.devices = [...byMac.values()];
 }
@@ -603,7 +902,16 @@ function load() {
   state.ignored = new Set(state.files.ignored ? parseList(state.files.ignored.text).map((m) => m.toLowerCase()) : []);
   state.flagged = state.files.flagged ? parseList(state.files.flagged.text) : [];
   state.sessionCount = parsed.sessions;
+  const keep = state.selectAfterLoad;
+  state.selectAfterLoad = null;
   state.selected = null;
+  let vs = 0;
+  for (const r of state.rows) {
+    if (r.hasPos) [r.mx, r.my] = merc(r.lat, r.lon);
+    if (r.utc && (!vs || r.utc < vs)) vs = r.utc;
+  }
+  state.viewStart = vs;
+  replayStop();
 
   // Your track: unique positions in log order, split by power-up
   state.track = [];
@@ -627,6 +935,7 @@ function load() {
   }
   setStatus(parsed.bad ? `${parsed.bad} line(s) could not be read and were skipped.` : "");
   analyze();
+  if (keep) state.selected = state.devices.find((d) => d.mac === keep) || null;
   $("welcome").classList.add("hidden");
   $("results").classList.remove("hidden");
   $("work").classList.remove("hidden");
@@ -675,7 +984,9 @@ function shown() {
     (!$("ftrack").checked || SIGS[d.sig]) &&
     (!$("fmulti").checked || d.score >= SCORE_WATCH || d.flagged) &&
     (!$("fign").checked || !d.ignored) &&
-    (!q || d.mac.includes(q) || d.maker.name.toLowerCase().includes(q) || [...d.names].some((n) => n.toLowerCase().includes(q))));
+    (!$("fnew").checked || d.isNew) &&
+    (!$("freg").checked || d.days >= 3) &&
+    (!q || d.mac.includes(q) || d.maker.name.toLowerCase().includes(q) || d.note.toLowerCase().includes(q) || [...d.names].some((n) => n.toLowerCase().includes(q))));
 }
 function badge(score) {
   const s = document.createElement("span");
@@ -715,10 +1026,13 @@ function renderTable() {
     if (SIGS[d.sig]) { const t = document.createElement("span"); t.className = "tag"; t.textContent = d.sig; name.appendChild(t); }
     if (d.flagged) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "flagged"; name.appendChild(t); }
     if (d.following) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "following"; name.appendChild(t); }
-    if (d.ignored) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "ignored"; name.appendChild(t); }
+    if (d.tag) { const t = document.createElement("span"); t.className = "tag"; t.textContent = d.tag; name.appendChild(t); }
+    else if (d.ignored) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "ignored"; name.appendChild(t); }
+    if (d.isNew) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "new"; name.appendChild(t); }
+    if (d.note) name.title = (name.title || d.name || d.maker.name || d.mac) + " · " + d.note;
     tr.append(sc, td(d.mac, "mono"), name, td(d.type === "ble" ? "BLE" : "WiFi"),
               td(d.places, "num"), td(d.spanKm ? `${d.spanKm.toFixed(2)} km` : "—", "num"),
-              td(fmtMin(d.nearMin), "num"), td(d.count, "num"), td(d.maxRssi, "num"));
+              td(fmtMin(d.nearMin), "num"), td(d.count, "num"), td(d.maxRssi, "num"), td(d.days || "—", "num appOnly"));
     const pick = () => select(d);
     tr.addEventListener("click", pick);
     tr.addEventListener("keydown", (e) => { if (e.key === "Enter") pick(); });
@@ -732,58 +1046,147 @@ document.querySelectorAll("th[data-k]").forEach((th) => th.addEventListener("cli
   state.sortKey = k;
   renderTable();
 }));
-for (const id of ["q", "ftype", "ftrack", "fmulti", "fign"]) $(id).addEventListener("input", renderTable);
-for (const id of ["spacing", "alertPlaces", "dwellMin", "spreadKm"]) $(id).addEventListener("change", () => {
+for (const id of ["q", "ftype", "ftrack", "fmulti", "fign", "fnew", "freg"]) $(id).addEventListener("input", () => { renderTable(); if (state.tab === "makers") renderDetail(); });
+// Score again (settings or labels changed), keeping the selection
+function refresh() {
+  if (!state.rows.length) return;
   const mac = state.selected?.mac;
   analyze();
   state.selected = state.devices.find((d) => d.mac === mac) || null;
   renderTiles(); renderTable(); drawMap(); renderDetail();
-});
+}
+for (const id of ["spacing", "alertPlaces", "dwellMin", "spreadKm"]) $(id).addEventListener("change", refresh);
 
 function select(d) {
   state.selected = state.selected === d ? null : d;
+  if (state.selected) setTab("device");
   renderTable();
   drawMap();
   renderDetail();
 }
 
-// ---- Detail ----
+// ---- Detail: one device, or the makers breakdown ----
+function setTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll("#detail [data-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+}
+document.querySelectorAll("#detail [data-tab]").forEach((b) => b.addEventListener("click", () => { setTab(b.dataset.tab); renderDetail(); }));
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text != null) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
 function renderDetail() {
-  const box = $("detail");
+  const box = $("detailBody");
   const d = state.selected;
   $("mapTitle").textContent = d ? `Map: ${d.name || d.mac}` : "Map";
   box.replaceChildren();
+  if (state.tab === "makers") return renderMakers(box);
   if (!d) {
-    const p = document.createElement("p"); p.className = "muted"; p.style.margin = "0";
-    p.textContent = "Click a device in the table to see where it was seen.";
+    const p = el("p", "Click a device in the table to see where it was seen.", "muted"); p.style.margin = "0";
     box.appendChild(p);
     return;
   }
-  const h = document.createElement("h2");
-  h.textContent = d.name || d.mac;
+  const h = el("h2", d.name || d.mac);
   h.style.margin = "0";
   const dl = document.createElement("dl");
-  const add = (k, v) => { const a = document.createElement("dt"); a.textContent = k; const b = document.createElement("dd"); b.textContent = v; dl.append(a, b); };
+  const add = (k, v) => dl.append(el("dt", k), el("dd", v));
   add("MAC", d.mac);
   if (d.names.size > 1) add("Names", [...d.names].join(", "));
   add("Type", d.type === "ble" ? "Bluetooth LE" : "WiFi access point");
   add("Maker", d.maker.name ? `${d.maker.name} (from ${d.maker.how})` : `unknown: ${d.maker.how}`);
   add("Signature", SIGS[d.sig]?.label || "none");
-  add("Score", `${d.score}${d.flagged ? " (flagged)" : ""}${d.following ? " (following: would alert)" : ""}`);
+  add("Score", `${d.score}${d.flagged ? " (flagged)" : ""}${d.tag === "suspicious" ? " (you labeled it suspicious)" : ""}${d.following ? " (following: would alert)" : ""}`);
   add("Places", `${d.places} outside safe places, ${d.spanKm.toFixed(2)} km apart at most`);
   if (d.inZone) add("In safe places", `${d.inZone} sightings (not counted)`);
   add("Near you", `${fmtMin(d.nearMin)} over ${d.sessions} power-up(s)`);
   if (d.first) add("First / last", `${fmtTime(d.first)} / ${fmtTime(d.last)}`);
   add("Sightings", `${d.count}, best ${d.maxRssi} dBm`);
+  if (APP && d.days) add("In your record", `${d.days} day(s), first ${d.firstEver ? fmtTime(d.firstEver) : "without GPS time"}${d.isNew ? " (new: first time ever)" : ""}`);
   // BLE random addresses: the top bits of the first byte are 11 (static) or 01 (private, rotates)
   if (d.type === "ble" && /^[4-7c-f]/.test(d.mac)) add("Address", "Random: it may change, which starts a new row here");
   box.append(h, dl);
-  if (!d.ignored) {
-    const n = document.createElement("div");
-    n.className = "note";
-    n.textContent = "If this is your own device, add its MAC to whitelist.txt (Ignore on the scanner) so it stops appearing.";
-    box.appendChild(n);
+  if (!APP) {
+    if (!d.ignored) box.appendChild(el("div", "If this is your own device, add its MAC to whitelist.txt (Ignore on the scanner) so it stops appearing.", "note"));
+    return;
   }
+  // Your label and note, kept in the record
+  box.appendChild(el("h3", "Your label"));
+  const tags = el("div", null, "row tags");
+  for (const [value, label] of Object.entries(TAG_LABELS)) {
+    const b = el("button", label);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(d.tag === value));
+    b.title = value === "suspicious" ? "Always scores High" : QUIET_TAGS.includes(value) ? "Hidden and never scored, like the ignore list" : "";
+    b.addEventListener("click", () => appSetMeta(d.mac, value, d.note));
+    tags.appendChild(b);
+  }
+  const note = document.createElement("input");
+  note.type = "text"; note.maxLength = 500; note.value = d.note; note.placeholder = "Note, e.g. Garmin watch";
+  note.setAttribute("aria-label", "Note"); note.style.flex = "1";
+  note.addEventListener("change", () => appSetMeta(d.mac, d.tag, note.value.trim()));
+  tags.appendChild(note);
+  box.appendChild(tags);
+  // Day-by-day history from the whole record
+  box.appendChild(el("h3", "History in your record"));
+  const hist = el("div", "Loading…", "note");
+  box.appendChild(hist);
+  const mac = d.mac;
+  APP.invoke("device_history", { mac }).then((days) => {
+    if (state.selected?.mac !== mac) return;
+    hist.replaceChildren();
+    if (!days.length) { hist.textContent = "Not in your record yet: copy or open a log to add it."; return; }
+    const t = el("table");
+    const head = el("tr");
+    for (const c of ["Day", "Sightings", "Time", "Best signal", ""]) head.appendChild(el("th", c));
+    t.appendChild(head);
+    const time = (u) => new Date(u * 1000).toLocaleTimeString(undefined, { timeStyle: "short" });
+    for (const day of days) {
+      const tr = el("tr");
+      tr.append(el("td", day.day || "No GPS date"), el("td", day.sightings, "num"),
+                el("td", day.first ? `${time(day.first)}–${time(day.last)}` : "—"), el("td", `${day.best_rssi} dBm`, "num"));
+      const go = el("td");
+      if (day.day) {
+        const b = el("button", "Show day"); b.type = "button";
+        b.addEventListener("click", () => { state.selectAfterLoad = mac; $("library").value = "day:" + day.day; appShow("day:" + day.day); });
+        go.appendChild(b);
+      }
+      tr.appendChild(go);
+      t.appendChild(tr);
+    }
+    hist.appendChild(t);
+  }).catch((e) => { hist.textContent = String(e); });
+}
+
+// Makers of the devices the table shows: one bar per maker, most devices first
+function renderMakers(box) {
+  const list = shown();
+  const counts = new Map();
+  let unknown = 0;
+  for (const d of list) {
+    if (!d.maker.name) { unknown++; continue; }
+    counts.set(d.maker.name, (counts.get(d.maker.name) || 0) + 1);
+  }
+  const rows = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  const top = rows.slice(0, 25), rest = rows.slice(25).reduce((t, r) => t + r[1], 0);
+  box.appendChild(el("p", `Makers of the ${list.length.toLocaleString()} devices in the table (filters apply). Click a maker to search for it.`, "note"));
+  if (!top.length) { box.appendChild(el("p", "No makers known for these devices.", "muted")); }
+  const max = top.length ? top[0][1] : 1;
+  const bars = el("div", null, "bars");
+  for (const [name, n] of top) {
+    const b = el("button", name); b.type = "button"; b.title = name;
+    b.addEventListener("click", () => { $("q").value = name.toLowerCase(); renderTable(); renderDetail(); });
+    const bar = el("div", null, "bar");
+    bar.style.width = `${Math.max(1, 100 * n / max)}%`;
+    bar.title = `${name}: ${n} device${n === 1 ? "" : "s"} (${Math.round(100 * n / list.length)}%)`;
+    bars.append(b, bar, el("span", n.toLocaleString(), "n"));
+  }
+  box.appendChild(bars);
+  const notes = [];
+  if (rest) notes.push(`${rest.toLocaleString()} more devices from ${rows.length - 25} other makers.`);
+  if (unknown) notes.push(`${unknown.toLocaleString()} devices have no known maker, mostly phones, watches and earbuds using random addresses.`);
+  if (notes.length) box.appendChild(el("p", notes.join(" "), "note"));
 }
 
 // ---- Map (canvas; optional OpenStreetMap tiles) ----
@@ -818,6 +1221,9 @@ function fitMap() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   view.scale = Math.min((w - 60) / Math.max(b - a, 1e-7), (h - 60) / Math.max(d - c, 1e-7), 256 * 2 ** 18);
 }
+// In the app, tiles go through its cache (works offline for places you've viewed)
+const TILE_BASE = APP ? (navigator.userAgent.includes("Windows") ? "http://tiles.localhost/" : "tiles://localhost/")
+                      : "https://tile.openstreetmap.org/";
 const tiles = new Map();
 let streets = localStorage.getItem("ppsStreets") === "1";
 $("streets").checked = streets;
@@ -837,7 +1243,7 @@ function drawTiles(w, h) {
     if (!img) {
       img = new Image();
       img.onload = () => drawMap();
-      img.src = `https://tile.openstreetmap.org/${key}.png`;
+      img.src = `${TILE_BASE}${key}.png`;
       tiles.set(key, img);
     }
     if (img.complete && img.naturalWidth) {
@@ -862,6 +1268,7 @@ function drawMap() {
   }
   if (streets) drawTiles(w, h);
   const mPerPx = metersPerPx();
+  const density = $("mapMode").value === "density";
   // Safe places
   ctx.setLineDash([6, 5]); ctx.lineWidth = 2; ctx.strokeStyle = css("--s3");
   ctx.font = "12px system-ui"; ctx.textAlign = "center";
@@ -871,8 +1278,12 @@ function drawMap() {
     ctx.fillStyle = css("--text"); ctx.fillText(z.name, x, y - r - 6);
   }
   ctx.setLineDash([]);
-  // Your track, one line per power-up
+  state.hits = [];
+  state.cells = null;
+  if (density) { drawDensity(w, h); drawScale(w, h, mPerPx); return; }
+  // Your track, one line per power-up (during replay: dim, with the part driven so far on top)
   ctx.strokeStyle = streets ? "#bdbdbd" : css("--track"); ctx.lineWidth = 2; ctx.lineJoin = "round";
+  if (replay.on) ctx.globalAlpha = 0.35;
   let prev = null;
   ctx.beginPath();
   for (const r of state.track) {
@@ -881,9 +1292,10 @@ function drawMap() {
     prev = r;
   }
   ctx.stroke();
+  ctx.globalAlpha = 1;
+  if (replay.on) { drawReplay(); drawScale(w, h, mPerPx); return; }
   // Selected device
   const d = state.selected;
-  state.hits = [];
   if (d) {
     ctx.strokeStyle = css("--s1"); ctx.lineWidth = 2;
     const sp = Math.max(50, Number($("spacing").value) || 200);
@@ -900,7 +1312,9 @@ function drawMap() {
       state.hits.push({ x, y, r });
     }
   }
-  // Scale bar
+  drawScale(w, h, mPerPx);
+}
+function drawScale(w, h, mPerPx) {
   const target = mPerPx * 100;
   const nice = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000].find((n) => n >= target * 0.6) || 50000;
   const px = nice / mPerPx;
@@ -921,10 +1335,20 @@ canvas.addEventListener("pointermove", (e) => {
     return;
   }
   const b = canvas.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top;
-  const hit = (state.hits || []).find((p) => Math.hypot(p.x - mx, p.y - my) < 10);
-  if (!hit) { tip.style.display = "none"; return; }
-  const r = hit.r;
-  tip.textContent = `${r.utc ? fmtTime(r.utc) : "power-up " + (r.session + 1) + ", +" + fmtMin(r.ts / 60)} · ${r.rssi} dBm${zoneAt(r.lat, r.lon) ? " · in safe place" : ""}`;
+  let text = null;
+  if (state.cells) {
+    const c = state.cells.get(`${Math.floor(mx / CELL)},${Math.floor(my / CELL)}`);
+    if (c) text = `${c.macs.size.toLocaleString()} device${c.macs.size === 1 ? "" : "s"} heard here (${c.n.toLocaleString()} sightings)`;
+  } else {
+    const hit = (state.hits || []).find((p) => Math.hypot(p.x - mx, p.y - my) < 10);
+    if (hit) {
+      const r = hit.r;
+      const who = hit.d ? `${hit.d.name || hit.d.maker.name || hit.d.mac} · ` : "";
+      text = `${who}${r.utc ? fmtTime(r.utc) : "power-up " + (r.session + 1) + ", +" + fmtMin(r.ts / 60)} · ${r.rssi} dBm${zoneAt(r.lat, r.lon) ? " · in safe place" : ""}`;
+    }
+  }
+  if (!text) { tip.style.display = "none"; return; }
+  tip.textContent = text;
   tip.style.display = "block";
   tip.style.left = Math.min(mx + 12, b.width - tip.offsetWidth - 4) + "px";
   tip.style.top = (my + 12) + "px";
@@ -940,6 +1364,154 @@ canvas.addEventListener("wheel", (e) => {
 }, { passive: false });
 canvas.addEventListener("dblclick", () => { fitMap(); drawMap(); });
 window.addEventListener("resize", () => { if (state.rows.length) drawMap(); });
+
+// ---- Busy places: how many different devices were heard in each square ----
+const CELL = 16;  // pixels
+// Sequential blue, dark (few) to light (many) on the dark surface
+const RAMP = ["#0e3d7e", "#1b64be", "#338ced", "#84b9f3", "#cce3fd"];
+function drawDensity(w, h) {
+  const cells = new Map();
+  const ox = w / 2 - view.cx * view.scale, oy = h / 2 - view.cy * view.scale;
+  for (const r of state.rows) {
+    if (!r.hasPos) continue;
+    const x = ox + r.mx * view.scale, y = oy + r.my * view.scale;
+    if (x < 0 || y < 0 || x >= w || y >= h) continue;
+    const k = `${Math.floor(x / CELL)},${Math.floor(y / CELL)}`;
+    let c = cells.get(k);
+    if (!c) cells.set(k, c = { macs: new Set(), n: 0 });
+    c.macs.add(r.mac); c.n++;
+  }
+  let max = 1;
+  for (const c of cells.values()) max = Math.max(max, c.macs.size);
+  // Log steps: 1, then up to max in five bins
+  const edges = RAMP.map((_, i) => Math.max(1, Math.round(Math.exp(Math.log(max) * i / RAMP.length))));
+  const bin = (n) => { let i = 0; while (i < RAMP.length - 1 && n >= edges[i + 1]) i++; return i; };
+  for (const [k, c] of cells) {
+    const [cx, cy] = k.split(",").map(Number);
+    ctx.fillStyle = RAMP[bin(c.macs.size)];
+    ctx.beginPath(); ctx.roundRect(cx * CELL + 1, cy * CELL + 1, CELL - 2, CELL - 2, 3); ctx.fill();
+  }
+  state.cells = cells;
+  const lg = $("densityLegend");
+  lg.replaceChildren(el("span", "Different devices heard per square:", null));
+  lg.firstChild.style.setProperty("--c", "transparent");
+  const ramp = el("span", null, "ramp");
+  ramp.style.setProperty("--c", "transparent");
+  RAMP.forEach((c, i) => {
+    const sw = el("i"); sw.style.background = c;
+    sw.title = i === RAMP.length - 1 ? `${edges[i]}+` : `${edges[i]}–${Math.max(edges[i], edges[i + 1] - 1)}`;
+    ramp.appendChild(sw);
+  });
+  const lo = el("span", "1"); lo.style.setProperty("--c", "transparent");
+  const hi = el("span", `${max.toLocaleString()}`); hi.style.setProperty("--c", "transparent");
+  lg.append(lo, ramp, hi);
+}
+$("mapMode").addEventListener("change", () => {
+  const density = $("mapMode").value === "density";
+  if (density) replayStop();
+  $("densityLegend").classList.toggle("hidden", !density);
+  $("trackLegend").classList.toggle("hidden", density);
+  drawMap();
+});
+
+// ---- Replay: play the trip back; devices light up as you pass them ----
+const replay = { on: false, playing: false, t: 0, t0: 0, t1: 0, rows: [], raf: 0, last: 0 };
+const WINDOW_S = 120;  // a device stays lit for 2 minutes after it was heard
+function replayStart() {
+  replay.rows = state.rows.filter((r) => r.utc && r.hasPos).sort((a, b) => a.utc - b.utc);
+  if (!replay.rows.length) { setStatus("Replay needs GPS time in the log (firmware v0.6 or later)."); return; }
+  replay.on = true;
+  replay.t0 = replay.rows[0].utc; replay.t1 = replay.rows[replay.rows.length - 1].utc;
+  replay.t = replay.t0;
+  $("mapMode").value = "track";
+  $("densityLegend").classList.add("hidden"); $("trackLegend").classList.remove("hidden");
+  $("replayBar").classList.remove("hidden");
+  $("trackLegend").classList.add("hidden");
+  $("replayBtn").textContent = "End replay";
+  replayPlay(true);
+}
+function replayStop() {
+  if (!replay.on) return;
+  replay.on = false; replay.playing = false;
+  cancelAnimationFrame(replay.raf);
+  $("replayBar").classList.add("hidden");
+  $("trackLegend").classList.toggle("hidden", $("mapMode").value === "density");
+  $("replayBtn").textContent = "Replay";
+  drawMap();
+}
+function replayPlay(on) {
+  replay.playing = on;
+  $("playBtn").textContent = on ? "Pause" : "Play";
+  replay.last = performance.now();
+  if (on) replay.raf = requestAnimationFrame(replayTick); else cancelAnimationFrame(replay.raf);
+  drawMap();
+}
+// First index with utc >= t
+function rIndex(t) {
+  let lo = 0, hi = replay.rows.length;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (replay.rows[m].utc < t) lo = m + 1; else hi = m; }
+  return lo;
+}
+function replayTick(now) {
+  if (!replay.playing) return;
+  const dt = Math.max(0, Math.min(0.25, (now - replay.last) / 1000));
+  replay.last = now;
+  replay.t += dt * Number($("replaySpeed").value);
+  // Skip gaps longer than 10 minutes (the scanner was off or nothing was heard)
+  const next = replay.rows[rIndex(replay.t)];
+  if (next && next.utc - replay.t > 600) replay.t = next.utc - 5;
+  if (replay.t >= replay.t1) { replay.t = replay.t1; replayPlay(false); }
+  drawMap();
+  if (replay.playing) replay.raf = requestAnimationFrame(replayTick);
+}
+function drawReplay() {
+  const t = replay.t, rows = replay.rows;
+  const end = rIndex(t + 0.001);
+  // The trip so far
+  ctx.strokeStyle = css("--text"); ctx.lineWidth = 2; ctx.beginPath();
+  let prev = null, here = null;
+  for (const r of state.track) {
+    if (!r.utc || r.utc > t) continue;
+    const [x, y] = toXY(r.lat, r.lon);
+    if (!prev || prev.session !== r.session) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    prev = r; here = [x, y];
+  }
+  ctx.stroke();
+  // Devices heard in the last 2 minutes: newest brightest; the selected device in orange
+  const seen = new Map();
+  for (let i = rIndex(t - WINDOW_S); i < end; i++) seen.set(rows[i].mac, rows[i]);
+  const byMac = new Map(state.devices.map((d) => [d.mac, d]));
+  for (const r of seen.values()) {
+    const d = byMac.get(r.mac);
+    if (d && d.ignored && $("fign").checked) continue;
+    const [x, y] = toXY(r.lat, r.lon);
+    const sel = state.selected && state.selected.mac === r.mac;
+    ctx.globalAlpha = 0.25 + 0.75 * (1 - (t - r.utc) / WINDOW_S);
+    ctx.beginPath(); ctx.arc(x, y, sel ? 7 : 4, 0, Math.PI * 2);
+    ctx.fillStyle = sel ? css("--s2") : d && d.score >= SCORE_WATCH ? css("--watch") : css("--s1");
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = 2; ctx.strokeStyle = css("--surface"); ctx.stroke();
+    state.hits.push({ x, y, r, d });
+  }
+  // You
+  if (here) {
+    ctx.beginPath(); ctx.arc(here[0], here[1], 7, 0, Math.PI * 2);
+    ctx.fillStyle = css("--text"); ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = css("--surface"); ctx.stroke();
+  }
+  $("replayT").value = Math.round(1000 * (t - replay.t0) / Math.max(1, replay.t1 - replay.t0));
+  $("replayLabel").textContent = `${fmtTime(t)} · ${seen.size} device${seen.size === 1 ? "" : "s"} heard in the last 2 min`;
+}
+$("replayBtn").addEventListener("click", () => (replay.on ? replayStop() : replayStart()));
+$("playBtn").addEventListener("click", () => {
+  if (!replay.playing && replay.t >= replay.t1) replay.t = replay.t0;
+  replayPlay(!replay.playing);
+});
+$("replayT").addEventListener("input", () => {
+  replay.t = replay.t0 + (replay.t1 - replay.t0) * Number($("replayT").value) / 1000;
+  drawMap();
+});
 
 // ---- Exports ----
 function download(name, text, type) {
@@ -957,7 +1529,8 @@ $("rawlog").addEventListener("click", () => {
   if (state.files.log) download("devices.jsonl", state.files.log.text, "application/x-ndjson");
 });
 $("csv").addEventListener("click", () => {
-  const cols = ["score", "mac", "name", "type", "sig", "flagged", "following", "ignored", "places", "spanKm", "nearMin", "sessions", "count", "maxRssi"];
+  const cols = ["score", "mac", "name", "type", "sig", "flagged", "following", "ignored", "places", "spanKm", "nearMin", "sessions", "count", "maxRssi"]
+    .concat(APP ? ["days", "tag", "note"] : []);
   const lines = [cols.join(",")];
   for (const d of shown()) lines.push(cols.map((c) => csvCell(typeof d[c] === "number" ? +d[c].toFixed(3) : d[c])).join(","));
   download("devices-summary.csv", lines.join("\n") + "\n", "text/csv");

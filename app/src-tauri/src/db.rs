@@ -33,6 +33,13 @@ pub fn open(path: &Path) -> rusqlite::Result<Connection> {
          );
          CREATE INDEX IF NOT EXISTS sightings_day ON sightings(day);
          CREATE INDEX IF NOT EXISTS sightings_mac ON sightings(mac);
+         -- Your labels for devices: tag is mine / household / neighbor / suspicious, or ''
+         CREATE TABLE IF NOT EXISTS device_meta (
+             mac TEXT PRIMARY KEY,
+             tag TEXT NOT NULL DEFAULT '',
+             note TEXT NOT NULL DEFAULT '',
+             updated INTEGER NOT NULL
+         );
          -- Latest copy of the scanner's lists: zones, ignored, flagged
          CREATE TABLE IF NOT EXISTS lists (
              name TEXT PRIMARY KEY,
@@ -170,26 +177,21 @@ pub struct Records {
     pub flagged: Option<String>,
 }
 
-/// All sightings, or one local day ("" = sightings without GPS time)
-pub fn records(conn: &Connection, day: Option<&str>) -> rusqlite::Result<Records> {
+/// Sightings between two local days, inclusive (None = no limit). With no limits at all this
+/// includes sightings without GPS time.
+pub fn records(conn: &Connection, from: Option<&str>, to: Option<&str>) -> rusqlite::Result<Records> {
     let mut log = String::new();
-    let mut push = |line: String| {
-        log.push_str(&line);
-        log.push('\n');
+    let (sql, args): (&str, Vec<&str>) = match (from, to) {
+        (None, None) => ("SELECT line FROM sightings ORDER BY id", vec![]),
+        (Some(f), None) => ("SELECT line FROM sightings WHERE day >= ?1 ORDER BY id", vec![f]),
+        (None, Some(t)) => ("SELECT line FROM sightings WHERE day <= ?1 ORDER BY id", vec![t]),
+        (Some(f), Some(t)) => ("SELECT line FROM sightings WHERE day >= ?1 AND day <= ?2 ORDER BY id", vec![f, t]),
     };
-    match day {
-        Some(d) => {
-            let mut stmt = conn.prepare("SELECT line FROM sightings WHERE day = ?1 ORDER BY id")?;
-            for line in stmt.query_map(params![d], |r| r.get::<_, String>(0))? {
-                push(line?);
-            }
-        }
-        None => {
-            let mut stmt = conn.prepare("SELECT line FROM sightings ORDER BY id")?;
-            for line in stmt.query_map([], |r| r.get::<_, String>(0))? {
-                push(line?);
-            }
-        }
+    let mut stmt = conn.prepare(sql)?;
+    let rows = stmt.query_map(rusqlite::params_from_iter(args), |r| r.get::<_, String>(0))?;
+    for line in rows {
+        log.push_str(&line?);
+        log.push('\n');
     }
     Ok(Records {
         log,
@@ -197,6 +199,102 @@ pub fn records(conn: &Connection, day: Option<&str>) -> rusqlite::Result<Records
         ignored: get_list(conn, "ignored")?,
         flagged: get_list(conn, "flagged")?,
     })
+}
+
+pub fn lists(conn: &Connection) -> rusqlite::Result<Records> {
+    Ok(Records {
+        log: String::new(),
+        zones: get_list(conn, "zones")?,
+        ignored: get_list(conn, "ignored")?,
+        flagged: get_list(conn, "flagged")?,
+    })
+}
+
+/// What the whole record knows about each device: days seen, first and last time
+#[derive(Serialize)]
+pub struct DeviceStat {
+    pub mac: String,
+    pub days: i64,
+    pub first: i64,
+    pub last: i64,
+    pub sightings: i64,
+}
+
+pub fn device_stats(conn: &Connection) -> rusqlite::Result<Vec<DeviceStat>> {
+    let mut stmt = conn.prepare(
+        "SELECT mac, COUNT(DISTINCT NULLIF(day, '')), COALESCE(MIN(NULLIF(utc, 0)), 0), MAX(utc), COUNT(*)
+         FROM sightings GROUP BY mac",
+    )?;
+    let rows = stmt.query_map([], |r| {
+        Ok(DeviceStat { mac: r.get(0)?, days: r.get(1)?, first: r.get(2)?, last: r.get(3)?, sightings: r.get(4)? })
+    })?;
+    rows.collect()
+}
+
+/// One device, day by day, across the whole record
+#[derive(Serialize)]
+pub struct HistoryDay {
+    pub day: String,
+    pub sightings: i64,
+    pub first: i64,
+    pub last: i64,
+    pub best_rssi: i64,
+    pub lat: Option<f64>,
+    pub lon: Option<f64>,
+}
+
+pub fn device_history(conn: &Connection, mac: &str) -> rusqlite::Result<Vec<HistoryDay>> {
+    // Position: the sighting with the best signal that day
+    let mut stmt = conn.prepare(
+        "SELECT day, COUNT(*), COALESCE(MIN(NULLIF(utc, 0)), 0), MAX(utc),
+                MAX(CAST(json_extract(line, '$.rssi') AS INTEGER))
+         FROM sightings WHERE mac = ?1 GROUP BY day ORDER BY day DESC",
+    )?;
+    let mut days = stmt
+        .query_map(params![mac], |r| {
+            Ok(HistoryDay { day: r.get(0)?, sightings: r.get(1)?, first: r.get(2)?, last: r.get(3)?,
+                            best_rssi: r.get::<_, Option<i64>>(4)?.unwrap_or(0), lat: None, lon: None })
+        })?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    let mut pos = conn.prepare(
+        "SELECT json_extract(line, '$.lat'), json_extract(line, '$.lon') FROM sightings
+         WHERE mac = ?1 AND day = ?2 AND json_extract(line, '$.lat') != 0
+         ORDER BY CAST(json_extract(line, '$.rssi') AS INTEGER) DESC LIMIT 1",
+    )?;
+    for d in days.iter_mut() {
+        if let Some((lat, lon)) = pos
+            .query_row(params![mac, d.day], |r| Ok((r.get::<_, Option<f64>>(0)?, r.get::<_, Option<f64>>(1)?)))
+            .optional()?
+        {
+            d.lat = lat;
+            d.lon = lon;
+        }
+    }
+    Ok(days)
+}
+
+#[derive(Serialize)]
+pub struct Meta {
+    pub mac: String,
+    pub tag: String,
+    pub note: String,
+}
+
+pub fn all_meta(conn: &Connection) -> rusqlite::Result<Vec<Meta>> {
+    let mut stmt = conn.prepare("SELECT mac, tag, note FROM device_meta WHERE tag != '' OR note != ''")?;
+    let rows = stmt.query_map([], |r| Ok(Meta { mac: r.get(0)?, tag: r.get(1)?, note: r.get(2)? }))?;
+    rows.collect()
+}
+
+pub const TAGS: [&str; 5] = ["", "mine", "household", "neighbor", "suspicious"];
+
+pub fn set_meta(conn: &Connection, mac: &str, tag: &str, note: &str) -> rusqlite::Result<()> {
+    conn.execute(
+        "INSERT INTO device_meta (mac, tag, note, updated) VALUES (?1, ?2, ?3, ?4)
+         ON CONFLICT(mac) DO UPDATE SET tag = excluded.tag, note = excluded.note, updated = excluded.updated",
+        params![mac.to_lowercase(), tag, note, now()],
+    )?;
+    Ok(())
 }
 
 #[cfg(test)]
@@ -224,7 +322,16 @@ mod tests {
         assert_eq!((b.added, b.duplicates), (1, 2));
         let s = summary(&c).unwrap();
         assert_eq!((s.sightings, s.devices, s.imports), (3, 3, 2));
-        assert_eq!(records(&c, Some("2026-12-16")).unwrap().log.lines().count(), 1);
+        assert_eq!(records(&c, Some("2026-12-16"), Some("2026-12-16")).unwrap().log.lines().count(), 1);
+        assert_eq!(records(&c, None, None).unwrap().log.lines().count(), 3);
+        let st = device_stats(&c).unwrap();
+        let one = st.iter().find(|d| d.mac == "aa:bb:cc:dd:ee:01").unwrap();
+        assert_eq!((one.days, one.first, one.sightings), (1, 1_797_435_000, 1));
+        assert_eq!(device_history(&c, "aa:bb:cc:dd:ee:01").unwrap()[0].day, "2026-12-16");
+        set_meta(&c, "AA:BB:CC:DD:EE:01", "mine", "watch").unwrap();
+        set_meta(&c, "aa:bb:cc:dd:ee:01", "household", "watch").unwrap();
+        let m = all_meta(&c).unwrap();
+        assert_eq!((m.len(), m[0].tag.as_str()), (1, "household"));
         std::fs::remove_dir_all(&dir).ok();
     }
 }

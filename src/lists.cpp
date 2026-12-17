@@ -5,8 +5,11 @@
 std::set<String> ownDevices;
 std::set<String> flaggedPrefixes;
 
+// Stored lower case: WiFi MACs arrive upper case and BLE ones lower case
 bool isWhitelisted(const String& mac) {
-    return ownDevices.find(mac) != ownDevices.end();
+    String m = mac;
+    m.toLowerCase();
+    return ownDevices.find(m) != ownDevices.end();
 }
 
 static void createDefaultFlagged() {
@@ -67,7 +70,8 @@ static void loadWhitelist() {
         while (wlFile.available()) {
             String line = wlFile.readStringUntil('\n');
             line.trim();
-            if (line.length() > 0) ownDevices.insert(line);
+            line.toLowerCase();
+            if (line.length() > 0 && !line.startsWith("#")) ownDevices.insert(line);
         }
         wlFile.close();
     }
@@ -87,6 +91,13 @@ static void loadFlagged() {
         flFile.close();
         Serial.printf("Loaded %d flagged prefixes\n", (int)flaggedPrefixes.size());
     }
+}
+
+void listsReload() {
+    ownDevices.clear();
+    flaggedPrefixes.clear();
+    loadWhitelist();
+    loadFlagged();
 }
 
 void listsBegin() {

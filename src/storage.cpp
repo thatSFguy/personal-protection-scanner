@@ -2,6 +2,9 @@
 #include "position.h"
 #include "config.h"
 #include "tracker.h"
+#include "lists.h"
+#include "zones.h"
+#include "ui_screens.h"
 #include <esp_system.h>
 #include <FS.h>
 #include <SD.h>
@@ -100,6 +103,41 @@ static void catFile(const String& path) {
     Serial.printf("\n-----END %s-----\n", path.c_str());
 }
 
+// put <path> <size>: the app replaces one of the list files. Only these paths are accepted.
+// Answers "-----PUT READY-----", then reads exactly <size> raw bytes, writes them to a temporary
+// file, swaps it in and reloads the lists, and answers "-----PUT OK <path>-----" or
+// "-----PUT FAIL <reason>-----".
+static void putFile(const String& args) {
+    int sp = args.indexOf(' ');
+    String path = sp < 0 ? args : args.substring(0, sp);
+    long size = sp < 0 ? -1 : args.substring(sp + 1).toInt();
+    if (path != "/whitelist.txt" && path != "/flagged.txt" && path != "/zones.txt") {
+        Serial.println("-----PUT FAIL path not allowed-----");
+        return;
+    }
+    if (size < 0 || size > 32768) { Serial.println("-----PUT FAIL bad size-----"); return; }
+    String tmp = path + ".new";
+    File f = SD.open(tmp, FILE_WRITE);
+    if (!f) { Serial.println("-----PUT FAIL cannot write-----"); return; }
+    Serial.println("-----PUT READY-----");
+    long got = 0;
+    unsigned long last = millis();
+    uint8_t buf[256];
+    while (got < size && millis() - last < 5000) {
+        int avail = Serial.available();
+        if (avail <= 0) { delay(1); continue; }
+        int n = Serial.read(buf, min((long)sizeof(buf), min((long)avail, size - got)));
+        if (n > 0) { f.write(buf, n); got += n; last = millis(); }
+    }
+    f.close();
+    if (got != size) { SD.remove(tmp); Serial.println("-----PUT FAIL timed out-----"); return; }
+    SD.remove(path);
+    if (!SD.rename(tmp, path)) { Serial.println("-----PUT FAIL rename-----"); return; }
+    if (path == "/zones.txt") zonesBegin(); else listsReload();
+    uiInvalidate();
+    Serial.printf("-----PUT OK %s-----\n", path.c_str());
+}
+
 void storageSerialCommands() {
     static String line;
     while (Serial.available()) {
@@ -109,6 +147,8 @@ void storageSerialCommands() {
         if (line.length() && sdReady) {
             if (line == "ls") listFiles();
             else if (line.startsWith("cat ")) catFile(line.substring(4));
+            else if (line.startsWith("put ")) putFile(line.substring(4));
+            else if (line == "version") Serial.printf("-----VERSION %s-----\n", FW_VERSION);
             else if (line == "clearlog") {
                 clearLog();
                 clearLoggedCells();  // log each device again from now on

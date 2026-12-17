@@ -19,6 +19,8 @@ serde_json = "1"
 serialport = "4"
 rusqlite = { version = "0.32", features = ["bundled"] }
 sha2 = "0.10"
+espflash = { version = "4.7", default-features = false, features = ["serialport"] }
+ureq = "3"
 
 [profile.release]
 codegen-units = 1

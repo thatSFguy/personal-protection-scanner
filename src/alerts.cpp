@@ -133,7 +133,9 @@ void setWatched(const String& mac, bool on) {
 }
 
 void whitelistDevice(const String& mac) {
-    ownDevices.insert(mac);
+    String m = mac;
+    m.toLowerCase();
+    ownDevices.insert(m);
     saveWhitelist();
     forgetDevice(mac);
     watched.erase(mac);

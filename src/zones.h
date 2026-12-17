@@ -17,7 +17,7 @@ extern const int ZONE_NAME_COUNT;
 extern const int ZONE_RADII[];           // radius choices in meters
 extern const int ZONE_RADIUS_COUNT;
 
-void zonesBegin();   // load /zones.txt
+void zonesBegin();   // load /zones.txt (again: replaces the zones in memory)
 void saveZones();
 
 // Index of the zone we are in, or -1: inside its GPS circle (when there is a fix),

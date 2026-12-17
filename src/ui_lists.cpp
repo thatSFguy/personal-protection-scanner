@@ -135,6 +135,7 @@ struct ListsScreen : Screen {
         }
         int idx = rowIndex[r];
         if (idx < 0) return;
+        if (tabIdx == PLACES ? idx >= (int)zones.size() : idx >= (int)items.size()) return;  // lists reloaded
 
         if (removeRect(r).hit(x, y)) {
             undoTab = tabIdx;

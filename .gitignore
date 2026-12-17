@@ -19,3 +19,6 @@ docs/vendors.js
 # Desktop app build output
 app/src-tauri/target/
 app/src-tauri/gen/
+
+# Firmware bundled into the app (built by app/tools/bundle_firmware.py)
+app/src-tauri/firmware/*.bin
