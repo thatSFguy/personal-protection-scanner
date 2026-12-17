@@ -99,3 +99,5 @@ For educational and personal security use. Follow local laws on radio monitoring
 
 ## Releasing a new version
 - **Remind the user first:** before bumping the version or starting a release build (an `app-v*` tag or the app workflow), ask them to download a fresh `oui.csv` from https://standards-oui.ieee.org/oui/oui.csv in a browser (the server refuses scripts; don't try to fetch it) and put it in the scratchpad or the repo folder. Then run `python3 docs/tools/make_vendors.py <path/to/oui.csv>` (it also fetches the latest Bluetooth SIG lists) and commit `docs/vendors.js` before building. Don't commit `oui.csv` itself.
+- To release, push the tag (`git tag app-vX.Y.Z && git push origin app-vX.Y.Z`): CI builds all three systems into a draft; add notes, attach the firmware .bin from the run's artifact, then publish. If a draft came from "Run workflow" instead, publishing it creates the tag, which starts a second, duplicate build: cancel that run.
+- Bump the version in app/src-tauri/tauri.conf.json and Cargo.toml first; release names come from it.
