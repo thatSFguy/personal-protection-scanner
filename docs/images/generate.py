@@ -348,7 +348,105 @@ def screens():
     return svg(W, H, "\n".join(b), "Illustrations of three device screens in portrait: Home with a Watching status tile and top devices, the Devices list sorted by score, and a Tracker Nearby alert")
 
 
-for name, fn in (("architecture", architecture), ("places", places), ("score", score), ("alert-flow", alert_flow), ("screens", screens)):
+# ---------------------------------------------------------------- XIAO wiring
+NET_COLOR = {"3V3": S2, "GND": MUTED, "SDA": S3, "SCL": S3}
+
+
+def net(x, y, name, anchor="start"):
+    """Net label pill; labels with the same name are connected"""
+    w = 78
+    x0 = x if anchor == "start" else x - w
+    c = NET_COLOR.get(name, S1)
+    return (f'<rect x="{x0}" y="{y - 10}" width="{w}" height="20" rx="10" fill="{PANEL2}" stroke="{c}" stroke-width="1.4"/>'
+            + text(x0 + w / 2, y + 4.5, name, 11.5, TEXT, 600, "middle", MONO))
+
+
+def part(x, y, w, title, lines, pins, side, accent):
+    """A component box with pins on one side ("right" or "left"), each to a net label"""
+    h = 44 + len(lines) * 16 + len(pins) * 26 + 6
+    b = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{PANEL}" stroke="{LINE}"/>',
+         f'<rect x="{x}" y="{y + 12}" width="4" height="{h - 24}" rx="2" fill="{accent}"/>',
+         text(x + 16, y + 26, title, 14.5, TEXT, 600)]
+    for i, l in enumerate(lines):
+        b.append(text(x + 16, y + 46 + i * 16, l, 12, MUTED))
+    py = y + 44 + len(lines) * 16 + 14
+    for pin, n in pins:
+        if side == "right":
+            b.append(text(x + w - 10, py + 4, pin, 12, TEXT, 400, "end", MONO))
+            if n:
+                b.append(f'<line x1="{x + w}" y1="{py}" x2="{x + w + 16}" y2="{py}" stroke="{MUTED}" stroke-width="1.6"/>')
+                b.append(net(x + w + 18, py, n))
+        else:
+            b.append(text(x + 10, py + 4, pin, 12, TEXT, 400, "start", MONO))
+            if n:
+                b.append(f'<line x1="{x - 16}" y1="{py}" x2="{x}" y2="{py}" stroke="{MUTED}" stroke-width="1.6"/>')
+                b.append(net(x - 18, py, n, "end"))
+        py += 26
+    return "\n".join(b), h
+
+
+def xiao_wiring():
+    W, H = 1110, 640
+    b = [text(30, 42, "Pocket build: XIAO ESP32-S3 wiring", 22, TEXT, 700),
+         text(30, 66, "Pins with the same label are connected. Everything runs on 3V3; the XIAO is powered over USB-C.", 13.5, MUTED)]
+    # The XIAO, USB-C at the top; pins as on the board (left D0-D6, right 5V, GND, 3V3, D10-D7)
+    bx, by, bw, bh = 490, 110, 180, 400
+    b.append(f'<rect x="{bx + 62}" y="{by - 14}" width="56" height="22" rx="6" fill="{PANEL2}" stroke="{LINE}"/>')
+    b.append(text(bx + 90, by + 1, "USB-C", 10.5, MUTED, 600, "middle"))
+    b.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="12" fill="{PANEL}" stroke="{S1}" stroke-width="1.6"/>')
+    b.append(text(bx + bw / 2, by + 34, "Seeed XIAO", 15, TEXT, 700, "middle"))
+    b.append(text(bx + bw / 2, by + 52, "ESP32-S3", 15, TEXT, 700, "middle"))
+    b.append(text(bx + bw / 2, by + bh - 18, "BOOT button: same as D2", 10.5, MUTED, 400, "middle"))
+    left = [("D0", "GPIO1", None), ("D1", "GPIO2", "BUZZER"), ("D2", "GPIO3", "BUTTON"), ("D3", "GPIO4", None),
+            ("D4", "GPIO5", "SDA"), ("D5", "GPIO6", "SCL"), ("D6", "GPIO43", "GPS_RX")]
+    right = [("5V", "", None), ("GND", "", "GND"), ("3V3", "", "3V3"), ("D10", "GPIO9", None),
+             ("D9", "GPIO8", None), ("D8", "GPIO7", None), ("D7", "GPIO44", "GPS_TX")]
+    for i, (pin, gpio, n) in enumerate(left):
+        y = by + 92 + i * 44
+        b.append(text(bx + 12, y + 4, pin, 13, TEXT if n else MUTED, 600, "start", MONO))
+        if gpio:
+            b.append(text(bx + 46, y + 4, gpio, 10.5, MUTED, 400, "start", MONO))
+        if n:
+            b.append(f'<line x1="{bx - 20}" y1="{y}" x2="{bx}" y2="{y}" stroke="{MUTED}" stroke-width="1.6"/>')
+            b.append(net(bx - 22, y, n, "end"))
+    for i, (pin, gpio, n) in enumerate(right):
+        y = by + 92 + i * 44
+        b.append(text(bx + bw - 12, y + 4, pin, 13, TEXT if n else MUTED, 600, "end", MONO))
+        if gpio:
+            b.append(text(bx + bw - 48, y + 4, gpio, 10.5, MUTED, 400, "end", MONO))
+        if n:
+            b.append(f'<line x1="{bx + bw}" y1="{y}" x2="{bx + bw + 20}" y2="{y}" stroke="{MUTED}" stroke-width="1.6"/>')
+            b.append(net(bx + bw + 22, y, n))
+    # Left column: buzzer, button, display
+    x0, w0 = 30, 210
+    s_, h = part(x0, 100, w0, "Piezo buzzer", ["Passive, driven straight", "from the pin (no transistor)"],
+                 [("+", "BUZZER"), ("-", "GND")], "right", S2)
+    b.append(s_)
+    s_, h2 = part(x0, 100 + h + 20, w0, "Push button", ["To GND; the internal", "pull-up is used (no resistor)"],
+                  [("1", "BUTTON"), ("2", "GND")], "right", S2)
+    b.append(s_)
+    s_, _ = part(x0, 100 + h + h2 + 40, w0, "OLED 128x64", ["SH1106 driver, I2C 0x3C"],
+                 [("GND", "GND"), ("VCC", "3V3"), ("SCL", "SCL"), ("SDA", "SDA")], "right", S3)
+    b.append(s_)
+    # Right column: GPS and power
+    x1, w1 = 870, 210
+    s_, h = part(x1, 100, w1, "GPS: GT-U7", ["u-blox compatible, 9600 baud", "VCC 3.3-5 V; antenna on IPEX"],
+                 [("VCC", "3V3"), ("GND", "GND"), ("TXD", "GPS_TX"), ("RXD", "GPS_RX"), ("PPS", None)], "left", S1)
+    b.append(s_)
+    py = 100 + h + 20
+    b.append(f'<rect x="{x1}" y="{py}" width="{w1}" height="118" rx="10" fill="{PANEL}" stroke="{LINE}"/>')
+    b.append(f'<rect x="{x1}" y="{py + 12}" width="4" height="94" rx="2" fill="{OK}"/>')
+    b.append(text(x1 + 16, py + 26, "Power", 14.5, TEXT, 600))
+    for i, l in enumerate(["USB-C power bank into the", "XIAO. No battery inside; the", "XIAO's BAT pads would take", "a LiPo with its own charger."]):
+        b.append(text(x1 + 16, py + 46 + i * 16, l, 12, MUTED))
+    b.append(text(30, H - 20, "GPS TXD goes to the XIAO's receive pin (D7) and GPS RXD to its transmit pin (D6). "
+                  "D6 is optional: the firmware only listens to the GPS.", 12.5, MUTED))
+    return svg(W, H, "\n".join(b), "Wiring of the XIAO ESP32-S3 build: piezo buzzer on D1, push button on D2 to ground, "
+               "SH1106 OLED on I2C D4 SDA and D5 SCL, GT-U7 GPS TXD to D7 and RXD to D6, all powered from 3V3, "
+               "and the board powered by a USB-C power bank")
+
+
+for name, fn in (("architecture", architecture), ("xiao-wiring", xiao_wiring), ("places", places), ("score", score), ("alert-flow", alert_flow), ("screens", screens)):
     with open(os.path.join(OUT, name + ".svg"), "w") as f:
         f.write(fn())
     print("wrote", name)

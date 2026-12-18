@@ -159,6 +159,17 @@ Hold it in **portrait** with the GPS antenna at the top; landscape and both upsi
 
 The same scanner also builds for a [Seeed XIAO ESP32-S3](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) with a 0.96"/1.3" 128×64 SH1106 OLED: smaller than the CYD, with no touch screen and no SD card. Scanning, places, scoring, signatures, alerts and the log all work the same; the screen and storage differ.
 
+![XIAO ESP32-S3 wiring: piezo buzzer on D1, button on D2 to GND, SH1106 OLED on D4 (SDA) and D5 (SCL), GT-U7 GPS TXD to D7 and RXD to D6, all on 3V3, powered by a USB-C power bank](docs/images/xiao-wiring.svg)
+
+| Part | Notes |
+|---|---|
+| [Seeed XIAO ESP32-S3](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) | 8 MB flash (the plain or Sense version) |
+| 128×64 OLED, SH1106 driver, I2C | usually sold as 1.3"; a 0.96" SSD1306 needs a one-line change in `src/oled/ui_oled.cpp` |
+| GPS module: GT-U7 | u-blox compatible, 3.3-5 V, 9600 baud; a NEO-6M breakout wires the same |
+| Passive piezo buzzer | straight from the pin. A magnetic buzzer draws more current: drive it through a transistor |
+| Momentary push button | to GND; the internal pull-up is used |
+| USB-C power bank and cable | no battery inside the build |
+
 | Part | XIAO pin |
 |---|---|
 | OLED SDA / SCL | D4 (GPIO5) / D5 (GPIO6) |

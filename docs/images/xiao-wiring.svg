@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="640" viewBox="0 0 1110 640" role="img" aria-label="Wiring of the XIAO ESP32-S3 build: piezo buzzer on D1, push button on D2 to ground, SH1106 OLED on I2C D4 SDA and D5 SCL, GT-U7 GPS TXD to D7 and RXD to D6, all powered from 3V3, and the board powered by a USB-C power bank" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Wiring of the XIAO ESP32-S3 build: piezo buzzer on D1, push button on D2 to ground, SH1106 OLED on I2C D4 SDA and D5 SCL, GT-U7 GPS TXD to D7 and RXD to D6, all powered from 3V3, and the board powered by a USB-C power bank</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#9c9c9c"/>
+  </marker>
+</defs>
+<rect width="1110" height="640" rx="14" fill="#191919"/>
+<text x="30" y="42" font-size="22" fill="#efefef" font-weight="700" text-anchor="start">Pocket build: XIAO ESP32-S3 wiring</text>
+<text x="30" y="66" font-size="13.5" fill="#9c9c9c" font-weight="400" text-anchor="start">Pins with the same label are connected. Everything runs on 3V3; the XIAO is powered over USB-C.</text>
+<rect x="552" y="96" width="56" height="22" rx="6" fill="#2f2f2f" stroke="#3a3a3a"/>
+<text x="580" y="111" font-size="10.5" fill="#9c9c9c" font-weight="600" text-anchor="middle">USB-C</text>
+<rect x="490" y="110" width="180" height="400" rx="12" fill="#242424" stroke="#338ced" stroke-width="1.6"/>
+<text x="580.0" y="144" font-size="15" fill="#efefef" font-weight="700" text-anchor="middle">Seeed XIAO</text>
+<text x="580.0" y="162" font-size="15" fill="#efefef" font-weight="700" text-anchor="middle">ESP32-S3</text>
+<text x="580.0" y="492" font-size="10.5" fill="#9c9c9c" font-weight="400" text-anchor="middle">BOOT button: same as D2</text>
+<text x="502" y="206" font-size="13" fill="#9c9c9c" font-weight="600" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D0</text>
+<text x="536" y="206" font-size="10.5" fill="#9c9c9c" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPIO1</text>
+<text x="502" y="250" font-size="13" fill="#efefef" font-weight="600" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D1</text>
+<text x="536" y="250" font-size="10.5" fill="#9c9c9c" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPIO2</text>
+<line x1="470" y1="246" x2="490" y2="246" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="390" y="236" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#338ced" stroke-width="1.4"/><text x="429.0" y="250.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">BUZZER</text>
+<text x="502" y="294" font-size="13" fill="#efefef" font-weight="600" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D2</text>
+<text x="536" y="294" font-size="10.5" fill="#9c9c9c" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPIO3</text>
+<line x1="470" y1="290" x2="490" y2="290" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="390" y="280" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#338ced" stroke-width="1.4"/><text x="429.0" y="294.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">BUTTON</text>
+<text x="502" y="338" font-size="13" fill="#9c9c9c" font-weight="600" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D3</text>
+<text x="536" y="338" font-size="10.5" fill="#9c9c9c" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPIO4</text>
+<text x="502" y="382" font-size="13" fill="#efefef" font-weight="600" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D4</text>
+<text x="536" y="382" font-size="10.5" fill="#9c9c9c" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPIO5</text>
+<line x1="470" y1="378" x2="490" y2="378" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="390" y="368" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#00a888" stroke-width="1.4"/><text x="429.0" y="382.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">SDA</text>
+<text x="502" y="426" font-size="13" fill="#efefef" font-weight="600" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D5</text>
+<text x="536" y="426" font-size="10.5" fill="#9c9c9c" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPIO6</text>
+<line x1="470" y1="422" x2="490" y2="422" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="390" y="412" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#00a888" stroke-width="1.4"/><text x="429.0" y="426.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">SCL</text>
+<text x="502" y="470" font-size="13" fill="#efefef" font-weight="600" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D6</text>
+<text x="536" y="470" font-size="10.5" fill="#9c9c9c" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPIO43</text>
+<line x1="470" y1="466" x2="490" y2="466" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="390" y="456" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#338ced" stroke-width="1.4"/><text x="429.0" y="470.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPS_RX</text>
+<text x="658" y="206" font-size="13" fill="#9c9c9c" font-weight="600" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">5V</text>
+<text x="658" y="250" font-size="13" fill="#efefef" font-weight="600" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GND</text>
+<line x1="670" y1="246" x2="690" y2="246" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="692" y="236" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#9c9c9c" stroke-width="1.4"/><text x="731.0" y="250.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GND</text>
+<text x="658" y="294" font-size="13" fill="#efefef" font-weight="600" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">3V3</text>
+<line x1="670" y1="290" x2="690" y2="290" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="692" y="280" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#e76624" stroke-width="1.4"/><text x="731.0" y="294.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">3V3</text>
+<text x="658" y="338" font-size="13" fill="#9c9c9c" font-weight="600" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D10</text>
+<text x="622" y="338" font-size="10.5" fill="#9c9c9c" font-weight="400" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPIO9</text>
+<text x="658" y="382" font-size="13" fill="#9c9c9c" font-weight="600" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D9</text>
+<text x="622" y="382" font-size="10.5" fill="#9c9c9c" font-weight="400" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPIO8</text>
+<text x="658" y="426" font-size="13" fill="#9c9c9c" font-weight="600" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D8</text>
+<text x="622" y="426" font-size="10.5" fill="#9c9c9c" font-weight="400" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPIO7</text>
+<text x="658" y="470" font-size="13" fill="#efefef" font-weight="600" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D7</text>
+<text x="622" y="470" font-size="10.5" fill="#9c9c9c" font-weight="400" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPIO44</text>
+<line x1="670" y1="466" x2="690" y2="466" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="692" y="456" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#338ced" stroke-width="1.4"/><text x="731.0" y="470.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPS_TX</text>
+<rect x="30" y="100" width="210" height="134" rx="10" fill="#242424" stroke="#3a3a3a"/>
+<rect x="30" y="112" width="4" height="110" rx="2" fill="#e76624"/>
+<text x="46" y="126" font-size="14.5" fill="#efefef" font-weight="600" text-anchor="start">Piezo buzzer</text>
+<text x="46" y="146" font-size="12" fill="#9c9c9c" font-weight="400" text-anchor="start">Passive, driven straight</text>
+<text x="46" y="162" font-size="12" fill="#9c9c9c" font-weight="400" text-anchor="start">from the pin (no transistor)</text>
+<text x="230" y="194" font-size="12" fill="#efefef" font-weight="400" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">+</text>
+<line x1="240" y1="190" x2="256" y2="190" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="258" y="180" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#338ced" stroke-width="1.4"/><text x="297.0" y="194.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">BUZZER</text>
+<text x="230" y="220" font-size="12" fill="#efefef" font-weight="400" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">-</text>
+<line x1="240" y1="216" x2="256" y2="216" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="258" y="206" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#9c9c9c" stroke-width="1.4"/><text x="297.0" y="220.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GND</text>
+<rect x="30" y="254" width="210" height="134" rx="10" fill="#242424" stroke="#3a3a3a"/>
+<rect x="30" y="266" width="4" height="110" rx="2" fill="#e76624"/>
+<text x="46" y="280" font-size="14.5" fill="#efefef" font-weight="600" text-anchor="start">Push button</text>
+<text x="46" y="300" font-size="12" fill="#9c9c9c" font-weight="400" text-anchor="start">To GND; the internal</text>
+<text x="46" y="316" font-size="12" fill="#9c9c9c" font-weight="400" text-anchor="start">pull-up is used (no resistor)</text>
+<text x="230" y="348" font-size="12" fill="#efefef" font-weight="400" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1</text>
+<line x1="240" y1="344" x2="256" y2="344" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="258" y="334" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#338ced" stroke-width="1.4"/><text x="297.0" y="348.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">BUTTON</text>
+<text x="230" y="374" font-size="12" fill="#efefef" font-weight="400" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">2</text>
+<line x1="240" y1="370" x2="256" y2="370" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="258" y="360" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#9c9c9c" stroke-width="1.4"/><text x="297.0" y="374.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GND</text>
+<rect x="30" y="408" width="210" height="170" rx="10" fill="#242424" stroke="#3a3a3a"/>
+<rect x="30" y="420" width="4" height="146" rx="2" fill="#00a888"/>
+<text x="46" y="434" font-size="14.5" fill="#efefef" font-weight="600" text-anchor="start">OLED 128x64</text>
+<text x="46" y="454" font-size="12" fill="#9c9c9c" font-weight="400" text-anchor="start">SH1106 driver, I2C 0x3C</text>
+<text x="230" y="486" font-size="12" fill="#efefef" font-weight="400" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GND</text>
+<line x1="240" y1="482" x2="256" y2="482" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="258" y="472" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#9c9c9c" stroke-width="1.4"/><text x="297.0" y="486.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GND</text>
+<text x="230" y="512" font-size="12" fill="#efefef" font-weight="400" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">VCC</text>
+<line x1="240" y1="508" x2="256" y2="508" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="258" y="498" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#e76624" stroke-width="1.4"/><text x="297.0" y="512.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">3V3</text>
+<text x="230" y="538" font-size="12" fill="#efefef" font-weight="400" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">SCL</text>
+<line x1="240" y1="534" x2="256" y2="534" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="258" y="524" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#00a888" stroke-width="1.4"/><text x="297.0" y="538.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">SCL</text>
+<text x="230" y="564" font-size="12" fill="#efefef" font-weight="400" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">SDA</text>
+<line x1="240" y1="560" x2="256" y2="560" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="258" y="550" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#00a888" stroke-width="1.4"/><text x="297.0" y="564.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">SDA</text>
+<rect x="870" y="100" width="210" height="212" rx="10" fill="#242424" stroke="#3a3a3a"/>
+<rect x="870" y="112" width="4" height="188" rx="2" fill="#338ced"/>
+<text x="886" y="126" font-size="14.5" fill="#efefef" font-weight="600" text-anchor="start">GPS: GT-U7</text>
+<text x="886" y="146" font-size="12" fill="#9c9c9c" font-weight="400" text-anchor="start">u-blox compatible, 9600 baud</text>
+<text x="886" y="162" font-size="12" fill="#9c9c9c" font-weight="400" text-anchor="start">VCC 3.3-5 V; antenna on IPEX</text>
+<text x="880" y="194" font-size="12" fill="#efefef" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">VCC</text>
+<line x1="854" y1="190" x2="870" y2="190" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="774" y="180" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#e76624" stroke-width="1.4"/><text x="813.0" y="194.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">3V3</text>
+<text x="880" y="220" font-size="12" fill="#efefef" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GND</text>
+<line x1="854" y1="216" x2="870" y2="216" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="774" y="206" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#9c9c9c" stroke-width="1.4"/><text x="813.0" y="220.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GND</text>
+<text x="880" y="246" font-size="12" fill="#efefef" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">TXD</text>
+<line x1="854" y1="242" x2="870" y2="242" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="774" y="232" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#338ced" stroke-width="1.4"/><text x="813.0" y="246.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPS_TX</text>
+<text x="880" y="272" font-size="12" fill="#efefef" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">RXD</text>
+<line x1="854" y1="268" x2="870" y2="268" stroke="#9c9c9c" stroke-width="1.6"/>
+<rect x="774" y="258" width="78" height="20" rx="10" fill="#2f2f2f" stroke="#338ced" stroke-width="1.4"/><text x="813.0" y="272.5" font-size="11.5" fill="#efefef" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GPS_RX</text>
+<text x="880" y="298" font-size="12" fill="#efefef" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">PPS</text>
+<rect x="870" y="332" width="210" height="118" rx="10" fill="#242424" stroke="#3a3a3a"/>
+<rect x="870" y="344" width="4" height="94" rx="2" fill="#28be5a"/>
+<text x="886" y="358" font-size="14.5" fill="#efefef" font-weight="600" text-anchor="start">Power</text>
+<text x="886" y="378" font-size="12" fill="#9c9c9c" font-weight="400" text-anchor="start">USB-C power bank into the</text>
+<text x="886" y="394" font-size="12" fill="#9c9c9c" font-weight="400" text-anchor="start">XIAO. No battery inside; the</text>
+<text x="886" y="410" font-size="12" fill="#9c9c9c" font-weight="400" text-anchor="start">XIAO&#x27;s BAT pads would take</text>
+<text x="886" y="426" font-size="12" fill="#9c9c9c" font-weight="400" text-anchor="start">a LiPo with its own charger.</text>
+<text x="30" y="620" font-size="12.5" fill="#9c9c9c" font-weight="400" text-anchor="start">GPS TXD goes to the XIAO&#x27;s receive pin (D7) and GPS RXD to its transmit pin (D6). D6 is optional: the firmware only listens to the GPS.</text>
+</svg>
