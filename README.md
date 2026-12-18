@@ -155,7 +155,7 @@ Most CYD headers are small 1.25 mm JST-style sockets; check the pitch on your bo
 
 Hold it in **portrait** with the GPS antenna at the top; landscape and both upside-down orientations are available in Settings.
 
-### Pocket build: XIAO ESP32-S3 (in progress)
+### Pocket build: XIAO ESP32-S3
 
 The same scanner also builds for a [Seeed XIAO ESP32-S3](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) with a 0.96"/1.3" 128×64 SH1106 OLED: smaller than the CYD, with no touch screen and no SD card. Scanning, places, scoring, signatures, alerts and the log all work the same; the screen and storage differ.
 
@@ -184,7 +184,7 @@ Pins are build flags in the `xiao-esp32s3` section of `platformio.ini`. Not sure
 - **One button.** A button on D2 drives the screen (the XIAO's own BOOT button works too, but it's tiny and hard to press in a case). Press: next page (status, top devices, surveillance), or OK on an alert. Hold for 1.5 seconds: on an alert, Ignore that device; on the status page, save a safe place here; on top devices, change the buzzer (Off, Low, High); on surveillance, turn camera alerts on or off.
 - **The rest from the app.** Settings without a button action, such as alert places and tracker minutes, stay at their defaults or come from `config.txt`. The buzzer starts at Low. A rising chirp at startup means the scanner is ready.
 
-This build compiles and the app can install it, but it hasn't been tested on a XIAO yet.
+Tested on a XIAO: boot, GPS fix, WiFi and Bluetooth scanning, the log in flash, serial copy, the screen, the button and the buzzer. Not yet tried on it: a drive with alerts, and copying, sending lists and installing firmware from the desktop app.
 
 ## Build and flash
 
