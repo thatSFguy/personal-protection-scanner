@@ -8,7 +8,7 @@ fn main() {
     }
     let data = std::fs::read(&args[2]).expect("read image");
     let mut last = "";
-    let result = protection_scanner_lib::flash::flash(&args[1], &data, &mut |stage, done, total| {
+    let result = protection_scanner_lib::flash::flash(&args[1], &[data], &mut |stage, done, total| {
         if stage != last || done == total {
             eprintln!("{stage} {done}/{total}");
             last = stage;

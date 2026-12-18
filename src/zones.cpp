@@ -1,7 +1,6 @@
 #include "zones.h"
 #include "position.h"
 #include "storage.h"
-#include <SD.h>
 #include <cmath>
 #include <map>
 #include <algorithm>
@@ -64,8 +63,8 @@ double distanceM(double lat1, double lon1, double lat2, double lon2) {
 void zonesBegin() {
     zones.clear();
     currentZone = -1;   // checked again within 2 s
-    if (!sdReady || !SD.exists(ZONES_PATH)) return;
-    File f = SD.open(ZONES_PATH, FILE_READ);
+    if (!storageReady || !files().exists(ZONES_PATH)) return;
+    File f = files().open(ZONES_PATH, FILE_READ);
     if (!f) return;
     // One zone per line: name,lat,lon,radiusM[,bssid;bssid;...]
     while (f.available()) {
@@ -99,8 +98,8 @@ void zonesBegin() {
 }
 
 void saveZones() {
-    if (!sdReady) return;
-    File f = SD.open(ZONES_PATH, FILE_WRITE);
+    if (!storageReady) return;
+    File f = files().open(ZONES_PATH, FILE_WRITE);
     if (!f) return;
     f.println("# name,lat,lon,radiusM,bssid;bssid;...  (lat,lon 0,0 = WiFi only)");
     for (auto& z : zones) {

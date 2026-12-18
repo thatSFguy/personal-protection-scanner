@@ -66,7 +66,8 @@ static uint8_t computeScore(const DeviceInfo& d) {
     float dwell = min(dwellMin, (float)cfg.dwellAlertMin) / cfg.dwellAlertMin;
     int sigPts = 0;
     // Surveillance equipment is reported on its own, not as a threat that follows you
-    if (const Signature* s = signatureById(d.sig); s && !s->surveillance) {
+    const Signature* s = signatureById(d.sig);
+    if (s && !s->surveillance) {
         sigPts = s->conf == Confidence::High ? 25 : s->conf == Confidence::Medium ? 15 : 5;
     }
     int score = (int)(places * 50 + dwell * 25 + 0.5f) + sigPts;

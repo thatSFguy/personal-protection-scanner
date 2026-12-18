@@ -82,9 +82,9 @@ struct FlashProgress {
     total: usize,
 }
 
-fn flash_with_events(app: &tauri::AppHandle, port: &str, data: &[u8]) -> Result<String, String> {
+fn flash_with_events(app: &tauri::AppHandle, port: &str, images: Vec<Vec<u8>>) -> Result<String, String> {
     use tauri::Emitter;
-    flash::flash(port, data, &mut |stage, done, total| {
+    flash::flash(port, &images, &mut |stage, done, total| {
         let _ = app.emit("flash-progress", FlashProgress { stage, done, total });
     })
 }
@@ -115,13 +115,18 @@ fn firmware_bundled(app: tauri::AppHandle) -> Result<Vec<Bundled>, String> {
     Ok(out)
 }
 
+/// Install the bundled firmware: every bundled image is offered and the flasher picks the one
+/// for the board that is plugged in (CYD or XIAO)
 #[tauri::command]
-async fn flash_bundled(app: tauri::AppHandle, port: String, name: String) -> Result<String, String> {
-    if name.contains('/') || name.contains('\\') || !name.ends_with(".bin") {
-        return Err("Bad firmware name".to_string());
+async fn flash_bundled(app: tauri::AppHandle, port: String) -> Result<String, String> {
+    let mut images = Vec::new();
+    for f in firmware_bundled(app.clone())? {
+        images.push(std::fs::read(firmware_dir(&app)?.join(&f.name)).map_err(err)?);
     }
-    let data = std::fs::read(firmware_dir(&app)?.join(&name)).map_err(err)?;
-    tauri::async_runtime::spawn_blocking(move || flash_with_events(&app, &port, &data)).await.map_err(err)?
+    if images.is_empty() {
+        return Err("No firmware is bundled with this build of the app.".to_string());
+    }
+    tauri::async_runtime::spawn_blocking(move || flash_with_events(&app, &port, images)).await.map_err(err)?
 }
 
 /// Flash a file the user picked: raw bytes as the body, the port in the x-port header
@@ -137,7 +142,7 @@ async fn flash_file(app: tauri::AppHandle, request: tauri::ipc::Request<'_>) -> 
         tauri::ipc::InvokeBody::Raw(b) => b.clone(),
         _ => return Err("Expected the firmware file's bytes".to_string()),
     };
-    tauri::async_runtime::spawn_blocking(move || flash_with_events(&app, &port, &data)).await.map_err(err)?
+    tauri::async_runtime::spawn_blocking(move || flash_with_events(&app, &port, vec![data])).await.map_err(err)?
 }
 
 // ---- The record ----

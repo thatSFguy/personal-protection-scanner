@@ -155,6 +155,25 @@ Most CYD headers are small 1.25 mm JST-style sockets; check the pitch on your bo
 
 Hold it in **portrait** with the GPS antenna at the top; landscape and both upside-down orientations are available in Settings.
 
+### Pocket build: XIAO ESP32-S3 (in progress)
+
+The same scanner also builds for a [Seeed XIAO ESP32-S3](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) with a 0.96"/1.3" 128×64 SH1106 OLED: smaller than the CYD, with no touch screen and no SD card. Scanning, places, scoring, signatures, alerts and the log all work the same; the screen and storage differ.
+
+| Part | XIAO pin |
+|---|---|
+| OLED SDA / SCL | D4 (GPIO5) / D5 (GPIO6) |
+| GPS TX → | D7 (GPIO44) |
+| GPS RX ← | D6 (GPIO43), optional |
+| Buzzer (passive) | D1 (GPIO2) |
+
+Pins are build flags in the `xiao-esp32s3` section of `platformio.ini`.
+
+- **Log in flash.** About 4.8 MB of the XIAO's 8 MB flash holds the log (LittleFS). When it is nearly full the scanner stops logging and the screen says **LOG FULL**: copy it off with the desktop app and clear it. Settings, lists and safe places live there too. The desktop app's copy, lists and firmware install work the same as on the CYD.
+- **One button.** The BOOT button drives the screen. Press: next page (status, top devices, surveillance), or OK on an alert. Hold for 1.5 seconds: on an alert, Ignore that device; on the status page, save a safe place here; on top devices, change the buzzer (Off, Low, High); on surveillance, turn camera alerts on or off.
+- **The rest from the app.** Settings without a button action, such as alert places and tracker minutes, stay at their defaults or come from `config.txt`. The buzzer starts at Low.
+
+This build compiles and the app can install it, but it hasn't been tested on a XIAO yet.
+
 ## Build and flash
 
 Requires [PlatformIO](https://platformio.org/).
@@ -162,9 +181,12 @@ Requires [PlatformIO](https://platformio.org/).
 ```bash
 git clone https://github.com/thatSFguy/personal-protection-scanner.git
 cd personal-protection-scanner
-pio run -t upload            # build and flash over USB
+pio run -t upload            # build and flash the CYD over USB
 pio device monitor           # serial log at 115200 baud
+pio run -e xiao-esp32s3 -t upload   # the XIAO ESP32-S3 build (see below)
 ```
+
+Or skip PlatformIO: the [desktop app](#desktop-app) installs the right firmware for whichever board is plugged in.
 
 TFT_eSPI is vendored in `lib/TFT_eSPI` with the CYD display settings in its `User_Setup.h`. NimBLE-Arduino, TinyGPSPlus and SixCell are fetched by PlatformIO.
 
@@ -240,7 +262,7 @@ The scanner shows what's around you right now. The **Protection Scanner** deskto
 
 **Scanner management** (the **Scanner…** button)
 - **Lists**: edit the ignore list, flag list and safe places, add every device you labeled with one click, and send them to the scanner. The scanner uses them immediately. The app first checks that the lists on the scanner haven't changed since it read them, so anything you tapped on the scanner is never overwritten.
-- **Firmware**: shows the scanner's version and installs the firmware that comes with the app (or a `.bin` file) over USB. It works on a board that has never run this project, for example a fresh CYD or one that ran Marauder. The SD card, settings and lists are kept. No PlatformIO needed.
+- **Firmware**: shows the scanner's version and installs the firmware that comes with the app (or a `.bin` file) over USB. The app carries firmware for both the CYD and the XIAO, writes the one that fits the board plugged in, and refuses a file built for the other board. It works on a board that has never run this project, for example a fresh CYD or one that ran Marauder. The SD card, settings and lists are kept. No PlatformIO needed.
 
 <p align="center"><img src="docs/images/app/scanner-lists.png" width="49%" alt="Scanner dialog, Lists tab: ignore list, flag list and safe places text boxes with a Send to scanner button"> <img src="docs/images/app/scanner-firmware.png" width="49%" alt="Scanner dialog, Firmware tab: firmware on the scanner v0.6-dev, Install v0.6-dev (comes with the app), Install from a file"></p>
 

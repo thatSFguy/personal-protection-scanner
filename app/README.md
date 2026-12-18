@@ -50,7 +50,7 @@ cargo tauri build    # installers in src-tauri/target/release/bundle/
 
 Optional, before building:
 - Refresh maker names with `python3 docs/tools/make_vendors.py path/to/oui.csv` (see the main README); the committed `docs/vendors.js` works as is.
-- `python3 tools/bundle_firmware.py` (needs PlatformIO) to bundle the scanner firmware, so the app can install it.
+- `python3 tools/bundle_firmware.py` (needs PlatformIO) to bundle the scanner firmware for both boards (CYD and XIAO ESP32-S3), so the app can install it. The app reads which chip each image is for and only writes the one that matches the board plugged in.
 
 Tests: `cargo test --manifest-path src-tauri/Cargo.toml`. To try the flasher without the UI: `cargo run --manifest-path src-tauri/Cargo.toml --example flash -- <port> src-tauri/firmware/<image>.bin`.
 

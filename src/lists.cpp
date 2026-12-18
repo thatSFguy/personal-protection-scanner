@@ -1,6 +1,5 @@
 #include "lists.h"
 #include "storage.h"
-#include <SD.h>
 
 std::set<String> ownDevices;
 std::set<String> flaggedPrefixes;
@@ -13,7 +12,7 @@ bool isWhitelisted(const String& mac) {
 }
 
 static void createDefaultFlagged() {
-    File f = SD.open("/flagged.txt", FILE_WRITE);
+    File f = files().open("/flagged.txt", FILE_WRITE);
     if (!f) return;
     f.println("# Surveillance Camera MAC Prefixes (OUI)");
     f.println("# Hikvision");
@@ -62,8 +61,8 @@ static void createDefaultFlagged() {
 }
 
 static void loadWhitelist() {
-    if (!SD.exists("/whitelist.txt")) return;
-    File wlFile = SD.open("/whitelist.txt", FILE_READ);
+    if (!files().exists("/whitelist.txt")) return;
+    File wlFile = files().open("/whitelist.txt", FILE_READ);
     if (wlFile) {
         while (wlFile.available()) {
             String line = wlFile.readStringUntil('\n');
@@ -76,8 +75,8 @@ static void loadWhitelist() {
 }
 
 static void loadFlagged() {
-    if (!SD.exists("/flagged.txt")) return;
-    File flFile = SD.open("/flagged.txt", FILE_READ);
+    if (!files().exists("/flagged.txt")) return;
+    File flFile = files().open("/flagged.txt", FILE_READ);
     if (flFile) {
         while (flFile.available()) {
             String line = flFile.readStringUntil('\n');
@@ -99,15 +98,15 @@ void listsReload() {
 }
 
 void listsBegin() {
-    if (!sdReady) return;
+    if (!storageReady) return;
     loadWhitelist();
-    if (!SD.exists("/flagged.txt")) createDefaultFlagged();
+    if (!files().exists("/flagged.txt")) createDefaultFlagged();
     loadFlagged();
 }
 
 void saveWhitelist() {
-    if (!sdReady) return;
-    File wlFile = SD.open("/whitelist.txt", FILE_WRITE);
+    if (!storageReady) return;
+    File wlFile = files().open("/whitelist.txt", FILE_WRITE);
     if (wlFile) {
         for (auto& mac : ownDevices) wlFile.println(mac);
         wlFile.close();
@@ -115,8 +114,8 @@ void saveWhitelist() {
 }
 
 void saveFlagged() {
-    if (!sdReady) return;
-    File flFile = SD.open("/flagged.txt", FILE_WRITE);
+    if (!storageReady) return;
+    File flFile = files().open("/flagged.txt", FILE_WRITE);
     if (flFile) {
         for (auto& p : flaggedPrefixes) flFile.println(p);
         flFile.close();

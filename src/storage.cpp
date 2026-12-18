@@ -4,23 +4,48 @@
 #include "tracker.h"
 #include "lists.h"
 #include "zones.h"
-#include "ui_screens.h"
+#include "ui.h"
 #include <esp_system.h>
 #include <FS.h>
+#ifdef STORAGE_FLASH
+#include <LittleFS.h>
+#else
 #include <SD.h>
-
 static const int SD_CS = 5;
+#endif
+
 static const char* LOG_PATH = "/devices.jsonl";
 
-bool sdReady = false;
+bool storageReady = false;
 static File logFile;
+static bool logFull = false;
+
+#ifdef STORAGE_FLASH
+fs::FS& files() { return LittleFS; }
+const char* storageName() { return "Flash"; }
+// Keep this much flash free for config, lists and safe places
+static const size_t FLASH_RESERVE = 128 * 1024;
+static bool flashNearlyFull() { return LittleFS.totalBytes() - LittleFS.usedBytes() < FLASH_RESERVE; }
+#else
+fs::FS& files() { return SD; }
+const char* storageName() { return "SD card"; }
+static bool flashNearlyFull() { return false; }
+#endif
 
 bool storageBegin() {
+#ifdef STORAGE_FLASH
+    if (!LittleFS.begin(true)) return false;  // formats the partition on first boot
+#else
     if (!SD.begin(SD_CS)) return false;
-    sdReady = true;
-    logFile = SD.open(LOG_PATH, FILE_APPEND);
+#endif
+    storageReady = true;
+    logFull = flashNearlyFull();
+    logFile = files().open(LOG_PATH, FILE_APPEND);
     return true;
 }
+
+bool storageLogFull() { return logFull; }
+size_t storageLogSize() { return logFile ? logFile.size() : 0; }
 
 bool storageLogOpen() {
     return (bool)logFile;
@@ -29,7 +54,13 @@ bool storageLogOpen() {
 void logDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel,
                double lat, double lon, sixcell_id_t cell, const char* sigKey,
                int company, int service) {
-    if (!sdReady || !logFile) return;
+    if (!storageReady || !logFile || logFull) return;
+    // Flash fills up: check now and then (usedBytes walks the file system)
+    static int sinceCheck = 0;
+    if (++sinceCheck >= 200) {
+        sinceCheck = 0;
+        if (flashNearlyFull()) { logFull = true; Serial.println("Log full: copy it off and clear it"); return; }
+    }
     char cellText[SIXCELL_TEXT_SIZE] = "";
     if (cell != 0) sixcell_to_text(cell, cellText, sizeof(cellText));
     String safeName = name;
@@ -57,8 +88,8 @@ static const char* HEALTH_PATH = "/health.txt";
 
 static void healthLine(const char* line) {
     Serial.println(line);
-    if (!sdReady) return;
-    File f = SD.open(HEALTH_PATH, FILE_APPEND);
+    if (!storageReady) return;
+    File f = files().open(HEALTH_PATH, FILE_APPEND);
     if (!f) return;
     f.println(line);
     f.close();
@@ -86,7 +117,7 @@ void healthUpdate(int devices) {
 }
 
 static void listFiles() {
-    File root = SD.open("/");
+    File root = files().open("/");
     for (File f = root.openNextFile(); f; f = root.openNextFile())
         Serial.printf("FILE %s %u\n", f.name(), (unsigned)f.size());
     Serial.println("-----LS END-----");
@@ -94,7 +125,7 @@ static void listFiles() {
 
 static void catFile(const String& path) {
     if (logFile) logFile.flush();
-    File f = SD.open(path, FILE_READ);
+    File f = files().open(path, FILE_READ);
     if (!f) { Serial.printf("-----NO FILE %s-----\n", path.c_str()); return; }
     Serial.printf("\n-----BEGIN %s %u-----\n", path.c_str(), (unsigned)f.size());
     uint8_t buf[512];
@@ -117,7 +148,7 @@ static void putFile(const String& args) {
     }
     if (size < 0 || size > 32768) { Serial.println("-----PUT FAIL bad size-----"); return; }
     String tmp = path + ".new";
-    File f = SD.open(tmp, FILE_WRITE);
+    File f = files().open(tmp, FILE_WRITE);
     if (!f) { Serial.println("-----PUT FAIL cannot write-----"); return; }
     Serial.println("-----PUT READY-----");
     long got = 0;
@@ -130,9 +161,9 @@ static void putFile(const String& args) {
         if (n > 0) { f.write(buf, n); got += n; last = millis(); }
     }
     f.close();
-    if (got != size) { SD.remove(tmp); Serial.println("-----PUT FAIL timed out-----"); return; }
-    SD.remove(path);
-    if (!SD.rename(tmp, path)) { Serial.println("-----PUT FAIL rename-----"); return; }
+    if (got != size) { files().remove(tmp); Serial.println("-----PUT FAIL timed out-----"); return; }
+    files().remove(path);
+    if (!files().rename(tmp, path)) { Serial.println("-----PUT FAIL rename-----"); return; }
     if (path == "/zones.txt") zonesBegin(); else listsReload();
     uiInvalidate();
     Serial.printf("-----PUT OK %s-----\n", path.c_str());
@@ -144,11 +175,11 @@ void storageSerialCommands() {
         char c = Serial.read();
         if (c != '\n' && c != '\r') { if (line.length() < 80) line += c; continue; }
         line.trim();
-        if (line.length() && sdReady) {
+        if (line.length() && storageReady) {
             if (line == "ls") listFiles();
             else if (line.startsWith("cat ")) catFile(line.substring(4));
             else if (line.startsWith("put ")) putFile(line.substring(4));
-            else if (line == "version") Serial.printf("-----VERSION %s-----\n", FW_VERSION);
+            else if (line == "version") Serial.printf("-----VERSION %s %s-----\n", FW_VERSION, BOARD_NAME);
             else if (line == "clearlog") {
                 clearLog();
                 clearLoggedCells();  // log each device again from now on
@@ -161,7 +192,8 @@ void storageSerialCommands() {
 
 void clearLog() {
     if (logFile) logFile.close();
-    SD.remove(LOG_PATH);
-    logFile = SD.open(LOG_PATH, FILE_APPEND);
+    files().remove(LOG_PATH);
+    logFile = files().open(LOG_PATH, FILE_APPEND);
+    logFull = false;
     Serial.println("Deleted devices.jsonl");
 }

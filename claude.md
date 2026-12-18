@@ -23,7 +23,8 @@ A revamp is in progress; see "Revamp plan" below.
 
 - Host tests (no board needed): `g++ -std=c++17 -I src test/host/test_signatures.cpp src/signatures.cpp -o /tmp/t && /tmp/t`
 
-- PlatformIO env `esp32-2432s028r` (board `esp32dev`, Arduino framework)
+- PlatformIO env `esp32-2432s028r` (board `esp32dev`, Arduino framework); default_envs
+- PlatformIO env `xiao-esp32s3`: XIAO ESP32-S3 + SH1106 OLED (I2C GPIO5/6), GPS RX GPIO44/TX GPIO43, buzzer GPIO2, BOOT button UI. `-D STORAGE_FLASH` (LittleFS on partitions_xiao.csv, ~4.8 MB, stops logging when <128 KB free), `-D BOARD_NAME="XIAO"`. Its UI is src/oled/ui_oled.cpp; the CYD UI (src/ui*.cpp) is excluded by build_src_filter. Core modules only use ui.h and `files()` from storage.h, never TFT or SD directly.
 - Libraries: NimBLE-Arduino, TinyGPSPlus, SD, SixCell v1.0.0 (S2 cell IDs), and TFT_eSPI vendored in `lib/TFT_eSPI`
 - **The active display config is `lib/TFT_eSPI/User_Setup.h`** (the Marauder CYD setup with SOFTSPI touch and the HSPI port).
 - Touch calibration: Settings > Touch > Calibrate runs TFT_eSPI calibrateTouch for the current orientation and saves it to `/touch.txt` (`rotation,p0,p1,p2,p3,flags`). An orientation without a saved calibration calibrates automatically when chosen or at boot (portrait falls back to the measured v0.5 values in `src/ui.cpp`). Every tap is printed to serial as `Touch x,y raw rx,ry rot r`
@@ -100,7 +101,7 @@ For educational and personal security use. Follow local laws on radio monitoring
 ## Desktop app (app/)
 - Tauri 2, no Node: `cargo tauri dev|build` from app/. The UI is docs/index.html; `window.__TAURI__` switches on app mode (`body.app`, `.appOnly` elements). Keep the page working in a plain browser too.
 - Rust modules: serial.rs (ls/cat/clearlog/version/put), db.rs (SQLite record: sightings deduped by SHA-256 of the line, device_meta tags/notes, lists), flash.rs (espflash; merged image at 0x0 or app image at 0x10000), tiles.rs (tiles:// protocol, OSM cache 30 days, offline switch), watch.rs (plug-in events).
-- Bundled firmware: `python3 app/tools/bundle_firmware.py` writes app/src-tauri/firmware/protection-scanner-<FW_VERSION>.bin (gitignored; CI builds it). Test the flasher without the UI: `cargo run --example flash -- <port> <image>`.
+- Bundled firmware: `python3 app/tools/bundle_firmware.py` writes app/src-tauri/firmware/protection-scanner-<cyd|xiao>-<FW_VERSION>.bin (gitignored; CI builds it). flash.rs reads the chip ID from each image header and writes the one matching the connected chip (ESP32 = CYD, ESP32-S3 = XIAO); a mismatch is refused and the board is reset back to its firmware. Test the flasher without the UI: `cargo run --example flash -- <port> <image>`.
 - Tests: `cargo test` in app/src-tauri. The UI can be tested headless with a mocked `window.__TAURI__`.
 
 ## Releasing a new version

@@ -20,9 +20,9 @@ void setup() {
     buzzerBegin();
 
     if (!storageBegin()) {
-        uiSplashLine("SD Card failed!");
+        uiSplashLine((String(storageName()) + " failed!").c_str());
     } else {
-        uiSplashLine("SD Card OK");
+        uiSplashLine((String(storageName()) + " OK").c_str());
         uiSplashLine(storageLogOpen() ? "Log file OK" : "Log file failed!");
     }
 

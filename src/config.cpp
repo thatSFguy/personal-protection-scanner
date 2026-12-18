@@ -1,10 +1,12 @@
 #include "config.h"
 #include "storage.h"
-#include <SD.h>
 #include <SixCell.h>
 #include <cmath>
 
-Config cfg = { 18, 3, 150, 500, 5, 10, 100, 200, 0, 60, 0, 1500, 1 };  // portrait: GPS antenna up
+#ifndef DEFAULT_BUZZER
+#define DEFAULT_BUZZER 0  // the XIAO build starts at Low: it has no settings screen
+#endif
+Config cfg = { 18, 3, 150, 500, 5, 10, 100, 200, 0, 60, DEFAULT_BUZZER, 1500, 1 };  // portrait: GPS antenna up
 
 int levelForMeters(int meters) {
     int best = CELL_LEVEL_MIN;
@@ -15,8 +17,8 @@ int levelForMeters(int meters) {
 }
 
 void loadConfig() {
-    if (!sdReady || !SD.exists("/config.txt")) return;
-    File f = SD.open("/config.txt", FILE_READ);
+    if (!storageReady || !files().exists("/config.txt")) return;
+    File f = files().open("/config.txt", FILE_READ);
     if (!f) return;
     while (f.available()) {
         String line = f.readStringUntil('\n');
@@ -47,8 +49,8 @@ void loadConfig() {
 }
 
 void saveConfig() {
-    if (!sdReady) return;
-    File f = SD.open("/config.txt", FILE_WRITE);
+    if (!storageReady) return;
+    File f = files().open("/config.txt", FILE_WRITE);
     if (!f) return;
     f.printf("cellLevel=%d\n", cfg.cellLevel);
     f.printf("followGrids=%d\n", cfg.followGrids);

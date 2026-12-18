@@ -2,6 +2,9 @@
 #include <Arduino.h>
 
 #define FW_VERSION "v0.6-dev"
+#ifndef BOARD_NAME
+#define BOARD_NAME "CYD"  // the XIAO build sets "XIAO"; reported by the serial "version" command
+#endif
 
 // --- Configuration (saved to /config.txt on SD) ---
 struct Config {

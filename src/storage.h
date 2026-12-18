@@ -1,12 +1,20 @@
 #pragma once
 #include <Arduino.h>
 #include <SixCell.h>
+#include <FS.h>
 
-extern bool sdReady;
+// Files live on the SD card (CYD) or in the board's own flash (XIAO, LittleFS)
+fs::FS& files();
+const char* storageName();   // "SD card" or "Flash"
 
-// Mount the SD card and open /devices.jsonl. Returns sdReady.
+extern bool storageReady;
+
+// Mount the storage and open /devices.jsonl. Returns storageReady.
 bool storageBegin();
 bool storageLogOpen();
+// The log stopped because storage is nearly full (flash only): copy it off and clear it
+bool storageLogFull();
+size_t storageLogSize();     // bytes in /devices.jsonl
 
 // Append one sighting to /devices.jsonl (cell 0 = no GPS fix, sigKey "" = no signature)
 void logDevice(const String& mac, const String& name, int rssi, bool isBLE, int channel,

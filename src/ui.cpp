@@ -9,7 +9,6 @@
 #include "scanner.h"
 #include "storage.h"
 #include "zones.h"
-#include <SD.h>
 
 static const int TFT_BACKLIGHT = 21;
 static const int BL_CHANNEL = 0;
@@ -67,8 +66,8 @@ void uiApplyBrightness() {
 }
 
 static void loadTouchCal() {
-    if (!sdReady || !SD.exists(TOUCH_PATH)) return;
-    File f = SD.open(TOUCH_PATH, FILE_READ);
+    if (!storageReady || !files().exists(TOUCH_PATH)) return;
+    fs::File f = files().open(TOUCH_PATH, FILE_READ);
     if (!f) return;
     // One line per calibrated rotation: rotation,p0,p1,p2,p3,flags
     while (f.available()) {
@@ -90,8 +89,8 @@ static void loadTouchCal() {
 }
 
 static void saveTouchCal() {
-    if (!sdReady) return;
-    File f = SD.open(TOUCH_PATH, FILE_WRITE);
+    if (!storageReady) return;
+    fs::File f = files().open(TOUCH_PATH, FILE_WRITE);
     if (!f) return;
     for (int r = 0; r < 4; r++) {
         if (!touchCalibrated[r]) continue;
@@ -217,7 +216,7 @@ static void drawStatusBar() {
     strip.setTextColor(bleScanning() ? Col::INFO : Col::MUTED, Col::PANEL);
     strip.drawString(bleScanning() ? "BLE" : (String("Ch") + currentChannel).c_str(), SCREEN_W - 134, cy, 2);
 
-    bool sdOk = sdReady && storageLogOpen();
+    bool sdOk = storageReady && storageLogOpen();
     strip.setTextColor(sdOk ? Col::OK : Col::ALERT, Col::PANEL);
     strip.drawString(sdOk ? "SD" : "NO SD", SCREEN_W - 92, cy, 2);
 

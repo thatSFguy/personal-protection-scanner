@@ -665,10 +665,12 @@ async function fwRefresh() {
   box.replaceChildren();
   const list = await APP.invoke("firmware_bundled");
   if (!list.length) box.appendChild(el("span", "No firmware is bundled with this build of the app. Use Install from a file.", "note"));
-  for (const f of list) {
-    const v = f.name.replace(/^protection-scanner-/, "").replace(/\.bin$/, "");
+  // One image per board (protection-scanner-<board>-<version>.bin): the app writes the one that
+  // fits the board that is plugged in
+  const versions = [...new Set(list.map((f) => f.name.replace(/^protection-scanner-(cyd-|xiao-)?/, "").replace(/\.bin$/, "")))];
+  for (const v of versions) {
     const b = el("button", `Install ${v} (comes with the app)`); b.type = "button"; b.className = "primary";
-    b.addEventListener("click", () => fwInstall(`Install firmware ${v}?`, (port) => APP.invoke("flash_bundled", { port, name: f.name })));
+    b.addEventListener("click", () => fwInstall(`Install firmware ${v}?`, (port) => APP.invoke("flash_bundled", { port })));
     box.appendChild(b);
   }
   try {
