@@ -69,6 +69,12 @@ A revamp is in progress; see "Revamp plan" below.
   - `docs/index.html`: self-contained log viewer (no external scripts; CSP allows only OpenStreetMap tiles, opt-in "Street map"). Reads devices.jsonl + zones/whitelist/flagged; mirrors the firmware score. Device names/SSIDs are attacker-controlled: render with textContent only. Sample: `docs/sample` (made-up, `make_sample.py`), open `?sample` over http
   - `ui`: screen manager, status bar, tab bar, touch, backlight; `ui_core` shared drawing and layout; `ui_home`, `ui_devices` (list + detail), `ui_alert`, `ui_lists`, `ui_settings`
 
+## Surveillance detection
+- Signatures in src/signatures.cpp have `surveillance` (fixed equipment) or `tracker` set. Surveillance: AlertKind::Surveillance once per MAC per power-up (in safe places too, setting `surveillanceAlerts`), no score points, never Following/Flagged. Keys: flock, penguin, flockble, raven; the viewer's SIGS in docs/index.html must match.
+- WiFi probe requests are kept only when the source MAC prefix passes `surveillanceOui()` (Flock B4:1E:52, IEEE). Don't widen this to all probe requests: phones would flood the table.
+- Sources: IEEE registry, GainSec (Raven UUIDs), DeFlock community. Do NOT copy tables or datasets from flock-you, its forks, the user's flock-scanner repo or deflock datasets: no license (or GPL). Write signatures from facts and cite them in the README.
+- Host test: `g++ -std=c++17 -I src test/host/test_signatures.cpp src/signatures.cpp -o /tmp/t && /tmp/t`
+
 ## Revamp plan
 
 0. Git baseline, docs cleanup, module split (done)

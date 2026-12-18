@@ -18,6 +18,7 @@ That comes with trade-offs. The ESP32 is not a monitor-mode WiFi card running Ki
 
 - **Watches WiFi and Bluetooth continuously.** The WiFi radio listens in promiscuous mode and hops channels 1-13; Bluetooth LE is scanned every few seconds.
 - **Counts the places each device is seen in.** Places come from your own movement (a new place every 200 m by default), so a device seen at home, then at the store, then at the gym, stands out.
+- **Spots surveillance equipment.** Flock Safety license-plate cameras and their battery packs, and Raven gunshot detectors, get their own alert and their own marker on the map.
 - **Recognizes tracking tags.** Apple Find My devices that are away from their owner (AirTag style), Tile, and Samsung Find devices, from public Bluetooth SIG identifiers.
 - **Scores every device 0-100** from places, time near you and signature, and sorts the screen by it.
 - **Alerts with one decision to make:** Dismiss, Watch or Ignore, right on the full-screen alert.
@@ -62,7 +63,7 @@ The spread and time rules come from a real test drive (home → gym 5 km away �
 |---|---|---|
 | Places seen | up to 50 | 50 × places ÷ the alert threshold (3), scaled down when they are less than 1.5 km apart |
 | Time near you | up to 25 | 25 × minutes ÷ the tracker minutes (10); restarts after a 3-minute gap |
-| Signature | up to 25 | High confidence 25, Medium 15, Low 5 |
+| Signature | up to 25 | High confidence 25, Medium 15, Low 5 (surveillance equipment adds nothing: it doesn't move) |
 
 A score of 40 or more shows amber (watching) in the lists. The score orders the screens; the alerts come from the rules below.
 
@@ -75,8 +76,9 @@ A score of 40 or more shows amber (watching) in the lists. The score orders the 
 | **Flagged** | the MAC or name matches the flag list (camera vendors and names are preloaded) |
 | **Following** | the device was seen in 3 or more places at least 1.5 km apart, over at least 10 minutes |
 | **Tracker** | a High or Medium tracker signature stays near you for 10 minutes, or any tracker is seen in 2 or more places at least 1.5 km apart |
+| **Surveillance nearby** | a Flock Safety camera or battery, or a Raven gunshot detector, is heard: once per device per power-up, in safe places too. Switch off with **Camera alerts** in Settings |
 
-Only flag-list matches alert inside a safe place. One alert shows at a time; others queue behind it with a "+N more" note.
+Only flag-list and surveillance alerts fire inside a safe place. One alert shows at a time; others queue behind it with a "+N more" note.
 
 #### Built-in tracker signatures
 
@@ -85,6 +87,26 @@ Only flag-list matches alert inside a safe place. One alert shows at a time; oth
 | Find My tag, away from owner | Apple company ID `0x004C`, payload type `0x12` with the 25-byte key | High |
 | Tile | 16-bit service UUID `0xFEED` or `0xFEEC` | Medium (Tiles advertise even with their owner) |
 | Samsung Find | service data UUID `0xFD5A` | Low (Galaxy phones and watches send it too) |
+
+#### Surveillance devices
+
+Fixed surveillance equipment gets its own alert and its own marker on the log viewer's map. It never counts as following you: a camera you drive past every day is not a stalker, just a camera.
+
+| Signature | Match | Confidence |
+|---|---|---|
+| Flock Safety camera | MAC prefix `B4:1E:52` (registered to Flock Safety in the IEEE registry), over WiFi or Bluetooth; or a WiFi network named `Flock-` plus a hex ID (the camera's service hotspot) | High |
+| Flock battery pack | Bluetooth name `Penguin-` plus a 10-digit serial, or `FS Ext Battery` | Medium |
+| Possible Flock device | Bluetooth company ID `0x09C8` (XUNTONG, a module maker), or a name that is just a 10-digit serial | Low |
+| Raven gunshot detector (SoundThinking/ShotSpotter) | two or more of the 16-bit services `0x3100`, `0x3200`, `0x3300`, `0x3400`, `0x3500` | High |
+
+To catch the cameras, the scanner also reads WiFi **probe requests**, but only from surveillance vendors' MAC prefixes. Flock cameras send them on every channel while looking for their uplink. Probe requests from everything else, mostly phones, are still ignored.
+
+Where these come from:
+- the Flock MAC prefix is from the IEEE registry;
+- the Raven services are from [Jon "GainSec" Gaines'](https://github.com/GainSec) research on Flock and Raven hardware;
+- the battery names, company ID and wildcard probe requests are from the [DeFlock](https://deflock.me) community's field work.
+
+These signatures were written for this project from those facts, not copied from other detectors. They are not verified against hardware here. Flock may change its firmware: some units reportedly stopped advertising over Bluetooth, and a camera using a randomized MAC address won't match the prefix. A missed camera doesn't mean there is none. Devices with a name in the flag list (for example `Raven-`) still alert as Flagged.
 
 ## Hardware
 
@@ -170,6 +192,7 @@ The screen turns off after a minute without a touch (**Sleep after** in Settings
 | Brightness % | 100 | 10-100 |
 | Sleep after | 1 min | Never, 15 s, 30 s, 1 min, 2 min, 5 min, 10 min |
 | Buzzer | Off | Off, Low, High (beeps once when changed) |
+| Camera alerts | On | On, Off (Flock cameras and Raven detectors; they are logged either way) |
 | BLE every s | 5 | 2-30 |
 | WiFi hop ms | 500 | 100-5000 |
 | Screen | Portrait | Portrait, Landscape, Portrait 180, Landscape 180 |
@@ -256,6 +279,7 @@ It shows:
 - a sortable device table scored the same way as on the scanner (places, time near you, tracker signature), with filters
 - a map of your route, your safe places, and where the selected device was seen, with its places circled
 - the **maker** of each device where it can be told: from the Bluetooth company ID or service UUID (works even for random addresses, so an unnamed Garmin watch shows as Garmin), or from the MAC prefix for fixed addresses
+- **Surveillance equipment** (Flock cameras, Raven detectors) as diamonds on the map, with a count and a filter
 - **Busy places** (how many different devices were heard in each spot), **Replay** of a trip, and a **Makers** breakdown
 - downloads: the log itself, the table as CSV, and sightings as GeoJSON or KML for Google Earth, QGIS or geojson.io
 
@@ -270,7 +294,7 @@ The USB copy uses commands on the scanner's serial port (115200 baud), which als
 ## Limitations
 
 - **Rotating Bluetooth addresses.** AirTags and most phones change their Bluetooth MAC every 15 minutes or so. Each change looks like a new device, so its places and time nearby start over. In practice the phones of people traveling with you show up as a new device every drive, and usually stay under the 10-minute rule. Linking old and new addresses is planned.
-- **WiFi sees access points only.** The scanner reads beacons and probe responses, so it catches routers and phone hotspots, not phones that are merely scanning.
+- **WiFi sees access points only.** The scanner reads beacons and probe responses, so it catches routers and phone hotspots, not phones that are merely scanning. (Probe requests are read only from surveillance vendors' MAC prefixes, to catch Flock cameras.)
 - **A short signature list.** Three tracker families today; anything else relies on the places and time rules.
 - **It is a helper, not a guarantee.** Few or no alerts does not prove nobody is tracking you. If you believe you are in danger, contact local authorities or a support organization.
 
@@ -303,4 +327,5 @@ test/host/          tests that run on a PC
 
 - [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI), [NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino), [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)
 - [SixCell](https://github.com/thatSFguy/SixCell) for S2 cell IDs on the microcontroller
+- [DeFlock](https://deflock.me) and [Jon "GainSec" Gaines](https://github.com/GainSec) for public research on Flock and Raven devices
 - The CYD community, [ESP32 Marauder for the CYD](https://github.com/Fr4nkFletcher/ESP32-Marauder-Cheap-Yellow-Display) for working display and touch settings, and the ideas in [Chasing Your Tail](https://github.com/ArgeliusLabs/Chasing-Your-Tail-NG) and [AirGuard](https://github.com/seemoo-lab/AirGuard)

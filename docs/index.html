@@ -12,7 +12,7 @@
     color-scheme: dark;
     --bg: #111111; --surface: #191919; --surface2: #232323; --line: #333333;
     --text: #efefef; --muted: #9c9c9c;
-    --s1: #338ced; --s2: #e76624; --s3: #00a888; --track: #6b6b6b;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --track: #6b6b6b; --cam: #e8e8e8;
     --watch: #e0a526; --high: #e5484d;
   }
   * { box-sizing: border-box; }
@@ -72,6 +72,7 @@
   .legend .line::before { width: 16px; height: 3px; border-radius: 2px; vertical-align: 3px; }
   .legend .ring::before { background: none; border: 2px solid var(--c); width: 8px; height: 8px; }
   .legend .dash::before { background: none; border: 2px dashed var(--c); width: 8px; height: 8px; }
+  .legend .diamond::before { border-radius: 1px; transform: rotate(45deg); width: 8px; height: 8px; }
   #detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 8px 0; }
   #detail dt { color: var(--muted); }
   #detail dd { margin: 0; }
@@ -159,6 +160,7 @@
       <input id="q" type="search" placeholder="Search" aria-label="Search MAC, name or maker">
       <select id="ftype" aria-label="Type"><option value="">WiFi + BLE</option><option value="wifi">WiFi</option><option value="ble">BLE</option></select>
       <label class="inline"><input id="ftrack" type="checkbox"> Trackers</label>
+      <label class="inline" title="Flock Safety cameras and batteries, Raven gunshot detectors"><input id="fsurv" type="checkbox"> Surveillance</label>
       <label class="inline"><input id="fmulti" type="checkbox" checked> Score 40+</label>
       <label class="inline"><input id="fign" type="checkbox" checked> Hide ignored</label>
       <label class="inline appOnly" title="First seen in what you're viewing: never seen earlier in your record"><input id="fnew" type="checkbox"> New to you</label>
@@ -227,6 +229,7 @@
         <span style="--c:var(--s2)">Selected device</span>
         <span class="ring" style="--c:var(--s1)">Its places</span>
         <span class="dash" style="--c:var(--s3)">Safe places</span>
+        <span class="diamond" style="--c:var(--cam)">Surveillance</span>
         <span style="--c:transparent;margin-left:auto">Scroll to zoom · drag to pan · double-click to fit</span>
       </div>
     </section>
@@ -285,6 +288,11 @@ const SIGS = {
   findmy:  { label: "Find My (AirTag etc.)", points: 25, strong: true },
   tile:    { label: "Tile", points: 15, strong: true },
   samsung: { label: "Samsung (SmartTag or Galaxy)", points: 5, strong: false },
+  // Surveillance equipment: fixed, so no points toward "following"; shown on the map instead
+  flock:    { label: "Flock Safety camera", points: 0, surv: true, short: "Flock" },
+  penguin:  { label: "Flock battery pack", points: 0, surv: true, short: "Flock battery" },
+  flockble: { label: "Possible Flock device (weak match)", points: 0, surv: true, short: "Flock?" },
+  raven:    { label: "Raven gunshot detector", points: 0, surv: true, short: "Raven" },
 };
 const SCORE_WATCH = 40, SCORE_HIGH = 75;
 
@@ -866,7 +874,7 @@ function analyze() {
     // New: the record has earlier data than this view, and none of it has this device
     d.isNew = !!(st && st.first && state.recordFirst && state.recordFirst < state.viewStart && st.first >= state.viewStart);
     d.maker = makerOf(d);
-    d.flagged = flagged.some((f) => d.mac.startsWith(f) || [...d.names].some((n) => n.toLowerCase().startsWith(f)));
+    d.flagged = !sig?.surv && flagged.some((f) => d.mac.startsWith(f) || [...d.names].some((n) => n.toLowerCase().startsWith(f)));
     if (d.flagged || d.tag === "suspicious") d.score = Math.max(d.score, SCORE_HIGH);
   }
   state.devices = [...byMac.values()];
@@ -959,6 +967,7 @@ function renderTiles() {
     [ds.length.toLocaleString(), `devices (${ds.filter((d) => d.type === "wifi").length} WiFi, ${ds.filter((d) => d.type === "ble").length} BLE)`],
     [ds.filter((d) => !d.ignored && d.following).length, "following you"],
     [ds.filter((d) => SIGS[d.sig]?.strong).length, "trackers (Find My, Tile)"],
+    [ds.filter((d) => SIGS[d.sig]?.surv && !d.ignored).length, "surveillance (Flock, Raven)"],
     [ds.filter((d) => d.flagged).length, "flagged"],
     [state.sessionCount, "power-ups"],
   ];
@@ -981,8 +990,9 @@ function shown() {
   const type = $("ftype").value;
   return state.devices.filter((d) =>
     (!type || d.type === type) &&
-    (!$("ftrack").checked || SIGS[d.sig]) &&
-    (!$("fmulti").checked || d.score >= SCORE_WATCH || d.flagged) &&
+    (!$("ftrack").checked || (SIGS[d.sig] && !SIGS[d.sig].surv)) &&
+    (!$("fsurv").checked || SIGS[d.sig]?.surv) &&
+    (!$("fmulti").checked || d.score >= SCORE_WATCH || d.flagged || SIGS[d.sig]?.surv) &&
     (!$("fign").checked || !d.ignored) &&
     (!$("fnew").checked || d.isNew) &&
     (!$("freg").checked || d.days >= 3) &&
@@ -1046,7 +1056,7 @@ document.querySelectorAll("th[data-k]").forEach((th) => th.addEventListener("cli
   state.sortKey = k;
   renderTable();
 }));
-for (const id of ["q", "ftype", "ftrack", "fmulti", "fign", "fnew", "freg"]) $(id).addEventListener("input", () => { renderTable(); if (state.tab === "makers") renderDetail(); });
+for (const id of ["q", "ftype", "ftrack", "fsurv", "fmulti", "fign", "fnew", "freg"]) $(id).addEventListener("input", () => { renderTable(); if (state.tab === "makers") renderDetail(); });
 // Score again (settings or labels changed), keeping the selection
 function refresh() {
   if (!state.rows.length) return;
@@ -1294,6 +1304,7 @@ function drawMap() {
   ctx.stroke();
   ctx.globalAlpha = 1;
   if (replay.on) { drawReplay(); drawScale(w, h, mPerPx); return; }
+  drawSurveillance();
   // Selected device
   const d = state.selected;
   if (d) {
@@ -1313,6 +1324,25 @@ function drawMap() {
     }
   }
   drawScale(w, h, mPerPx);
+}
+// Surveillance equipment where it was heard best: a light diamond, labeled when zoomed in
+function drawSurveillance() {
+  const label = metersPerPx() < 4;
+  ctx.font = "11px system-ui"; ctx.textAlign = "left";
+  for (const d of state.devices) {
+    const sig = SIGS[d.sig];
+    if (!sig?.surv || d.ignored) continue;
+    let best = null;
+    for (const r of d.rows) if (r.hasPos && (!best || r.rssi > best.rssi)) best = r;
+    if (!best) continue;
+    const [x, y] = toXY(best.lat, best.lon);
+    ctx.beginPath();
+    ctx.moveTo(x, y - 7); ctx.lineTo(x + 7, y); ctx.lineTo(x, y + 7); ctx.lineTo(x - 7, y); ctx.closePath();
+    ctx.fillStyle = css("--cam"); ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = css("--surface"); ctx.stroke();
+    if (label) { ctx.fillStyle = css("--text"); ctx.fillText(sig.short, x + 10, y + 4); }
+    state.hits.push({ x, y, r: best, d });
+  }
 }
 function drawScale(w, h, mPerPx) {
   const target = mPerPx * 100;
@@ -1343,7 +1373,7 @@ canvas.addEventListener("pointermove", (e) => {
     const hit = (state.hits || []).find((p) => Math.hypot(p.x - mx, p.y - my) < 10);
     if (hit) {
       const r = hit.r;
-      const who = hit.d ? `${hit.d.name || hit.d.maker.name || hit.d.mac} · ` : "";
+      const who = hit.d ? `${SIGS[hit.d.sig]?.surv ? SIGS[hit.d.sig].label + " " : ""}${hit.d.name || hit.d.maker.name || hit.d.mac} · ` : "";
       text = `${who}${r.utc ? fmtTime(r.utc) : "power-up " + (r.session + 1) + ", +" + fmtMin(r.ts / 60)} · ${r.rssi} dBm${zoneAt(r.lat, r.lon) ? " · in safe place" : ""}`;
     }
   }

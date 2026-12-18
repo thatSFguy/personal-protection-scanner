@@ -17,9 +17,11 @@ struct AlertScreen : Screen {
         const AlertInfo* a = currentAlert();
         if (!a) return;
         bool amber = a->kind == AlertKind::Following;
-        uint16_t head = amber ? Col::WARN : Col::ALERT;
+        bool surv = a->kind == AlertKind::Surveillance;
+        uint16_t head = surv ? Col::INFO : amber ? Col::WARN : Col::ALERT;
         const char* title = a->kind == AlertKind::Flagged ? "FLAGGED DEVICE"
                           : a->kind == AlertKind::Tracker ? "TRACKER NEARBY"
+                          : surv ? "SURVEILLANCE NEARBY"
                           : "FOLLOWING YOU?";
         int textW = SCREEN_W - 20;
 
@@ -46,8 +48,13 @@ struct AlertScreen : Screen {
         int helpLines = portrait() ? 4 : 2;
         if (y + 4 + helpLines * 12 <= SCREEN_H - 58) {
             tft.setTextColor(Col::MUTED, Col::BG);
-            y = drawWrapped(tft, "Dismiss: alert again after more places.", 10, y + 4, textW, 1, 12, helpLines / 2);
-            drawWrapped(tft, "Watch: keep it highlighted. Ignore: never alert.", 10, y, textW, 1, 12, helpLines / 2);
+            if (surv) {
+                y = drawWrapped(tft, "Fixed equipment, not following you. It alerts once per power-up.", 10, y + 4, textW, 1, 12, helpLines / 2);
+                drawWrapped(tft, "Ignore: never alert for this one. Turn off in Settings.", 10, y, textW, 1, 12, helpLines / 2);
+            } else {
+                y = drawWrapped(tft, "Dismiss: alert again after more places.", 10, y + 4, textW, 1, 12, helpLines / 2);
+                drawWrapped(tft, "Watch: keep it highlighted. Ignore: never alert.", 10, y, textW, 1, 12, helpLines / 2);
+            }
         }
 
         drawButton(tft, button(0), "Dismiss", Col::PANEL2, Col::TEXT, 4);

@@ -67,6 +67,24 @@ devices.append(dict(mac=mac(random_ble=True), name="", type="ble", pos=None, ran
 tracker = dict(mac=mac(random_ble=True), name="", type="ble", pos=None, range=0, sig="findmy", ch=0, follow=True, co=0x004C)
 devices.append(tracker)
 
+# Surveillance equipment along the road from the cafe to the store. These use their own random
+# generator so adding them didn't change the rest of the sample.
+extra = random.Random(11)
+def extra_mac(prefix=None, random_ble=False):
+    b = [extra.randint(0, 255) for _ in range(6)]
+    if random_ble:
+        b[0] |= 0xC0
+    if prefix:
+        b[:3] = [int(x, 16) for x in prefix.split(":")]
+    return ":".join(f"{x:02x}" for x in b)
+POLE = offset((CAFE[0] + (STORE[0] - CAFE[0]) * 0.55, CAFE[1] + (STORE[1] - CAFE[1]) * 0.55), 25, 0)
+# A Flock camera: WiFi probe requests from Flock Safety's MAC prefix, no network name
+devices.append(dict(mac=extra_mac("b4:1e:52").upper(), name="", type="wifi", pos=POLE, range=110, sig="flock", ch=6, rng=extra))
+# Its battery pack, over Bluetooth
+devices.append(dict(mac=extra_mac(random_ble=True), name="Penguin-4417203958", type="ble", pos=POLE, range=70, sig="penguin", ch=0, rng=extra))
+# A Raven gunshot detector near the store
+devices.append(dict(mac=extra_mac(random_ble=True), name="", type="ble", pos=offset(STORE, -40, 50), range=100, sig="raven", ch=0, svc=0x3100, rng=extra))
+
 
 def route(points, step=30):
     out = []
@@ -101,11 +119,12 @@ for start, stops, with_tracker in sessions:
             elif d.get("follow"):
                 seen = with_tracker and 0.15 < i / len(path) < 0.92
             else:
-                seen = dist(p, d["pos"]) < d["range"] and random.random() < 0.8
+                seen = dist(p, d["pos"]) < d["range"] and d.get("rng", random).random() < 0.8
             if not seen or last_cell.get(d["mac"]) == cell:
                 continue
             last_cell[d["mac"]] = cell
-            rssi = -45 - random.randint(0, 40) if d["pos"] is None else int(-40 - dist(p, d["pos"]) * 0.6 - random.randint(0, 8))
+            r = d.get("rng", random)
+            rssi = -45 - r.randint(0, 40) if d["pos"] is None else int(-40 - dist(p, d["pos"]) * 0.6 - r.randint(0, 8))
             rec = {
                 "mac": d["mac"], "name": d["name"], "rssi": rssi, "type": d["type"],
                 "channel": d["ch"], "lat": round(p[0], 6), "lon": round(p[1], 6),

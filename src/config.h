@@ -17,6 +17,7 @@ struct Config {
     int screenTimeoutS;  // Backlight off after this many seconds without a touch (0 = never)
     int buzzer;          // Alert sound on the SPEAKER connector: 0 off, 1 low, 2 high
     int followSpreadM;   // Places must span at least this many meters for a following alert
+    int surveillanceAlerts;  // Alert when a Flock camera or Raven is nearby: 0 off, 1 on
 };
 
 // Choices for the screen timeout, in seconds (0 = never)

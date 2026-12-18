@@ -8,6 +8,7 @@ enum class AlertKind : uint8_t {
     Flagged,    // matches the flag list (MAC or name prefix)
     Following,  // seen in followGrids or more places
     Tracker,    // tracker signature that stayed near you (dwell) or moved with you
+    Surveillance,  // surveillance equipment nearby (Flock camera, Raven): once per power-up
 };
 
 struct AlertInfo {

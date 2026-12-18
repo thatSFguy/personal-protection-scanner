@@ -28,6 +28,7 @@ struct SniffedDevice {
     char name[33];
     int rssi;
     uint8_t channel;
+    bool probe;  // a probe request (a client looking for networks), not an access point
 };
 #define SNIFF_BUF_SIZE 32
 static volatile SniffedDevice sniffBuffer[SNIFF_BUF_SIZE];
@@ -60,13 +61,17 @@ static void wifiSnifferCallback(void* buf, wifi_promiscuous_pkt_type_t type) {
     if (len < 24) return;
 
     uint8_t subtype = (payload[0] >> 4) & 0x0F;
-    if (subtype != 8 && subtype != 5) return; // beacons + probe responses only
+    // Beacons and probe responses (access points). Probe requests are what phones send while
+    // looking for networks, so they are skipped, except from surveillance vendors' MAC prefixes:
+    // Flock cameras send probe requests on every channel while looking for their uplink.
+    bool probe = subtype == 4;
+    if (subtype != 8 && subtype != 5 && !(probe && surveillanceOui(&payload[10]))) return;
 
     char mac[18];
     formatMac(&payload[10], mac);
 
     char ssid[33] = {0};
-    int tagOffset = 36;
+    int tagOffset = probe ? 24 : 36;  // probe requests have no fixed fields before the tags
     if (tagOffset < len) {
         if (payload[tagOffset] == 0 && tagOffset + 1 < len) {
             uint8_t ssidLen = payload[tagOffset + 1];
@@ -84,6 +89,7 @@ static void wifiSnifferCallback(void* buf, wifi_promiscuous_pkt_type_t type) {
         memcpy(slot->name, ssid, 33);
         slot->rssi = pkt->rx_ctrl.rssi;
         slot->channel = pkt->rx_ctrl.channel;
+        slot->probe = probe;
         sniffWriteIdx = nextWrite;
     }
 }
@@ -129,14 +135,16 @@ static void processBleResults() {
         int nUuids = 0;
         for (int u = 0; u < dev.getServiceUUIDCount() && nUuids < 8; u++) {
             NimBLEUUID id = dev.getServiceUUID(u);
+            if (id.bitSize() == 128) id.to16();  // 128-bit form of a 16-bit UUID (Bluetooth base)
             if (id.bitSize() == 16) uuids[nUuids++] = id.getNative()->u16.value;
         }
         for (int u = 0; u < dev.getServiceDataCount() && nUuids < 8; u++) {
             NimBLEUUID id = dev.getServiceDataUUID(u);
+            if (id.bitSize() == 128) id.to16();
             if (id.bitSize() == 16) uuids[nUuids++] = id.getNative()->u16.value;
         }
         std::string mfr = dev.haveManufacturerData() ? dev.getManufacturerData() : std::string();
-        int sig = matchBleSignature(mfr, uuids, nUuids);
+        int sig = matchBleSignature(mfr, uuids, nUuids, name.c_str(), mac.c_str());
         // Bluetooth SIG company ID (first two bytes of manufacturer data, little-endian) and the
         // first 16-bit service UUID: logged so the viewer can name the maker even for random addresses
         int company = mfr.size() >= 2 ? ((uint8_t)mfr[0] | ((uint8_t)mfr[1] << 8)) : -1;
@@ -163,12 +171,13 @@ void scannerUpdate() {
         String name = String((const char*)slot->name);
         int rssi = slot->rssi;
         uint8_t channel = slot->channel;
+        bool probe = slot->probe;
         sniffReadIdx = (sniffReadIdx + 1) % SNIFF_BUF_SIZE;
         processed++;
 
-        noteAccessPoint(mac, rssi);  // landmarks for safe places, whitelisted or not
+        if (!probe) noteAccessPoint(mac, rssi);  // landmarks for safe places, whitelisted or not
         if (isWhitelisted(mac)) continue;
-        processDevice(mac, name, rssi, false, channel, SIG_NONE);
+        processDevice(mac, name, rssi, false, channel, matchWifiSignature(mac.c_str(), name.c_str()));
     }
 
     // BLE scan state machine

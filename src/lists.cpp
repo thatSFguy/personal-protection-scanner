@@ -45,10 +45,8 @@ static void createDefaultFlagged() {
     f.println("# Nest/Google");
     f.println("18:b4:30");
     f.println("64:16:66");
-    f.println("# Flock Safety");
-    f.println("58:8e:81");
-    f.println("ec:1b:bd");
-    f.println("90:35:ea");
+    // Flock Safety cameras and batteries and Raven detectors are built-in signatures
+    // (signatures.cpp), with their own alert
     f.println("# Arlo");
     f.println("60:38:e0");
     f.println("# SSID/Name Patterns");

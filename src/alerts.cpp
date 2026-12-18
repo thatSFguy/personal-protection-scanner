@@ -15,6 +15,8 @@ static std::vector<AlertInfo> queue;
 // MAC -> place count the device must reach before it may alert again
 static std::map<String, int> snoozedUntil;
 static std::set<String> watched;
+// Surveillance devices already reported since power-up
+static std::set<String> surveillanceSeen;
 
 static String toLowerStr(const String& s) {
     String result = s;
@@ -55,6 +57,16 @@ bool isFlaggedDevice(const DeviceInfo& d) {
 void checkAlerts(const DeviceInfo& d) {
     if (queued(d.mac)) return;
 
+    // Surveillance equipment is fixed: report it once per power-up (in safe places too), and
+    // never as following or flagged (the default flag list also matches "flock" names)
+    const Signature* sig = signatureById(d.sig);
+    if (sig && sig->surveillance) {
+        if (cfg.surveillanceAlerts && surveillanceSeen.insert(d.mac).second) {
+            raise(AlertKind::Surveillance, d, String(sig->label) + ", " + d.rssi + " dBm");
+        }
+        return;
+    }
+
     // Snoozed devices alert again only after enough new places
     auto sn = snoozedUntil.find(d.mac);
     bool snoozed = sn != snoozedUntil.end();
@@ -79,7 +91,7 @@ void checkAlerts(const DeviceInfo& d) {
     }
 
     // Trackers: a High or Medium match alerts after staying near you, any match after 2 places
-    const Signature* s = signatureById(d.sig);
+    const Signature* s = sig;
     if (s && s->tracker && !snoozed) {
         unsigned long dwellMin = d.dwellSec() / 60;
         bool strong = s->conf >= Confidence::Medium;

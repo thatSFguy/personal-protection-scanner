@@ -21,6 +21,7 @@ struct Note { uint16_t hz; uint16_t ms; };  // hz 0 = silence
 static const Note TRACKER[] = {{2000, 120}, {0, 60}, {2500, 120}, {0, 60}, {3000, 160}};
 static const Note FOLLOWING[] = {{2500, 200}, {0, 120}, {2500, 200}};
 static const Note FLAGGED[] = {{1800, 400}, {0, 150}, {1800, 400}};
+static const Note SURVEILLANCE[] = {{3000, 80}, {0, 50}, {2200, 80}, {0, 50}, {3000, 80}, {0, 50}, {2200, 80}};
 static const Note TEST[] = {{2700, 100}};
 
 static const Note* playing = nullptr;
@@ -75,6 +76,7 @@ void buzzerAlert(AlertKind kind) {
         case AlertKind::Tracker:   play(TRACKER, sizeof(TRACKER) / sizeof(Note)); break;
         case AlertKind::Following: play(FOLLOWING, sizeof(FOLLOWING) / sizeof(Note)); break;
         case AlertKind::Flagged:   play(FLAGGED, sizeof(FLAGGED) / sizeof(Note)); break;
+        case AlertKind::Surveillance: play(SURVEILLANCE, sizeof(SURVEILLANCE) / sizeof(Note)); break;
         default: break;
     }
 }
