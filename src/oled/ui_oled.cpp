@@ -26,6 +26,27 @@
 #ifndef UI_BUTTON
 #define UI_BUTTON 0  // BOOT
 #endif
+#ifndef UI_BUTTON2
+#define UI_BUTTON2 -1  // an external button to GND, works the same as BOOT (-1 = none)
+#endif
+
+#ifdef BUTTON_SCAN
+// Finding an external button (build with PLATFORMIO_BUILD_FLAGS="-D BUTTON_SCAN"): free XIAO pins with pull-ups; any that goes low is printed
+static const int SCAN_PINS[] = {1, 3, 4, 7, 8, 9};  // D0, D2, D3, D8, D9, D10
+static void scanBegin() { for (int p : SCAN_PINS) pinMode(p, INPUT_PULLUP); }
+static bool scanDown() {
+    static int lastLow = -1;
+    for (int p : SCAN_PINS) {
+        if (digitalRead(p) == LOW) {
+            if (lastLow != p) Serial.printf("BUTTON on GPIO%d\n", p);
+            lastLow = p;
+            return true;
+        }
+    }
+    lastLow = -1;
+    return false;
+}
+#endif
 
 static U8G2_SH1106_128X64_NONAME_F_HW_I2C oled(U8G2_R0, U8X8_PIN_NONE, OLED_SCL, OLED_SDA);
 
@@ -194,6 +215,10 @@ static void wake() {
 
 void uiBegin() {
     pinMode(UI_BUTTON, INPUT_PULLUP);
+    if (UI_BUTTON2 >= 0) pinMode(UI_BUTTON2, INPUT_PULLUP);
+#ifdef BUTTON_SCAN
+    scanBegin();
+#endif
     oled.begin();
     oled.setContrast(255);
     uiSplashLine("Protection Scanner");
@@ -239,7 +264,10 @@ static void holdAction() {
 static void button() {
     static bool wasDown = false, longDone = false;
     static unsigned long downAt = 0;
-    bool down = digitalRead(UI_BUTTON) == LOW;
+    bool down = digitalRead(UI_BUTTON) == LOW || (UI_BUTTON2 >= 0 && digitalRead(UI_BUTTON2) == LOW);
+#ifdef BUTTON_SCAN
+    down |= scanDown();
+#endif
     unsigned long now = millis();
     if (down && !wasDown) { downAt = now; longDone = false; }
     if (down && !longDone && now - downAt >= 1500) {

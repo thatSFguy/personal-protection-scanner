@@ -165,12 +165,13 @@ The same scanner also builds for a [Seeed XIAO ESP32-S3](https://wiki.seeedstudi
 | GPS TX → | D7 (GPIO44) |
 | GPS RX ← | D6 (GPIO43), optional |
 | Buzzer (passive) | D1 (GPIO2) |
+| Button (optional, to GND) | D2 (GPIO3): works the same as BOOT |
 
-Pins are build flags in the `xiao-esp32s3` section of `platformio.ini`.
+Pins are build flags in the `xiao-esp32s3` section of `platformio.ini`. Not sure which pin your button is on? Build with `PLATFORMIO_BUILD_FLAGS="-D BUTTON_SCAN" pio run -e xiao-esp32s3 -t upload`, press it, and the serial log prints `BUTTON on GPIOn`.
 
 - **Log in flash.** About 4.8 MB of the XIAO's 8 MB flash holds the log (LittleFS). When it is nearly full the scanner stops logging and the screen says **LOG FULL**: copy it off with the desktop app and clear it. Settings, lists and safe places live there too. The desktop app's copy, lists and firmware install work the same as on the CYD.
-- **One button.** The BOOT button drives the screen. Press: next page (status, top devices, surveillance), or OK on an alert. Hold for 1.5 seconds: on an alert, Ignore that device; on the status page, save a safe place here; on top devices, change the buzzer (Off, Low, High); on surveillance, turn camera alerts on or off.
-- **The rest from the app.** Settings without a button action, such as alert places and tracker minutes, stay at their defaults or come from `config.txt`. The buzzer starts at Low.
+- **One button.** The BOOT button (or one on D2) drives the screen. Press: next page (status, top devices, surveillance), or OK on an alert. Hold for 1.5 seconds: on an alert, Ignore that device; on the status page, save a safe place here; on top devices, change the buzzer (Off, Low, High); on surveillance, turn camera alerts on or off.
+- **The rest from the app.** Settings without a button action, such as alert places and tracker minutes, stay at their defaults or come from `config.txt`. The buzzer starts at Low. A rising chirp at startup means the scanner is ready.
 
 This build compiles and the app can install it, but it hasn't been tested on a XIAO yet.
 

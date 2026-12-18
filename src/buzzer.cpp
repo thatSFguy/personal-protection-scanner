@@ -23,6 +23,7 @@ static const Note FOLLOWING[] = {{2500, 200}, {0, 120}, {2500, 200}};
 static const Note FLAGGED[] = {{1800, 400}, {0, 150}, {1800, 400}};
 static const Note SURVEILLANCE[] = {{3000, 80}, {0, 50}, {2200, 80}, {0, 50}, {3000, 80}, {0, 50}, {2200, 80}};
 static const Note TEST[] = {{2700, 100}};
+static const Note BOOT[] = {{1500, 90}, {0, 40}, {2200, 90}, {0, 40}, {3000, 140}};
 
 static const Note* playing = nullptr;
 static int count = 0, noteIndex = 0;
@@ -82,3 +83,4 @@ void buzzerAlert(AlertKind kind) {
 }
 
 void buzzerTest() { play(TEST, 1); }
+void buzzerBoot() { play(BOOT, sizeof(BOOT) / sizeof(Note)); }

@@ -35,6 +35,7 @@ void setup() {
 
     Serial.printf("Free heap: %d\n", ESP.getFreeHeap());
     uiSplashDone();
+    buzzerBoot();
 }
 
 void loop() {
