@@ -242,6 +242,36 @@ void uiSplashDone() {
     dirty = true;
 }
 
+// Display tests, for telling a panel fault from a driver setting:
+//   oled fill | oled even | oled odd   light everything / even rows / odd rows for 2 minutes
+//   oled com <hex>                    send "COM pins" (0xDA) with this value, e.g. 02 or 12
+//   oled normal                       back to the pages
+static unsigned long testUntil = 0;
+bool uiSerialCommand(const String& line) {
+    if (!line.startsWith("oled ")) return false;
+    String arg = line.substring(5);
+    if (arg == "fill" || arg == "even" || arg == "odd") {
+        oled.clearBuffer();
+        for (int y = 0; y < 64; y++) {
+            if (arg == "fill" || (arg == "even") == (y % 2 == 0)) oled.drawHLine(0, y, 128);
+        }
+        oled.sendBuffer();
+        if (asleep) { asleep = false; oled.setPowerSave(0); }
+        testUntil = millis() + 120000;
+    } else if (arg.startsWith("com ")) {
+        uint8_t v = (uint8_t)strtol(arg.substring(4).c_str(), nullptr, 16);
+        oled.sendF("ca", 0xDA, v);
+    } else if (arg == "normal") {
+        testUntil = 0;
+        dirty = true;
+    } else {
+        Serial.println("oled fill|even|odd|com <hex>|normal");
+        return true;
+    }
+    Serial.printf("-----OLED %s-----\n", arg.c_str());
+    return true;
+}
+
 void uiRequestRedraw() { dirty = true; }
 void uiInvalidate() { dirty = true; }
 
@@ -303,6 +333,8 @@ void uiUpdate() {
         oled.setPowerSave(1);
     }
     if (asleep) return;
+    if (testUntil && (long)(millis() - testUntil) < 0) return;  // a display test is showing
+    testUntil = 0;
     // Live data (GPS, ages) changes all the time: redraw at least every 2 s, at most every 0.3 s
     if ((dirty && now - lastDraw >= 300) || now - lastDraw >= 2000 || (toastUntil && now >= toastUntil)) {
         if (now >= toastUntil) toastUntil = 0;

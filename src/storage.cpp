@@ -180,6 +180,7 @@ void storageSerialCommands() {
             else if (line.startsWith("cat ")) catFile(line.substring(4));
             else if (line.startsWith("put ")) putFile(line.substring(4));
             else if (line == "version") Serial.printf("-----VERSION %s %s-----\n", FW_VERSION, BOARD_NAME);
+            else if (uiSerialCommand(line)) {}
             else if (line == "clearlog") {
                 clearLog();
                 clearLoggedCells();  // log each device again from now on

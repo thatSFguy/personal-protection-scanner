@@ -7,4 +7,5 @@ void uiSplashLine(const char* msg); // one line of boot progress on the splash s
 void uiSplashDone();                // leave the splash screen
 void uiUpdate();                    // touch, alerts and drawing; call every loop
 void uiRequestRedraw();             // data changed: redraw the current screen
-void uiInvalidate();                // lists or settings changed: redraw everything
+void uiInvalidate();
+bool uiSerialCommand(const String& line);  // display tests over serial; false if not one                // lists or settings changed: redraw everything

@@ -369,3 +369,5 @@ void uiUpdate() {
         drawStatusBar();
     }
 }
+
+bool uiSerialCommand(const String&) { return false; }
