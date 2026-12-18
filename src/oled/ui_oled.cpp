@@ -82,15 +82,17 @@ static String fmtAgo(unsigned long ms) {
     return String(s / 3600) + "h";
 }
 
-// Black text on a white bar
+// Bold title with a rule under it. No filled bar: on these small SH1106 panels a large lit area
+// comes out striped (every other row dark), which makes inverted text hard to read.
 static void header(const String& text, const String& right = "") {
     oled.setDrawColor(1);
-    oled.drawBox(0, 0, 128, 11);
-    oled.setDrawColor(0);
-    oled.setFont(u8g2_font_6x10_tr);
-    oled.drawStr(2, 9, fit(text, 21).c_str());
-    if (right.length()) oled.drawStr(126 - oled.getStrWidth(right.c_str()), 9, right.c_str());
-    oled.setDrawColor(1);
+    oled.setFont(u8g2_font_helvB08_tr);
+    oled.drawStr(0, 9, text.c_str());
+    if (right.length()) {
+        oled.setFont(u8g2_font_6x10_tr);
+        oled.drawStr(128 - oled.getStrWidth(right.c_str()), 9, right.c_str());
+    }
+    oled.drawHLine(0, 11, 128);
 }
 
 static void line(int row, const String& text) {  // rows 0-4 under the header
@@ -220,7 +222,7 @@ void uiBegin() {
     scanBegin();
 #endif
     oled.begin();
-    oled.setContrast(255);
+    oled.setContrast(160);  // full contrast makes the panel's rows uneven
     uiSplashLine("Protection Scanner");
     uiSplashLine(FW_VERSION);
     lastActivity = millis();
